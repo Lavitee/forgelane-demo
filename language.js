@@ -64,6 +64,7 @@ const Language=(()=>{
   if(next!==raw)a.setAttribute('href',next)
  }
  function element(el){
+  if(el.closest('[data-conversation]'))return;
   if(el.matches('[data-language]')){
    const label=lang==='zh'?'English':'简体中文';
    el.title=label;el.setAttribute('aria-label',label);
@@ -123,10 +124,13 @@ const Language=(()=>{
  document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-language]');if(!b)return;
   ev.preventDefault();ev.stopPropagation();
-  lang=lang==='zh'?'en':'zh';
+  set(lang==='zh'?'en':'zh');
+ },true);
+ function set(value){
+  lang=value;
   try{const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(history.state,'',url)}catch{}
   apply();document.dispatchEvent(new Event('fl-language'))
- },true);
+ }
  function canonical(form,payload){
   for(const field of form.querySelectorAll('[data-preset]')){
    const v=values.get(field);
@@ -134,5 +138,5 @@ const Language=(()=>{
   }
  }
  function both(s){return s+' '+translate(s,'zh')+' '+translate(s,'en')}
- return {get current(){return lang},translate,both,canonical,switcher}
+ return {get current(){return lang},translate,both,canonical,switcher,set}
 })();

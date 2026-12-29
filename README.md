@@ -14,6 +14,16 @@ This is a fictional product design walkthrough for US renovation buyers and Chin
 
 公开演示仅用于体验。账号、企业、项目及价格均为虚构。不同访客之间不会共享消息、报价、图片或订单。请勿填写真实商业资料。
 
+## 双语对话
+
+[工厂端中文](https://lavitee.github.io/forgelane-demo/workspace.html?view=chat&as=factory&lang=zh&v=10) · [Buyer in English](https://lavitee.github.io/forgelane-demo/workspace.html?view=chat&lang=en&v=10) · [跟随设备](https://lavitee.github.io/forgelane-demo/workspace.html?view=chat&read=device&v=10)
+
+在同一标签页发送一句话，再点右上角切换买家或工厂，即可体验收件人视角。点消息下方的「查看原文」核对用词。打开聊天顶部的翻译菜单，可以更改收到消息时显示的语言、修正对方语言，或只看原文。中英文界面可独立切换。模拟对话不在设备之间同步。
+
+示例对话和快捷语有内置双语文本。自由输入的消息使用浏览器本地机器翻译。首次需要时，英文和简体中文每个方向约下载 37–39 MB 的语言包，另有约 5 MB 的运行引擎。其他语种按需从 Mozilla 下载，部分组合经英语中转。模型、网络及设备支持会影响可用性。无法翻译时保留原文。机器翻译可能出错，尤其是型号、金额、单位及承诺条款，请务必核对原文。
+
+See [translation resources and licensing](engine/language/README.md). Automatic translation requires HTTPS or localhost in a compatible browser.
+
 ## Local preview
 
 Open `index.html` after extracting the archive for a basic offline tour. To use the drawing and photo analysis tools, use the hosted demo or run `python3 -m http.server 8080 --bind 127.0.0.1` in this directory and open [localhost](http://127.0.0.1:8080/).
@@ -28,8 +38,8 @@ Third-party acknowledgements and license files are in [engine](engine/credits.tx
 
 ## Language and image quality
 
-[中文入口](https://lavitee.github.io/forgelane-demo/?lang=zh&v=9) · [English](https://lavitee.github.io/forgelane-demo/?lang=en&v=9)
+[中文入口](https://lavitee.github.io/forgelane-demo/?lang=zh&v=10) · [English](https://lavitee.github.io/forgelane-demo/?lang=en&v=10)
 
-Use the top language button to change the interface without losing the current form. New visitors start in simplified Chinese. An explicit language link overrides the saved language. Prices are in USD, and dimensions retain their stated units. Original file excerpts, custom messages and notes stay in their source language.
+Use the top language button to change the interface without losing the current form. New visitors start in simplified Chinese. An explicit language link overrides the saved language. Prices are in USD, and dimensions retain their stated units. Original file excerpts and notes stay in their source language. The chat retains the sender’s words and shows translations separately.
 
 The viewer progressively loads lossless source images and uses on-device 2× enhancement for lower-resolution images in supported browsers. Reduced-data mode skips background enhancements. AI preview details are illustrative. Use the original and verify specifications before selecting materials.

@@ -31,11 +31,11 @@ function dialog(title,html,kicker='ForgeLane',wide=false){
  dlg.querySelectorAll('[data-local-fields] input[type=text],[data-local-fields] textarea[name=spec]').forEach(el=>el.setAttribute('data-preset',''));
  if(!dlg.open){dlg.showModal();dlg.querySelector('[data-x=exit]')?.focus({preventScroll:true})}dlg.scrollTop=0
 }
-function shut(){current=null;dlg.close();dlg.innerHTML=''}
+function shut(){current=null;dlg.close();dlg.innerHTML='';Conversation.previews(false)}
 function locked(t){root.textContent=t}
 const api=tour.run;
 async function viewAs(key,room='',mode=''){
- shut();tour.role(key);me=data=null;screen='home';await sync(true);window.scrollTo(0,0);
+ shut();if(mode==='chat'&&!initial)Conversation.role(key!=='buyer');tour.role(key);me=data=null;screen='home';await sync(true);window.scrollTo(0,0);
  if(room&&find(room)){
   if(mode==='chat')chat(find(room));else viewBatch(find(room).batch)
  }
@@ -86,6 +86,7 @@ function render(){
  <main class="wrap"><div class="strap"><span>${icon('CirclePlay',16)} ${word('Sample data · Local only','工厂演示 · 仅本机可见')}</span><button data-x="profile" id="connection">${icon('RefreshCcw',15)} ${word('Switch role','切换角色')}</button></div>
  ${screen==='home'?overview():screen==='goods'?catalog():screen==='rfqs'?rfqs():inbox()}</main>
  <footer class="wrap">${word('USD · EXW pricing. Freight, duties and payment are handled separately.','报价采用美元出厂价。运费、关税及支付另行处理。')}${maker?'':'<a href="index.html">Open sample studio</a>'}</footer>`;
+ Conversation.previews(screen==='messages');
  if(focus==='query'&&$('#query')){$('#query').focus();$('#query').setSelectionRange(pos,pos)}
 }
 function go(id){shut();screen=id;render();scrollTo(0,0)}
@@ -210,17 +211,23 @@ function offer(d){
 }
 function threads(limit){
  const list=[...data.deals].sort((a,b)=>(b.lastTime||b.created)-(a.lastTime||a.created));
- return list.slice(0,limit).map(t=>`<button class="job" data-x="chat:${t.id}"><span class="initial">${esc(t.company[0])}</span><span class="flex"><strong>${esc(t.company)}</strong><small ${t.verbatim?'data-verbatim':''}>${esc(t.title)}</small><span class="clip" ${t.lastText&&!t.sampleText?'data-verbatim':''}>${esc(t.lastText||word('Open conversation','打开对话'))}</span></span><span><small>${dt(t.lastTime||t.created)}</small>${badge(t.unread)}</span></button>`).join('')||empty('MessagesSquare',word('No conversations yet','暂无对话'),word('Talk directly to a supplier from the catalog or a quote.','可在询价单中与买家单独沟通。'))
+ return list.slice(0,limit).map(t=>`<button class="job" data-x="chat:${t.id}"><span class="initial">${esc(t.company[0])}</span><span class="flex"><strong>${esc(t.company)}</strong><small ${t.verbatim?'data-verbatim':''}>${esc(t.title)}</small><span class="clip" ${t.lastText?'data-verbatim':''} ${t.lastText&&t.lastIncoming?'data-incoming="'+(maker?'factory':'buyer')+'"':''}>${esc(t.lastText||word('Open conversation','打开对话'))}</span></span><span><small>${dt(t.lastTime||t.created)}</small>${badge(t.unread)}</span></button>`).join('')||empty('MessagesSquare',word('No conversations yet','暂无对话'),word('Talk directly to a supplier from the catalog or a quote.','可在询价单中与买家单独沟通。'))
 }
 function inbox(){return heading(word('Messages','消息中心'))+threads()}
 function chat(d){
- dialog(d.company,`<section class="compact"><strong ${d.verbatim?'data-verbatim':''}>${esc(d.title)}</strong><small>${number(d.qty)} × ${esc(d.unit)} · ${dt(d.created)}</small><details><summary>${word('Specification','查看规格')}</summary><p class="spec" ${d.verbatim?'data-verbatim':''}>${esc(d.spec)}</p></details></section>
- <div class="line"><span id="connected">${word('Connecting…','连接中…')}</span>${d.kind==='rfq'?btn('show:'+d.batch,word('View quotes','查看报价'),'FileText','link'):!maker?btn('convert:'+d.id,'Request quote','FileText','link'):''}</div>
- <div class="demoReply">${btn('answerAs:'+d.id,word('Reply as factory · 切换工厂回复','切换买家回复'),'Repeat2','small')}</div><div id="posts" role="log" aria-live="polite"></div>
- ${d.peerState==='active'?`<form data-form="send" data-id="${d.id}"><div class="composer"><textarea aria-label="Message" name="body" maxlength="1500" required placeholder="${word('Message…','输入消息…')}">${esc(drafts.get(d.id)?.body||'')}</textarea><button class="btn primary" type="submit">${icon('Send')} ${word('Send','发送')}</button></div><p class="error" role="alert"></p></form>`:tip(word('This member is paused.','对方账号已暂停。'))}`,word('Demo conversation','一对一对话'));
+ if(!d)return;
+ delete dlg.dataset.watch;
+ dlg.className='conversation-shell';
+ const key=me.id+'|'+d.id;
+ dlg.innerHTML=Conversation.layout({d,deals:data.deals,b:latest(d.id),maker,draft:drafts.get(key)?.body||''});
+ if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0;
  const thread=current={id:d.id,rows:[],more:false,read:0,receipt:0};
- if($('#posts'))$('#posts').onscroll=()=>markRead(thread);
- if($('dialog textarea'))$('dialog textarea').oninput=e=>drafts.set(d.id,{body:e.target.value});
+ $('#posts').onscroll=()=>markRead(thread);
+ const area=dlg.querySelector('textarea');
+ if(area)area.oninput=e=>drafts.set(key,{body:e.target.value});
+ Conversation.bind(dlg.querySelector('[data-conversation]'),maker,()=>chat(find(d.id)));
+ dlg.querySelector('[data-x=exit]').focus({preventScroll:true,focusVisible:false});
  poll(thread)
 }
 function atBottom(box){return box.scrollHeight-box.clientHeight-box.scrollTop<45}
@@ -237,14 +244,13 @@ async function poll(s,older=false){
  try{
   const r=await api(null,'?room='+s.id+(older?'&before='+s.rows[0].id:'&after='+(s.rows.at(-1)?.id||0)));
   if(current!==s)return;
-  $('#connected').textContent=word('Local demo','演示对话');
+  if($('#connected').textContent)$('#connected').textContent='';
   if(!s.rows.length||older)s.more=r.more;else if(r.more)s.again=true;
   const box=$('#posts');
   if(r.posts.length||r.receipt!==s.receipt||!box.innerHTML){
    const height=box.scrollHeight,top=box.scrollTop,stick=atBottom(box);
    s.rows=older?r.posts.concat(s.rows):s.rows.concat(r.posts);s.receipt=r.receipt;
-   const last=s.rows.findLast(m=>m.mine);
-   box.innerHTML=(s.more?btn('older',word('Earlier messages','更早消息'),'History','link'):'')+(s.rows.map(m=>`<div class="bubble ${m.mine?'mine':''}"><small>${dt(m.created)} ${m===last?m.id<=s.receipt?word('Read','已读'):word('Sent','已发送'):''}</small><p ${m.sample?'':'data-verbatim'}>${esc(m.body)}</p></div>`).join('')||tip(word('Only you and the other party can read this thread.','仅您与对方可以查看此对话。')));
+   Conversation.paint(box,s.rows,maker,s.receipt,s.more);
    box.scrollTop=older?top+box.scrollHeight-height:stick?box.scrollHeight:top
   }
   markRead(s)
@@ -256,12 +262,12 @@ async function formSubmit(f){
  Language.canonical(f,payload);
  if(a==='access')payload.pause=v.pause==='yes';
  if(a==='send'){
-  const body=v.body.trim(),old=drafts.get(id);
+  const body=v.body.trim(),key=me.id+'|'+id,old=drafts.get(key);
   if(!body)throw Error(word('Enter a message','请填写消息'));
   const nonce=old?.nonce&&old.body.trim()===body?old.nonce:crypto.randomUUID();
-  drafts.set(id,{body,nonce});f.elements.body.readOnly=true;
+  drafts.set(key,{body,nonce});f.elements.body.readOnly=true;
   try{
-   await api({action:a,id,body,nonce});drafts.delete(id);f.elements.body.value='';
+   await api({action:a,id,body,nonce});drafts.delete(key);f.elements.body.value='';const posts=$('#posts');if(posts)posts.scrollTop=posts.scrollHeight;
    if(current?.id===id)poll(current);sync()
   }finally{f.elements.body.readOnly=false}
   return
@@ -301,7 +307,7 @@ async function action(key){
  case 'answerAs':return viewAs(maker?'buyer':find(id).peer,id,'chat');
  case 'quoteAs':return viewAs(maker?'buyer':find(id).peer,id,'quotes');
  case 'compare':return viewAs('buyer','room0','quotes');
- case 'inboxTour':return viewAs('buyer','room0','chat');
+ case 'inboxTour':return chat(find('room0')||data.deals.find(t=>t.lastText)||data.deals[0]);
  case 'resetDemo':return dialog('Reset this demo?',`<p>Reload the sample RFQs and remove local changes to this workspace.</p><div class="actions end">${btn('exit','Cancel')+btn('doReset','Reset','RefreshCcw','primary')}</div>`);
  case 'doReset':return tour.reset();
  case 'item':return item(g);case 'edit':return edit(g);

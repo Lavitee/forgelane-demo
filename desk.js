@@ -35,7 +35,7 @@ function factoryLine(r){
  ${r.fit?specCard(r):''}
  <div class="vendor-spec">${spec.map((s,i)=>`<div><small>${['尺寸要求','表面处理','材质','工艺与安装'][i]}</small><div>${e(s)}</div></div>`).join('')}</div>
  ${r.notes?`<div class="buyer-note"><b>买家备注</b><p>${e(r.notes)}</p></div>`:''}
- ${msgs.length?`<div class="buyer-note"><b>最近对话 · ${msgs.at(-1).by==='Buyer'?'买家':'本厂'}</b><p data-verbatim>${e(msgs.at(-1).text)}</p></div>`:''}
+ ${msgs.length?`<div class="buyer-note"><b>最近对话 · ${msgs.at(-1).by==='Buyer'?'买家':'本厂'}</b><p data-verbatim ${msgs.at(-1).by==='Buyer'?'data-incoming="factory"':''}>${e(msgs.at(-1).text)}</p></div>`:''}
  ${r.stage==='open'&&!old?`<div class="actions vendor-send">${btn('bid','填写报价','solid','FileText')+btn('chat:'+factoryID,'买家对话','outline','MessageCircle')}</div>`:r.stage==='open'||r.stage==='sample'?sourcing(r):order(r)}`
 }
 function wireBid(){

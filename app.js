@@ -230,13 +230,14 @@ function order(r){
 const prompts={'Submit sample':['录入样品编号','样品批次与图纸版本'],'Reopen quotes':['Reject sample & reopen','Reason for rejection'],'Approve sample':['Approve & create draft','Sample inspection record or reference'],'Confirm terms':['确认条款','确认的订单版本及售后条款编号'],'Record acceptance':['Record acceptance','Inspection or acceptance reference'],'Open issue':['Report an issue','Describe defect, quantity and evidence ID'],'Propose remedy':['提交售后方案','责任、处理方式和期限'],'Close issue':['Close issue','Resolution and confirmation reference']};
 function stepForm(act){const [name,hint]=prompts[act];modal(name,`<form data-form="step" data-act="${act}">${act==='Approve sample'?metricInputs(request()):''}<label>${hint}<textarea name="ref" required minlength="2" maxlength="350"></textarea></label>${act==='Close issue'&&request().funds==='frozen'?'<label>Simulated outcome<select name="outcome" required><option value="">Choose outcome</option><option value="refund">Return to buyer</option><option value="release">Release to factory</option></select></label>':''}<p class="note">Demo only · No money moves. 仅保存本机演练记录。</p>${submit(name,'Check')}</form>`,false,active)}
 function history(r){return `<details class="log"><summary>${role==='Buyer'?'Activity log':'操作回执'} · ${r.events.length}</summary>${[...r.events].reverse().map(a=>`<div class="event"><b>${e(a.action)}</b><div>${e(a.ref)}</div><small>${e(a.by)} · ${a.at==='Demo'?'Demo':e(new Date(a.at).toLocaleString())}</small></div>`).join('')}</details>`}
-function localChat(id){
+function localChat(id,draft=''){
  const r=request(),b=role==='Buyer',ms=r.messages.filter(t=>t.id===id);
- modal(b?facName(id):'买家对话',`<div class="msgs">${ms.map(t=>`<div class="msg ${t.by===role?'own':''}"><small>${e(t.by)} · ${e(new Date(t.at).toLocaleTimeString())}</small><div data-verbatim>${e(t.text)}</div></div>`).join('')||'<p class="note">Messages for this project stay in this browser. 仅限本机模拟对话。</p>'}</div>
- <form data-form="chat" data-id="${id}"><label>${b?'Message':'消息'}<textarea name="body" required maxlength="700"></textarea></label>${submit(b?'Send in demo':'保存对话','Send')}</form>`,false,r.id+'  /  '+r.sku);
- $('.msgs').scrollTop=$('.msgs').scrollHeight;
+ modal(b?facName(id):'买家对话',Conversation.mini({id},!b,draft),false,r.id+'  /  '+r.sku);
+ const box=$('.msgs'),root=box.closest('[data-conversation]');
+ Conversation.bind(root,!b,()=>localChat(id,root.querySelector('textarea').value));
+ Conversation.paint(box,ms.map((m,i)=>({id:i+1,mine:m.by===role,created:m.at,body:m.text})),!b);
+ box.scrollTop=box.scrollHeight
 }
-
 
 function registry(){return `<div class="pagehead line"><div><div class="eyebrow">Operations / Manufacturers</div><h1>工厂准入</h1></div>${btn('add','新增工厂','solid','Plus')}</div>
  <p>新资料默认待审。核验通过后，只参加此后发布且匹配的询价。请仅使用虚构资料演练。</p>
@@ -272,14 +273,14 @@ function csv(r){
 function render(){
  root.innerHTML=header()+`<main class="wrap">${page==='reader'?scanPage():page==='catalog'?hero()+list():page==='makers'?makers():page==='saved'?list(true):workspace()}</main>`+footer();
 
- wireRoom();bindEntrance();if(page==='reader')bindScan();const sel=$('#factory');if(sel)sel.onchange=()=>{factoryID=sel.value;queueTab='all';render()};
+ wireRoom();bindEntrance();if(page==='work')Conversation.previews();if(page==='reader')bindScan();const sel=$('#factory');if(sel)sel.onchange=()=>{factoryID=sel.value;queueTab='all';render()};
 }
 function resetFilters(){search='';category=cats[0];filters={}}
 function go(where,sub='requests'){$('#toast').classList.remove('show');dialog.close();page=where;tab=sub;render();window.scrollTo(0,0)}
 function commit(t){dialog.close();save(t);render()}
 function refresh(){dialog.close();render();const rail=$('.filters .tabs'),selected=$('.filters .selected');if(rail&&selected)rail.scrollLeft=selected.getBoundingClientRect().left-rail.getBoundingClientRect().left-20;$('#catalog')?.scrollIntoView({block:'start'})}
 function switchRole(next){
- const r=request();role=next;queueTab='all';
+ const r=request();role=next;queueTab='all';if(role!=='Ops')Conversation.role(role==='Factory');
  if(role==='Factory'&&r?.invites.length)factoryID=r.chosen||r.lastThreadFactory||r.messages.findLast(m=>m.by==='Buyer'&&r.invites.includes(m.id))?.id||r.invites.find(id=>!r.bids.some(b=>b.factory===id))||r.invites[0];
  go(role==='Buyer'&&!r?'catalog':'work')
 }
@@ -324,7 +325,7 @@ function act(action){
  case 'template':return download('ForgeLane-list.csv',exampleCSV,'text/csv');
  case 'projectcsv':return projectCSV(r);
  case 'batchreview':return reviewAll(r);
- case 'handoff':if(x==='Factory'&&z){queueTab='all';factoryID=z;role=x;return go('work')}return switchRole(x);
+ case 'handoff':if(x==='Factory'&&z){queueTab='all';factoryID=z;role=x;Conversation.role(true);return go('work')}return switchRole(x);
  case 'mockbids':return generateBids(r);
  case 'bidfill':return fillExample(r);
  case 'funds':FL.step(r,db.fs,role,x==='hold'?'Simulate hold':'Simulate release');return commit('Simulation saved · No money moved');
