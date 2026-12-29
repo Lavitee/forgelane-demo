@@ -79,7 +79,7 @@ function scanPage(){
  if(d.stage===1)return top+matchPage();
  const v=current,n=chosenMaterials().length;
  return top+`<div class="take-grid"><div class="sheet-panel">
-  <div class="line docbar"><b>${ico('FileText')} ${e(d.file.name)}</b>${v.preview?btn('zoomfile','Enlarge','link small','Search'):''}</div>
+  <div class="line docbar"><b data-verbatim>${ico('FileText')} ${e(d.file.name)}</b>${v.preview?btn('zoomfile','Enlarge','link small','Search'):''}</div>
   <div class="photo-doc ${v.isPDF?'sheet-paper':''}">${v.preview?`<img src="${v.preview}" alt="Your source sheet"><canvas id="mask"></canvas>`:''}
    ${v.items.map((x,i)=>x.ids?`<button type="button" aria-label="${e(x.reason)}" data-a="pin4:${i}" style="left:${Math.min(95,Math.max(5,x.x))}%;top:${Math.min(92,Math.max(8,x.y))}%" class="spot ${i===d.pos?'picked':''}">${i+1}</button>`:'').join('')}</div>
   <div class="line docfoot"><strong>${e(v.via)}</strong>${d.total>1?`<label class="inline">Sheet<input id="pgno" type="number" min="1" max="${d.total}" value="${d.pg}"> / ${d.total} ${btn('scanpage','Open','outline small')}</label>`:''}</div>
@@ -98,7 +98,7 @@ function readingRow(x,i){
  return `<article class="readitem ${x.use?'':'off'} ${d.pos===i?'focused':''}" data-ix="${i}">
   <div class="line"><button type="button" data-a="spot:${i}" class="material-link"><span>${i+1}</span>${photo(p,'tiny')}<span><small>${e(x.reason)}</small><b>${e(p.name)}</b></span></button>
   <label class="tick"><input type="checkbox" class="include4" aria-label="Include ${p.name}" ${x.use?'checked':''}></label></div>
-  <div class="controls4">${x.cite?`<div class="citation">“${e(x.cite)}”${x.conflict?' · Multiple quantities, check total':''}</div>`:''}
+  <div class="controls4">${x.cite?`<div class="citation"><span data-verbatim>“${e(x.cite)}”</span>${x.conflict?' · Multiple quantities, check total':''}</div>`:''}
   <div class="fields4"><label>Catalog option<select class="swap4">${options.map(s=>opt(s,product(s).name+' · '+s,x.sku)).join('')}<option value="other">All materials…</option></select></label>
   <label>Qty · ${p.unit}<input class="units4" type="number" inputmode="numeric" min="1" max="9999999" step="1" placeholder="Enter" value="${e(x.qty)}"></label></div>
   <div class="line"><small>${e(p.finish)} · ${e(p.spec)}</small>${btn('more4:'+i,'Full spec','link small')}</div>

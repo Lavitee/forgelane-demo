@@ -48,7 +48,7 @@ function frameOf(p){
 function photo(p,cl=''){
  const {cls,area:[x,y,w,h]}=frameOf(p);
  const css=`--x:${100*x/(1-w)}%;--y:${100*y/(1-h)}%;--crop:${100/w}% ${100/h}%`;
- return `<span class="photo ${cl}" role="img" aria-label="${e(p.finish+' '+p.name)}"><span class="grain ${cls}" style="${css}"></span></span>`
+ return `<span class="photo ${cl}" role="img" aria-label="${e(p.finish+' '+p.name)}"><span class="grain ${cls}" data-art="${p.sku}" style="${css}"></span></span>`
 }
 function productSlide(p){
  const {sheet,area}=frameOf(p);
@@ -69,8 +69,8 @@ document.addEventListener('click',ev=>{
 const toast=t=>{clearTimeout(timer);$('#toast').textContent=t;$('#toast').classList.add('show');timer=setTimeout(()=>$('#toast').classList.remove('show'),3600)};
 function save(t){try{sessionStorage.setItem(DB,JSON.stringify(db));if(t)toast(t)}catch{toast('Storage unavailable · Export this session before closing.')}}
 function modal(title,body,wide=false,kicker='ForgeLane  /  Demo'){
- dialog.className=wide?'wide':'';dialog.innerHTML=`<div class="dialog-body"><div class="dialog-head"><div><div class="eyebrow">${e(kicker)}</div><h2 id="dialog-title">${e(title)}</h2></div>${ib('close','X','Close')}</div>${body}</div>`;
- if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+ dialog.className=wide?'wide':'';dialog.innerHTML=`<div class="dialog-body"><div class="dialog-head"><div><div class="eyebrow">${e(kicker)}</div><h2 id="dialog-title">${e(title)}</h2></div>${Language.switcher()}${ib('close','X','Close')}</div>${body}</div>`;
+ if(!dialog.open){dialog.showModal();dialog.querySelector('[data-a=close]')?.focus({preventScroll:true})}dialog.scrollTop=0;
 }
 function nav(a,t,selected){return btn(a,t,'navlink '+(selected?'current':''))}
 const quoteLive=(p,n)=>`<a class="btn solid" href="workspace.html?reference=${encodeURIComponent(p.sku)}&qty=${Number(n)||p.moq}">Try RFQ · 询价</a>`;
@@ -96,9 +96,10 @@ const unitShort=p=>p.unit==='each'?'ea':p.unit;
 const units=p=>({each:'pieces',piece:'pieces',length:'lengths',box:'boxes'}[p.unit]||p.unit+'s');
 const priority=['W018','B015','F075','P128','M050','A102','C024','L060','A009','T096','H105','B019'];
 const featured=[...priority.map(product),...products.filter(p=>p.variant===0),...products.filter(p=>p.design==null&&!priority.includes(p.sku)),...products.filter(p=>p.variant===1)];
+const searchTerms=new Map(products.map(p=>[p,[p.name,p.finish,p.cat,p.group,p.spec,p.material].map(v=>Language.translate(v,'zh')).join(' ')]));
 function list(saved=false){
  const q=search.toLowerCase().trim().replace(/(\d)\s*(mm|in)/g,'$1$2').split(/\s+/);
- let ps=featured.filter(p=>(!saved||db.saved.includes(p.sku))&&(category===cats[0]||category===p.group)&&(!filters.type||p.cat===filters.type)&&(!filters.finish||filters.finish===p.finish)&&(!filters.limit||p.moq<=Number(filters.limit))&&q.every(w=>Object.values(p).join(' ').toLowerCase().replace(/(\d)\s*(mm|in)/g,'$1$2').includes(w)));
+ let ps=featured.filter(p=>(!saved||db.saved.includes(p.sku))&&(category===cats[0]||category===p.group)&&(!filters.type||p.cat===filters.type)&&(!filters.finish||filters.finish===p.finish)&&(!filters.limit||p.moq<=Number(filters.limit))&&q.every(w=>(Object.values(p).join(' ')+' '+searchTerms.get(p)).toLowerCase().replace(/(\d)\s*(mm|in)/g,'$1$2').includes(w)));
  if(filters.sort==='price')ps.sort((a,b)=>a.price-b.price);
  if(filters.sort==='moq')ps.sort((a,b)=>a.moq-b.moq);
  return `<section id="catalog" class="catalog"><div class="line"><h2>${saved?'Saved products':filters.type?e(filters.type):search?'Results for “'+e(search)+'”':'Material catalog'} <small>${ps.length}</small></h2>${saved?btn('home','Browse catalog','link'):btn('categories5','All '+types.length+' categories','outline small','LayoutGrid')}</div>
@@ -205,7 +206,7 @@ function bidForm(r){
  <form data-form="bid"><div class="two">${field('price','每份报价 · USD',o?.packPrice||o?.price||'','required min=".01" max="99999" step=".01"','number')}
  ${field('moq','最小起订量',o?.moq||p.moq,'required min="1" max="9999999"','number')}</div>
  ${packFields(o)}${field('days','生产周期（天）',o?.days||'','required min="1" max="730"','number')}
- <label>实际规格 · 保留任何差异<textarea required maxlength="420" name="spec">${e(o?.spec||FL.lineSpec(r))}</textarea></label>
+ <label>实际规格 · 保留任何差异<textarea required maxlength="420" name="spec" ${o?.spec&&o.spec!==FL.lineSpec(r)?'':'data-preset'}>${e(o?.spec||FL.lineSpec(r))}</textarea></label>
  ${field('proof','对应图纸或报价单编号',o?.proof||'','required minlength="2" placeholder="DEMO-DWG-03"')}
  ${!LAB&&!o?btn('bidfill','填入演示报价','outline small','FileText'):''}<label class="tick"><input type="checkbox" required> 我已核对买家备注，按 USD EXW 报价</label>${submit('提交回标','Save')}</form>`,false,r.id+'  /  '+facName(factoryID));wireBid()
 }
@@ -231,7 +232,7 @@ function stepForm(act){const [name,hint]=prompts[act];modal(name,`<form data-for
 function history(r){return `<details class="log"><summary>${role==='Buyer'?'Activity log':'操作回执'} · ${r.events.length}</summary>${[...r.events].reverse().map(a=>`<div class="event"><b>${e(a.action)}</b><div>${e(a.ref)}</div><small>${e(a.by)} · ${a.at==='Demo'?'Demo':e(new Date(a.at).toLocaleString())}</small></div>`).join('')}</details>`}
 function localChat(id){
  const r=request(),b=role==='Buyer',ms=r.messages.filter(t=>t.id===id);
- modal(b?facName(id):'买家对话',`<div class="msgs">${ms.map(t=>`<div class="msg ${t.by===role?'own':''}"><small>${e(t.by)} · ${e(new Date(t.at).toLocaleTimeString())}</small><div>${e(t.text)}</div></div>`).join('')||'<p class="note">Messages for this project stay in this browser. 仅限本机模拟对话。</p>'}</div>
+ modal(b?facName(id):'买家对话',`<div class="msgs">${ms.map(t=>`<div class="msg ${t.by===role?'own':''}"><small>${e(t.by)} · ${e(new Date(t.at).toLocaleTimeString())}</small><div data-verbatim>${e(t.text)}</div></div>`).join('')||'<p class="note">Messages for this project stay in this browser. 仅限本机模拟对话。</p>'}</div>
  <form data-form="chat" data-id="${id}"><label>${b?'Message':'消息'}<textarea name="body" required maxlength="700"></textarea></label>${submit(b?'Send in demo':'保存对话','Send')}</form>`,false,r.id+'  /  '+r.sku);
  $('.msgs').scrollTop=$('.msgs').scrollHeight;
 }
@@ -251,16 +252,14 @@ function roles(){
  modal('Switch workspace',`<div class="rolelist">${[['Buyer','Buyer · 美国采购方','Catalog, RFQs, samples & support','BriefcaseBusiness'],['Factory','Factory · 中国工厂','受邀查看规格、回复买家、提交报价','Factory'],['Ops','Operations · 平台运营','工厂准入、买家核验、回执导出','ListChecks']].map(([key,t,s,i])=>`<button data-a="role:${key}" class="role line ${key===role?'focus':''}">${ico(i,24)}<div><b>${t}</b><div class="note">${s}</div></div>${key===role?ico('Check'):''}</button>`).join('')}</div><p class="note">All roles share one browser for this simulation. No external messages or transactions. 请勿录入真实资料。</p>${btn('guide','演示指南 · How it works','link','CircleHelp')}`,false,'ForgeLane / Demo')
 }
 function guide(){
+ if(!LAB)return modal('Demo guide',`<ol class="guide">
+ <li><b>Explore by room</b><p>Tap a marker to see the material. Open a photo to zoom, then swipe through the gallery.</p></li>
+ <li><b>Upload plan or photo</b><p>Try a sample or upload a drawing. Confirm suggested items, measurements and quantities before matching factories.</p></li>
+ <li><b>Request quotes</b><p>Select Try RFQ on a product, choose factories, then open Factory view to submit a bid.</p></li>
+ <li><b>Compare quotes</b><p>Compare matching bids, check the minimum order and lead time, then switch roles to reply.</p></li></ol>
+ <p class="note">Use sample data only. No messages or orders leave this browser.</p>${btn('start','View example RFQ-1042','solid','ClipboardList')}`)
+
  if(LAB)return modal('本地批次复核',`<p>当前批次 ${e(LAB.key)} · 输入、报价和处理记录留在本机。目录为规格样例，实际报价请看项目页。所有对话、审批、订单均只在本浏览器内演练。</p><p>切换身份查看项目。运营 → 流程与回执可导出本次处理结果。修改原始 CSV 后重新运行会生成新批次，旧版操作记录不会自动合并。</p>${role==='Ops'?btn('tools','查看回执','solid'):btn('role:Ops','切换运营','solid')}`);
- modal('演示指南',`<p>右上角 Demo 切换身份，询价单和回标在当前浏览器演练。顶部切换买家、工厂和比价，聊天与回标均为浏览器演示。不要填写真实信息。</p><ol class="guide">${liveStudio?`<li><b>上传效果图或施工图</b><p>点 Upload plan or photo 选择文件，或选 Floor plan 体验实例。效果图根据房间区域推荐候选商品，PDF 读取标注，截图用英文文字识别。请复核单位和数量，原图不外发。</p></li><li><b>询价与回标</b><p>选 Match factories，逐项指定厂家，填写项目名并确认，点 Send demo RFQ。Open factory inbox 进入工厂视角。也可用 Quote files 分厂导出表单并导回 JSON 报价。填写演示回标不会覆盖手填报价。</p></li>`:''}<li><b>空间选材和实测匹配</b><p>Studio 点击实景圆点打开对应材料，Plan quantities 计算整单。Fit check 输入拉手孔距或打开示例比价，核对英寸与毫米的差异。Ask for revision 生成双语追问，Client sheet 可导出不含报价的客户选材单。</p></li>
- <li><b>整单采购 · Quote list</b><p>首页点 Try sample list，把多种建材放进同一张询价单。每行可指定一家工厂或多家竞价，进入运营后可逐行或按清单核验。</p></li>
- <li><b>演练回标与资金状态</b><p>沿项目下方操作提示切换角色。工厂可填入演示报价。条款确认后，买家可模拟锁款、验收放款，或在争议中冻结并选择退款。不会发生实际交易。</p></li>
- <li><b>买家 · My RFQs</b><p>先看 RFQ-1042，两千只 105° 铰链。95° 的低价会被拦下。可点击 Message 留言。</p></li>
- <li><b>工厂 · 修改报价</b><p>选 Pinecrest，将实际规格改为 105° 并更新图纸编号，模拟工厂确实有符合要求的型号。返回买家看排序。</p></li>
- <li><b>买家 · Request sample</b><p>选一份匹配报价，切到对应工厂录入样品号，再用买家身份确认或退回。</p></li>
- <li><b>订单与售后</b><p>工厂确认条款。买家可记录验收或发起问题，由工厂提方案，买家决定是否结案。没有真实下单或付款。</p></li>
- <li><b>新项目</b><p>买家用 Request quote 新建。切运营核验并邀请，再切工厂分别回标。运营的「流程与回执」可导出记录或重置。</p></li></ol>
- ${btn('start','查看示例 RFQ-1042','solid','ClipboardList')}`)
 }
 function download(name,body,type='application/json'){
  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([body],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
@@ -272,7 +271,7 @@ function csv(r){
 }
 function render(){
  root.innerHTML=header()+`<main class="wrap">${page==='reader'?scanPage():page==='catalog'?hero()+list():page==='makers'?makers():page==='saved'?list(true):workspace()}</main>`+footer();
- document.documentElement.lang=role==='Buyer'?'en':'zh-Hans';
+
  wireRoom();bindEntrance();if(page==='reader')bindScan();const sel=$('#factory');if(sel)sel.onchange=()=>{factoryID=sel.value;queueTab='all';render()};
 }
 function resetFilters(){search='';category=cats[0];filters={}}
@@ -352,6 +351,7 @@ function act(action){
 }
 function formSubmit(form){
  const v=Object.fromEntries(new FormData(form)),r=request(),kind=form.dataset.form;
+ Language.canonical(form,v);
  for(const input of form.querySelectorAll('[required]'))if(input.type!=='checkbox'&&input.value.trim().length<Math.max(1,input.minLength)){input.focus();throw Error('Please complete the field · 请填写有效内容')}
  switch(kind){
  case 'dispatch4':return sendDemo(form);

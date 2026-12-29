@@ -2,13 +2,17 @@
 // Render a 2× display buffer, with a small overlap so adjacent tiles share context.
 // A separate worker keeps pinch and drag responsive and lets closing the viewer cancel work.
 importScripts('../tf.min.js','../tf-backend-wasm.min.js');
-self.onmessage=async({data:{rgba,w,h}})=>{
- try{
+let prepared;
+async function setup(){
   const base=new URL('../',self.location.href).href;
   tf.wasm.setWasmPaths(base);
   if(!await tf.setBackend('wasm'))throw Error('WASM unavailable');
   await tf.ready();
-  const model=await tf.loadLayersModel(base+'detail/model.json');
+  return tf.loadLayersModel(base+'detail/model.json')
+}
+self.onmessage=async({data:{rgba,w,h}})=>{
+ try{
+  const model=await (prepared??=setup());
   const output=new Uint8ClampedArray(w*h*16);
   const size=112,overlap=10;
   const pixels=tf.tidy(()=>tf.tensor3d(new Uint8Array(rgba),[h,w,4],'float32').slice([0,0,0],[h,w,3]));
@@ -28,7 +32,7 @@ self.onmessage=async({data:{rgba,w,h}})=>{
     }
    }
   }
-  pixels.dispose();model.dispose();
+  pixels.dispose();
   self.postMessage({rgba:output.buffer,w:w*2,h:h*2},[output.buffer])
  }catch(err){self.postMessage({problem:err.message})}
 };

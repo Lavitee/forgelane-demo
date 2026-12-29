@@ -14,8 +14,8 @@ const tour=(()=>{
   const goods=[['maple','Oak base cabinet','Cabinetry','30 in · White oak · Soft close','unit',9500,10,25,'kitchen'],['harbor','Slatted wall panel','Panels','16 × 96 in · Walnut','panel',3950,25,16,'roomsA1'],['spruce','Walnut vanity','Bath','36 in · Stone top','set',16500,12,26,'bath'],['maple','Laundry base unit','Cabinetry','24 in · Mist blue','unit',8900,20,24,'roomsA3'],['harbor','Closet system','Cabinetry','72 in · Oak veneer','set',36900,10,27,'roomsB3'],['spruce','Oak stair tread','Stair parts','36 in · White oak','piece',2100,20,18,'roomsB2']].map(([maker,name,cat,spec,unit,price,moq,days,scene],i)=>({id:'g'+i,maker,name,cat,spec,unit,price,moq,days,scene,published:1}));
   const deals=factories.map((f,i)=>({id:'room'+i,batch:'Oak2401',kind:'rfq',maker:f.id,title:'Lake House · Oak cabinets',qty:38,unit:'unit',spec:'30 in · White oak · Soft close\n30 英寸白橡木地柜，含缓冲铰链',created:now-7200000,posts:[]}));
   deals.push({id:'fresh',batch:'Loft035',kind:'rfq',maker:'maple',title:'Harbor Loft · Kitchen',qty:62,unit:'unit',spec:'24 in · Shaker base cabinet · Mist blue\n24 英寸雾蓝色厨房地柜，请确认打样时间。',created:now-360000,posts:[]});
-  const offers=[[8225,10,20,1,'Sample available in 5 days. · 5 天可出样。'],[9218,15,16,1,'Faster production · 可加急排产。'],[7600,50,27,0,'Oak veneer only · 仅提供橡木贴皮，起订 50 件。']].map(([price,moq,days,match,notes],i)=>({id:i+1,deal:'room'+i,price,moq,days,match,notes,rev:1,created:now-600000+i*1000}));
-  deals[0].posts=[{id:1,author:'buyer',body:'Could you confirm the sample size?',created:now-240000},{id:2,author:'maple',body:'可以，样板为 150 × 150 mm。确认后五天内寄出。',created:now-180000}];deals[0].maple=1;
+  const offers=[[8225,10,20,1,'Sample available in 5 days. · 5 天可出样。'],[9218,15,16,1,'Faster production · 可加急排产。'],[7600,50,27,0,'Oak veneer only · 仅提供橡木贴皮，起订 50 件。']].map(([price,moq,days,match,notes],i)=>({sample:true,id:i+1,deal:'room'+i,price,moq,days,match,notes,rev:1,created:now-600000+i*1000}));
+  deals[0].posts=[{id:1,sample:true,author:'buyer',body:'Could you confirm the sample size?',created:now-240000},{id:2,sample:true,author:'maple',body:'可以，样板为 150 × 150 mm。确认后五天内寄出。',created:now-180000}];deals[0].maple=1;
   return {goods,deals,offers,last:'maple'}
  }
  let s;try{s=JSON.parse(sessionStorage.getItem(key))}catch{}
@@ -31,7 +31,7 @@ const tour=(()=>{
   const goods=s.goods.filter(g=>buyer?g.published:g.maker===who).map(g=>({...g,company:person(g.maker).name,city:person(g.maker).city}));
   const deals=s.deals.filter(d=>buyer||d.maker===who).map(({posts,...d})=>{
    const peer=person(buyer?d.maker:'buyer');
-   return {...d,batch:buyer?d.batch:d.id,company:peer.name,peer:peer.id,city:peer.city,peerState:'active',unread:posts.filter(p=>p.author!==who&&p.id>(d[who]||0)).length,lastText:posts.at(-1)?.body,lastTime:posts.at(-1)?.created}
+   return {...d,batch:buyer?d.batch:d.id,company:peer.name,peer:peer.id,city:peer.city,peerState:'active',unread:posts.filter(p=>p.author!==who&&p.id>(d[who]||0)).length,sampleText:posts.at(-1)?.sample,lastText:posts.at(-1)?.body,lastTime:posts.at(-1)?.created}
   }).sort((x,y)=>y.created-x.created);
   return {me:person(who),goods,deals,offers:s.offers.filter(o=>box(o.deal)),factories:buyer?factories:[],members:[]}
  }
@@ -48,14 +48,14 @@ const tour=(()=>{
   const created=Date.now(),out={};
   if(v.action==='product'&&!buyer){
    const item=g||{id:id(),maker:who,published:1};
-   Object.assign(item,{name:v.name,cat:v.cat,spec:v.spec,unit:v.unit,price:Math.round(v.price*100),moq:+v.moq,days:+v.days,updated:created});
+   Object.assign(item,{verbatim:true,name:v.name,cat:v.cat,spec:v.spec,unit:v.unit,price:Math.round(v.price*100),moq:+v.moq,days:+v.days,updated:created});
    if(v.photo)item.picture=v.photo;
    if(!g)s.goods.unshift(item);out.id=item.id
   }else if(v.action==='toggle'&&g)g.published=+v.publish;
   else if(buyer&&['request','contact'].includes(v.action)){
    const batch=id(),question=v.action==='contact';
    for(const maker of v.to){
-    const room=id();s.deals.push({id:room,batch,maker,title:v.title,kind:question?'contact':'rfq',qty:+v.qty,unit:v.unit,spec:v.spec,created,posts:question?[{id:1,author:who,body:v.body,created}]:[]});
+    const room=id();s.deals.push({id:room,batch,maker,verbatim:v.verbatim,title:v.title,kind:question?'contact':'rfq',qty:+v.qty,unit:v.unit,spec:v.spec,created,posts:question?[{id:1,author:who,body:v.body,created}]:[]});
     if(!out.room){out.room=room;out.batch=batch;s.last=maker}
    }
   }else if(v.action==='close'&&buyer){s.deals.filter(t=>t.batch===v.batch).forEach(t=>t.closed=true)}

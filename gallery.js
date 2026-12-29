@@ -17,7 +17,7 @@ const Lens=(()=>{
   const preview='assets/'+id+'.webp',multi=/^rooms[ABC][0-3]$/.test(id),n=Number(id.slice(-1));
   const source='assets/source/'+(multi?id.slice(0,-1):id)+'.png';
   const crop=multi?[(3+n%2*768)/1536,(3+Math.floor(n/2)*512)/1024,762/1536,506/1024]:null;
-  return {title,caption,preview,source,crop}
+  return {title,caption,preview,source,crop,roomId:id}
  }
  function load(src){
   return new Promise((resolve,reject)=>{
@@ -95,14 +95,15 @@ const Lens=(()=>{
    frame.replaceChildren(use?enhanced:native);fit()
   }
   function enhance(key){
-   if(cache.has(key)){enhanced=cache.get(key);showHD(true);return}
+   const prior=window.Clarity?.get(key)||cache.get(key);
+   if(prior){enhanced=prior;showHD(true);return}
    if(!window.Worker||!location.protocol.startsWith('http')||navigator.connection?.saveData)return;
    try{
     const {width:w,height:h}=native;
     const rgba=native.getContext('2d').getImageData(0,0,w,h).data.buffer;
     hd.hidden=false;hd.textContent='HD …';hd.disabled=true;
-    worker=new Worker('engine/detail/view.js');
-    timeout=setTimeout(stop,20000);
+    worker=new Worker('engine/detail/view.js?v=9');
+    timeout=setTimeout(stop,40000);
     const active=worker;
     worker.onerror=()=>{if(active===worker)stop()};
     worker.onmessage=({data})=>{
@@ -110,7 +111,7 @@ const Lens=(()=>{
      if(data.problem){stop();return}
      enhanced=document.createElement('canvas');enhanced.width=data.w;enhanced.height=data.h;
      enhanced.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.rgba),data.w,data.h),0,0);
-     stop();cache.set(key,enhanced);
+     stop();cache.set(key,enhanced);window.Clarity?.keep(key,enhanced);
      if(cache.size>3)cache.delete(cache.keys().next().value);
      showHD(true)
     };
@@ -137,7 +138,7 @@ const Lens=(()=>{
     const im=await load(s.source);if(ticket!==seq)return;
     native=sample(im,s.crop||s.area);loaded=true;
     frame.replaceChildren(native);status.hidden=true;fit();
-    if(s.enhance)enhance(s.source+'|'+s.area)
+    if(s.enhance||s.crop)enhance(s.source+'|'+(s.area||s.crop))
    }catch{if(ticket===seq&&s.source===s.preview)status.textContent='Image unavailable · 图片未加载'}
   }
   const actions={
@@ -198,5 +199,5 @@ const Lens=(()=>{
   },{once:true});
   modal.showModal();get('[data-lens=close]').focus({preventScroll:true});display(at)
  }
- return {trigger,hint,room,original,open}
+ return {trigger,hint,room,original,open,load,sample}
 })();

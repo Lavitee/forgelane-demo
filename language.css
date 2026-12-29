@@ -1,0 +1,70 @@
+/* Language is independent of the active buyer / supplier identity. */
+.showbar .language-pill,.dialog-head .language-pill,.dtop .language-pill,.loupe .language-pill{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;min-width:46px;height:31px;padding:0 10px;border:1px solid #bdcac2;border-radius:18px;color:#124539;font:600 13px/1 Arial,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;cursor:pointer;white-space:nowrap;user-select:none;touch-action:manipulation}
+.showbar .language-pill,.loupe .language-pill{color:#fff6df;background:#ffffff0a;border-color:#ffffff62;margin-left:12px}
+.showbar .language-pill:hover,.showbar .language-pill:focus-visible,.loupe .language-pill:hover{background:#fffde7;color:#103b30}
+.dtop .language-pill,.dialog-head .language-pill{margin-left:auto;margin-right:4px}
+.dtop>div:first-child,.dialog-head>div:first-child{min-width:0;overflow-wrap:anywhere}
+.loupe .language-pill{margin:0;background:none}
+html:lang(zh) body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',Arial,sans-serif}
+html:lang(zh) :is(h1,h2,h3,.loupe-copy h2,.scene-caption h1,.sourcelead h1){font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:600;letter-spacing:.01em;line-height:1.22}
+html:lang(zh) .sourcelead h1{font-size:clamp(40px,3.85vw,63px);margin-block:16px}
+html:lang(zh) :is(.sourcelead h1 i,.hero h1 i){font-style:normal;letter-spacing:.02em}
+html:lang(zh) :is(.eyebrow,.sourcelead .eyebrow){letter-spacing:.09em}
+html:lang(zh) .sourcelead>p{max-width:24em;line-height:1.7}
+html:lang(zh) .product .cardtxt h3,html:lang(zh) .card h3{font:600 16px/1.38 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+html:lang(zh) .cardtxt .line:first-child{flex-wrap:wrap;row-gap:3px}
+html:lang(zh) .hero h1{font-size:clamp(38px,4vw,60px)}
+html:lang(zh) .btn{letter-spacing:normal}
+html:lang(zh) .showbar b{letter-spacing:.03em}
+@media(max-width:885px){.showbar span i{display:none}.showbar>div{gap:1px}.showbar a,.showbar button{padding-inline:9px}}
+@media(max-width:740px){
+ .showbar>div{width:96%;gap:0;justify-content:space-between;min-height:44px}
+ .showbar .language-pill{min-width:37px;height:29px;margin:0 2px;padding:0 6px;font-size:12px}
+ .showbar button,.showbar a{font-size:13px;padding-inline:5px}
+ .showbar>div>span{font-size:0;gap:0;margin:0}
+ .showbar span b{font-size:10px}
+ .dialog-head,.dtop{gap:6px}
+ .dialog-head .language-pill,.dtop .language-pill{padding:0 6px;min-width:36px;height:29px;font-size:12px;margin-right:0}
+ .loupe-label{font-size:19px}
+ .loupe-opts{gap:6px}
+ .loupe .language-pill{min-width:35px;padding-inline:6px}
+ .loupe .loupe-opts [data-lens=hd]{padding-inline:8px;font-size:12px}
+ html:lang(zh) .scene .scene-caption h1{font-size:26px}
+ html:lang(zh) .sourcelead h1{font-size:clamp(31px,8.7vw,41px);line-height:1.22;margin-block:11px}
+ html:lang(zh) .sourcelead>p{line-height:1.55}
+ html:lang(zh) .hero h1{font-size:34px}
+ html:lang(zh) .product .cardtxt h3{font-size:15px}
+ html:lang(zh) .product .minor{font-size:12px;gap:3px;flex-wrap:wrap}
+}
+@media(max-width:460px){
+ .showbar>div>span{display:none}
+ .showbar>div{width:95%}
+ .showbar a,.showbar button{padding-inline:4px}
+ .showbar .language-pill{margin-right:0}
+}
+@media(max-width:367px){
+ .showbar button,.showbar a{padding-inline:2px;font-size:12px}
+ .loupe-label img{display:none}
+ .loupe-label{font-size:17px}
+ .loupe .loupe-opts button{padding-inline:5px}
+ html:lang(zh) .product .minor{font-size:11px}
+ html:lang(zh) .sourcelead>small{font-size:11px}
+}
+
+.grain,.scene-pic,.listing-window,.hero .room,.lens-detail{isolation:isolate}
+.grain{position:relative}
+.clarity-layer{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .38s cubic-bezier(.22,.68,.22,1)}
+.grain>.clarity-layer{object-fit:fill}
+.scene-pic:before{z-index:1}
+.cardwrap:hover .listing-window .clarity-layer,.lens-detail:hover>.clarity-layer{transform:scale(1.075)}
+.hero .room:has(.clarity-layer){overflow:hidden}
+.scene .lens-scene{z-index:3}
+@media(max-width:760px){
+ html:lang(zh) .dtop h2,html:lang(zh) .dialog-head h2{font-size:clamp(18px,5.15vw,24px);text-wrap:balance}
+ html:lang(zh) #title{letter-spacing:0}
+}
+
+.loupe .loupe-opts .language-pill:not(:disabled):hover,.loupe .loupe-opts .language-pill:focus-visible{color:#0b372e;background:#fff9e7}
+html:lang(zh) .dtop .eyebrow{font-size:12px}
+html:lang(zh) .dtop h2{line-height:1.35}
+@media(max-width:360px){.loupe-opts{gap:3px}.loupe-bar{width:96%}.loupe .loupe-opts [data-lens=hd]{font-size:11px;min-width:0;max-width:78px}}

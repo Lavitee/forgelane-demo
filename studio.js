@@ -27,7 +27,7 @@ function studio(){
  <div class="scene-pic">${s.items.map(([sku,x,y],i)=>`<button class="pin ${focusIndex===i?'lit':''}" data-a="pin:${i}" style="left:${x}%;top:${y}%" aria-label="Inspect ${product(sku).name}" aria-pressed="${i===focusIndex}"><span>${ico('Plus',16)}</span></button>`).join('')}</div>
  ${Lens.trigger('data-view-space',shown,'Enlarge '+s.tag,'lens-scene')}
  <div class="roomtabs">${btn('rooms',s.tag+' · '+(shown+1)+'/'+spaces.length,'here','LayoutGrid')}${ib('previous','ChevronLeft','Previous room')}${ib('forward','ChevronRight','Next room')}</div>
- <div class="scene-caption"><div class="eyebrow">Material study &nbsp; / &nbsp; ${s.tag}</div><h1>${s.name.replace('&','<em>&amp;</em>')}</h1></div>
+ <div class="scene-caption"><div class="eyebrow">Material study &nbsp; / &nbsp; ${s.tag}</div><h1>${e(s.name)}</h1></div>
  </div>
  <div class="selection"><div><div class="eyebrow">${ico('Layers',17)} Sourcing studio</div><h2>Source this room</h2><p>Explore the finishes, then price your quantities with factories in China.</p></div>
  <div class="pickrows">${s.items.map(([sku],i)=>{const p=product(sku);return `<button class="pickrow ${focusIndex===i?'lit':''}" data-a="detail:${sku}" data-point="${i}">${photo(p,'chipshot')}<span><b>${p.name}</b><small>${p.finish} · ${p.spec}</small></span><span class="rowprice">${money(p.price)}<small> / ${unitShort(p)}</small></span></button>`}).join('')}</div>

@@ -30,19 +30,19 @@ function factoryLine(r){
  const p=product(r.sku),old=mine4(r),msgs=relevant4(r),spec=FL.lineSpec(r).split(' | ');
  return `<div class="line"><div class="eyebrow">${r.id}　/　${r.sku}</div>${status(r)}</div>
  <h2>${e(r.title)}</h2>
- <div class="vendor-product">${photo(p,'makerphoto')}<div><small>${e(p.name)}</small><h3>${e(p.zh.split(' · ')[0])}</h3>
- <strong>${qty(r.qty)} <span>${zhUnit(p)} · ${p.unit}</span></strong><p>美元出厂价 · EXW</p></div></div>
+ <div class="vendor-product">${photo(p,'makerphoto')}<div><small>${e(p.sku)}</small><h3>${e(p.name)}</h3>
+ <strong>${qty(r.qty)} <span>${p.unit}</span></strong><p>美元出厂价 · EXW</p></div></div>
  ${r.fit?specCard(r):''}
  <div class="vendor-spec">${spec.map((s,i)=>`<div><small>${['尺寸要求','表面处理','材质','工艺与安装'][i]}</small><div>${e(s)}</div></div>`).join('')}</div>
  ${r.notes?`<div class="buyer-note"><b>买家备注</b><p>${e(r.notes)}</p></div>`:''}
- ${msgs.length?`<div class="buyer-note"><b>最近对话 · ${msgs.at(-1).by==='Buyer'?'买家':'本厂'}</b><p>${e(msgs.at(-1).text)}</p></div>`:''}
+ ${msgs.length?`<div class="buyer-note"><b>最近对话 · ${msgs.at(-1).by==='Buyer'?'买家':'本厂'}</b><p data-verbatim>${e(msgs.at(-1).text)}</p></div>`:''}
  ${r.stage==='open'&&!old?`<div class="actions vendor-send">${btn('bid','填写报价','solid','FileText')+btn('chat:'+factoryID,'买家对话','outline','MessageCircle')}</div>`:r.stage==='open'||r.stage==='sample'?sourcing(r):order(r)}`
 }
 function wireBid(){
  const form=dialog.querySelector('[data-form="bid"]'),r=request();
  form.classList.add('offer4');
  const n=document.createElement('div');n.className='quote-preview';form.querySelector('.packline').after(n);
- const calc=()=>{const v=Object.fromEntries(new FormData(form));
+ const calc=()=>{const v=Object.fromEntries(new FormData(form));Language.canonical(form,v);
  try{const pack=FL.fromPack(v.price,v.packSize,r.qty);n.innerHTML=`<span>每${zhUnit(product(r.sku))} <b>${money(pack.price)}</b></span><span>${qty(r.qty)} × 单价 <b>${money(FL.cents(pack,r.qty)/100)}</b></span>`+
   (Number(v.moq)>r.qty?'<em>起订量高于本单需求，买家需另行确认。</em>':'')+
   (v.spec.trim()!==FL.lineSpec(r)?'<em>与询价规格有差异，买家端将提示复核。</em>':'')}

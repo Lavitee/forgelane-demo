@@ -25,3 +25,11 @@ Third-party acknowledgements and license files are in [engine](engine/credits.tx
 在商品卡片左上角或房间右上角点全屏图标。轻点画面切换放大，双指缩放或拖动查看细节，恢复 100% 后可左右滑动切换图片。桌面端支持滚轮、方向键和 Esc。
 
 商品大图优先使用无损源文件。在支持 WebAssembly 的在线浏览器中，HD 模式会在设备上生成两倍分辨率的预览。点击「HD · 增强」可对照原图。图像仅为设计示意，实际用料、颜色及尺寸应以样品和规格为准。
+
+## Language and image quality
+
+[中文入口](https://lavitee.github.io/forgelane-demo/?lang=zh&v=9) · [English](https://lavitee.github.io/forgelane-demo/?lang=en&v=9)
+
+Use the top language button to change the interface without losing the current form. New visitors start in simplified Chinese. An explicit language link overrides the saved language. Prices are in USD, and dimensions retain their stated units. Original file excerpts, custom messages and notes stay in their source language.
+
+The viewer progressively loads lossless source images and uses on-device 2× enhancement for lower-resolution images in supported browsers. Reduced-data mode skips background enhancements. AI preview details are illustrative. Use the original and verify specifications before selecting materials.
