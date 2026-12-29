@@ -35,12 +35,37 @@ const cell5=[
  [[0,78,153,226,303,380],[0,83,163,246,313,380]],
  [[0,76,152,228,304,380],[0,82,158,231,310,380]]
 ];
-function cellStyle5(ix){
- const [xx,yy]=cell5[Math.floor(ix/25)],x=ix%5,y=Math.floor(ix/5)%5;
- const w=xx[x+1]-xx[x]-1.2,h=yy[y+1]-yy[y]-1.2;
- return `--x:${(xx[x]+0.6)*100/(380-w)}%;--y:${(yy[y]+0.6)*100/(380-h)}%;--crop:${38000/w}% ${38000/h}%`
+// Use the same normalized crop on the lightweight sheets and the lossless viewer.
+function frameOf(p){
+ if(p.design==null){
+  const ws=1/3.04,pos=[.0024,.5,.9976],sheet=['product','wood','tile','paint','steel'][Math.floor(p.idx/9)];
+  return {sheet,cls:'sheet'+Math.floor(p.idx/9),area:[pos[p.idx%3]*(1-ws),pos[Math.floor(p.idx%9/3)]*(1-ws),ws,ws]}
+ }
+ const ix=p.design,k=Math.floor(ix/25),[xx,yy]=cell5[k],x=ix%5,y=Math.floor(ix/5)%5;
+ const sheet='mat'+String.fromCharCode(65+k);
+ return {sheet,cls:'range5 '+sheet,area:[xx[x]+.6,yy[y]+.6,xx[x+1]-xx[x]-1.2,yy[y+1]-yy[y]-1.2].map(n=>n/380)}
 }
-const photo=(p,cl='')=>p.design!=null?`<div class="photo range5 mat${String.fromCharCode(65+Math.floor(p.design/25))} ${cl}" role="img" aria-label="${e(p.name)}" style="${cellStyle5(p.design)}"></div>`:`<div class="photo sheet${Math.floor(p.idx/9)} ${cl}" role="img" aria-label="${e(p.finish+' '+p.name)}" style="--x:${[.24,50,99.76][p.idx%3]}%;--y:${[.24,50,99.76][Math.floor((p.idx%9)/3)]}%"></div>`;
+function photo(p,cl=''){
+ const {cls,area:[x,y,w,h]}=frameOf(p);
+ const css=`--x:${100*x/(1-w)}%;--y:${100*y/(1-h)}%;--crop:${100/w}% ${100/h}%`;
+ return `<span class="photo ${cl}" role="img" aria-label="${e(p.finish+' '+p.name)}"><span class="grain ${cls}" style="${css}"></span></span>`
+}
+function productSlide(p){
+ const {sheet,area}=frameOf(p);
+ const preview=sheet==='product'?'assets/product.png':'assets/'+sheet+'.webp';
+ return {title:p.name,caption:p.sku+'  ·  '+p.finish+'  ·  '+p.spec,area,preview,source:sheet==='product'?preview:'assets/source/'+sheet+'.png',enhance:true}
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-view-sku],[data-view-space]');if(!b)return;
+ if(b.dataset.viewSpace!=null){
+  Lens.open(spaces.map(s=>Lens.room(s.id,s.name,s.tag)),Number(b.dataset.viewSpace));return
+ }
+ const sku=b.dataset.viewSku;
+ if(!b.closest('.product'))return Lens.open([productSlide(product(sku))]);
+ const grid=b.closest('.grid');
+ const ps=Array.from(grid.querySelectorAll('[data-view-sku]'),el=>product(el.dataset.viewSku));
+ Lens.open(ps.map(productSlide),ps.findIndex(p=>p.sku===sku));
+});
 const toast=t=>{clearTimeout(timer);$('#toast').textContent=t;$('#toast').classList.add('show');timer=setTimeout(()=>$('#toast').classList.remove('show'),3600)};
 function save(t){try{sessionStorage.setItem(DB,JSON.stringify(db));if(t)toast(t)}catch{toast('Storage unavailable · Export this session before closing.')}}
 function modal(title,body,wide=false,kicker='ForgeLane  /  Demo'){
@@ -65,7 +90,7 @@ function hero(){return liveStudio&&!LAB?sourceHero():studio()+roomRail()}
 function favorite(p){let on=db.saved.includes(p.sku);return ib('fav:'+p.sku,'Bookmark',on?'Remove from saved':'Save '+p.name,'favorite '+(on?'marked':''))}
 function card(p){return `<article class="product"><button class="product-link" data-a="detail:${p.sku}">${photo(p)}
  <div class="cardtxt"><div class="line"><h3>${p.name}</h3><b class="price">${money(p.price)}<small> / ${unitShort(p)}</small></b></div>
- <p>${p.finish} · ${p.spec}</p><div class="line minor"><span>MOQ ${qty(p.moq)}</span><span>USD · EXW</span></div></div></button>${favorite(p)}${listButton(p,true)}</article>`}
+ <p>${p.finish} · ${p.spec}</p><div class="line minor"><span>MOQ ${qty(p.moq)}</span><span>USD · EXW</span></div></div></button>${favorite(p)}${Lens.trigger('data-view-sku',p.sku,'Enlarge '+p.name)}${listButton(p,true)}</article>`}
 const cats=['All materials',...Object.keys(FL.groups)],types=[...new Set(products.map(p=>p.cat))];
 const unitShort=p=>p.unit==='each'?'ea':p.unit;
 const units=p=>({each:'pieces',piece:'pieces',length:'lengths',box:'boxes'}[p.unit]||p.unit+'s');
@@ -87,11 +112,12 @@ function filterPanel(){modal('Refine catalog',`<form data-form="filter"><label>P
  <label>Sort by<select name="sort">${opt('','Featured')+opt('price','Lowest unit price',filters.sort)+opt('moq','Lowest MOQ',filters.sort)}</select></label><div class="actions">${submit('Apply filters')}${btn('clear','Reset','outline')}</div></form>`)}
 function detail(p){
  const f=LAB?null:factory(p.factory);
- modal(p.name,`<div class="details"><div class="rel">${photo(p)}${favorite(p)}</div><div>
+ modal(p.name,`<div class="details"><div class="rel"><button type="button" class="lens-detail" data-view-sku="${p.sku}" aria-label="Enlarge ${e(p.name)}">${photo(p)}${Lens.hint()}</button>${favorite(p)}</div><div>
  <div class="line"><div class="bigprice">${money(p.price)} <small>/ ${p.unit}</small></div>${pill('USD · EXW')}</div><p class="note">Indicative demo price · Merchandise only</p>
  ${catalogSwitch(p)}${p.sku==='P128'?btn('fit','Check my existing holes','outline small','Ruler'):''}${row('Finish',p.finish)+row('Material',p.material)+row('Key spec',p.spec)+row('US reference',p.us)+row('Minimum',qty(p.moq)+' × '+p.unit)}
  <p>${e(p.detail)}</p><div class="note">Exact dimensions govern. Inch equivalents may be rounded. Confirm fit against a drawing and sample.</div>
- </div></div><div class="line splitfoot">${f?btn('maker:'+f.id,e(f.name),'link','Factory'):pill('Reference SKU')}<div class="actions">${listButton(p)}${quoteLive(p)}</div></div>`,true,p.cat+'  /  '+p.sku)
+ </div></div><div class="line splitfoot">${f?btn('maker:'+f.id,e(f.name),'link','Factory'):pill('Reference SKU')}<div class="actions">${listButton(p)}${quoteLive(p)}</div></div>`,true,p.cat+'  /  '+p.sku);
+ Lens.original(dialog.querySelector('.grain'),productSlide(p));
 }
 function makers(){
  return `<div class="pagehead"><div class="eyebrow">Manufacturer directory</div><h1>Meet the factories</h1><p>Explore production specialties and request a quote for a specific part. All profiles are fictional.</p></div>

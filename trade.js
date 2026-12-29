@@ -93,14 +93,26 @@ function overview(){
  const stats=maker?[[data.goods.filter(g=>g.published).length,'已上架','goods'],[waiting,'待报价','rfqs'],[deals().filter(d=>latest(d.id)).length,'已回标','rfqs']]:[[n,'Active factories','goods'],[data.goods.length,'Sample listings','goods'],[groups().length,'RFQs','rfqs']];
  return `<section class="hero ${maker?'maker':''}"><div><small class="eyebrow">${maker?'中国供应商 · '+esc(me.city):'Direct sourcing  /  Buyer'}</small>
  <h1>${maker?'工厂工作台':n?'Source from your<br><i>factory network.</i>':'Build your<br><i>factory network.</i>'}</h1>
- <p>${maker?esc(me.name)+'，在这里发布产品、接收询价，并向买家提交独立报价。':n?'Compare three factory bids for one cabinet order, then switch roles to try a reply.':'Connect your first supplier to start receiving product listings and private quotes.'}</p><div class="actions">${core}${secondary}</div></div><div class="room"></div></section>
+ <p>${maker?esc(me.name)+'，在这里发布产品、接收询价，并向买家提交独立报价。':n?'Compare three factory bids for one cabinet order, then switch roles to try a reply.':'Connect your first supplier to start receiving product listings and private quotes.'}</p><div class="actions">${core}${secondary}</div></div><div class="room">${Lens.trigger('data-room',maker?'roomsB3':'roomsA0',word('Enlarge room','放大房间图'),'lens-scene')}</div></section>
  <div class="stats">${stats.map(([n,label,key])=>`<button data-x="go:${key}"><strong>${n}</strong> <span>${label}</span></button>`).join('')}</div>
  <div class="columns"><section>${heading(word('Recent RFQs','最近询价'),btn('go:rfqs',word('View all','查看全部'),'','link'))}${rfqRows(4)}</section>
  <section>${heading(word('Conversations','近期消息'),btn('go:messages',word('Inbox','全部消息'),'','link'))}${threads(4)}</section></div>
- ${!maker?`<section>${heading('Material studio','<a class="link" href="index.html?demo=rooms">Explore 15 rooms</a>')}<div class="rooms">${['kitchen','roomsB1','roomsA3'].map((src,i)=>`<a href="index.html?space=${[0,8,6][i]}"><img src="assets/${src}.webp" alt=""><b>${['Kitchen','Patio','Laundry'][i]}</b></a>`).join('')}</div>${tip('Choose a reference piece and select Try RFQ to test a sample quote request.')}</section>`:''}`
+ ${!maker?`<section>${heading('Material studio','<a class="link" href="index.html?demo=rooms">Explore 15 rooms</a>')}<div class="rooms">${['kitchen','roomsB1','roomsA3'].map((src,i)=>`<a href="index.html?space=${[0,8,6][i]}"><span class="scene-window"><img src="assets/${src}.webp" alt=""></span><b>${['Kitchen','Patio','Laundry'][i]}</b></a>`).join('')}</div>${tip('Choose a reference piece and select Try RFQ to test a sample quote request.')}</section>`:''}`
 }
+function listingSource(g){
+ return g.picture?.startsWith('data:image/jpeg;base64,')?g.picture:g.scene?'assets/'+g.scene+'.webp':''
+}
+function listingSlide(g){
+ return g.picture?{title:g.name,caption:g.spec,preview:g.picture,source:g.picture}:Lens.room(g.scene,g.name,g.spec)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-listing],[data-room]');if(!b)return;
+ if(b.dataset.room)return Lens.open([Lens.room(b.dataset.room,maker?'衣帽间':'Living room','ForgeLane')]);
+ const items=b.closest('.cardwrap')?Array.from($('#catalog').querySelectorAll('[data-listing]'),el=>data.goods.find(g=>g.id===el.dataset.listing)):[data.goods.find(g=>g.id===b.dataset.listing)];
+ Lens.open(items.map(listingSlide),items.findIndex(g=>g.id===b.dataset.listing))
+});
 function listing(g){
- const url=g.picture?.startsWith('data:image/jpeg;base64,')?g.picture:g.scene?'assets/'+g.scene+'.webp':'';
+ const url=listingSource(g);
  return url?`<img class="picture" loading="lazy" src="${esc(url)}" alt="${esc(g.name)}">`:`<div class="picture placeholder">${icon('Package',38)}<span>${esc(g.cat)}</span></div>`
 }
 function catalog(){
@@ -111,14 +123,14 @@ function catalog(){
 }
 function cards(){
  const list=data.goods.filter(g=>(!category||category===g.cat)&&[g.name,g.spec,g.cat,g.company,g.city].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
- return list.length?`<section class="grid">${list.map(g=>`<button class="card" data-x="item:${g.id}">${listing(g)}<small>${esc(g.cat)} · ${esc(g.company)}</small><h3>${esc(g.name)}</h3><b>${usd(g.price)} / ${esc(g.unit)}</b><p>MOQ ${number(g.moq)} · ${g.days} ${word('days','天')} ${maker&&!g.published?'· 未上架':''}</p></button>`).join('')}</section>`:
+ return list.length?`<section class="grid">${list.map(g=>`<div class="cardwrap"><button class="card" data-x="item:${g.id}"><span class="listing-window">${listing(g)}</span><small>${esc(g.cat)} · ${esc(g.company)}</small><h3>${esc(g.name)}</h3><b>${usd(g.price)} / ${esc(g.unit)}</b><p>MOQ ${number(g.moq)} · ${g.days} ${word('days','天')} ${maker&&!g.published?'· 未上架':''}</p></button>${listingSource(g)?Lens.trigger('data-listing',g.id,word('Enlarge photo','查看大图')):''}</div>`).join('')}</section>`:
  empty('Package',word('No matching listings','暂无匹配商品'),word('Only products published by active factories appear here.','上传真实的产品照片和规格，发布后可供受邀买家询价。'),maker?btn('edit','上传商品','Plus'):btn('reset','Clear filters'))
 }
 function factoryRows(){
  return data.factories.map(f=>`<div class="member"><div class="initial">${esc(f.name[0])}</div><div class="flex"><b>${esc(f.name)}</b><small>${esc(f.city)} · ${esc(f.trade)}</small></div><div class="actions">${btn('talk:'+f.id,'Message','MessageCircle','small')+btn('ask:'+f.id,'Request quote','','small')}</div></div>`).join('')||empty('Factory','No active factories','A supplier appears here after accepting the invitation.','')
 }
 function item(g){
- dialog(g.name,`<div class="item">${listing(g)}<div><h3>${usd(g.price)} / ${esc(g.unit)}</h3><p>EXW · MOQ ${number(g.moq)} · ${g.days} ${word('production days','生产天数')}</p><p class="spec">${esc(g.spec)}</p><small>${esc(g.company)} · ${esc(g.city)}</small></div></div>
+ dialog(g.name,`<div class="item">${listingSource(g)?`<button type="button" class="lens-detail" data-listing="${g.id}" aria-label="${word('Enlarge photo','查看大图')}">${listing(g)}${Lens.hint()}</button>`:listing(g)}<div><h3>${usd(g.price)} / ${esc(g.unit)}</h3><p>EXW · MOQ ${number(g.moq)} · ${g.days} ${word('production days','生产天数')}</p><p class="spec">${esc(g.spec)}</p><small>${esc(g.company)} · ${esc(g.city)}</small></div></div>
  <div class="actions end">${maker?btn('toggle:'+g.id,g.published?'下架':'上架')+btn('edit:'+g.id,'编辑商品','Pencil','primary'):btn('talkitem:'+g.id,'Ask factory','MessageCircle')+btn('askitem:'+g.id,'Request quotes','FileText','primary')}</div>`,g.cat,true)
 }
 function edit(g={}){
@@ -133,10 +145,11 @@ function edit(g={}){
 }
 async function imageData(f){
  if(f.size>12582912||!['image/jpeg','image/png','image/webp'].includes(f.type))throw Error('请选择 12 MB 以内的 JPG、PNG、WebP 照片。');
- const img=await createImageBitmap(f),canvas=document.createElement('canvas'),s=Math.min(1,1400/Math.max(img.width,img.height));
+ const img=await createImageBitmap(f),canvas=document.createElement('canvas'),s=Math.min(1,1920/Math.max(img.width,img.height));
  canvas.width=Math.max(1,Math.round(img.width*s));canvas.height=Math.max(1,Math.round(img.height*s));
  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);img.close();
- const result=canvas.toDataURL('image/jpeg',.84);return result.length<2300000?result:canvas.toDataURL('image/jpeg',.62)
+ for(const q of [.92,.86,.78,.70]){const result=canvas.toDataURL('image/jpeg',q);if(result.length<2300000)return result}
+ return canvas.toDataURL('image/jpeg',.62)
 }
 
 function requestForm(g={},only='',question=false){

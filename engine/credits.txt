@@ -11,3 +11,6 @@ English recognition data from https://github.com/tesseract-ocr/tessdata_fast
 PDF.js 5.6.205, Mozilla Foundation https://github.com/mozilla/pdf.js
 See Apache-2.0.txt, pdf-LICENSE.txt, tesseract-core-LICENSE.txt and license notices in this folder.
 Use as a draft only. Catalog suggestions do not verify products or dimensions.
+The optional live HD viewer uses @upscalerjs/default-model 1.0.0 (2x RDN), MIT © 2022 Kevin Scott.
+https://upscalerjs.com/models/available/upscaling/default-model/
+See detail/LICENSE. This enhancement is for visual preview only. The original remains available.

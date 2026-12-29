@@ -19,3 +19,9 @@ This is a fictional product design walkthrough for US renovation buyers and Chin
 Open `index.html` after extracting the archive for a basic offline tour. To use the drawing and photo analysis tools, use the hosted demo or run `python3 -m http.server 8080 --bind 127.0.0.1` in this directory and open [localhost](http://127.0.0.1:8080/).
 
 Third-party acknowledgements and license files are in [engine](engine/credits.txt) and [assets](assets/lucide-license.txt).
+
+## 图片预览
+
+在商品卡片左上角或房间右上角点全屏图标。轻点画面切换放大，双指缩放或拖动查看细节，恢复 100% 后可左右滑动切换图片。桌面端支持滚轮、方向键和 Esc。
+
+商品大图优先使用无损源文件。在支持 WebAssembly 的在线浏览器中，HD 模式会在设备上生成两倍分辨率的预览。点击「HD · 增强」可对照原图。图像仅为设计示意，实际用料、颜色及尺寸应以样品和规格为准。

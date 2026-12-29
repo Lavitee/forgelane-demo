@@ -25,6 +25,7 @@ function studio(){
  return `<section class="studio" aria-label="Source by room">
  <div class="scene sc-${s.id}" aria-label="${s.tag} concept">
  <div class="scene-pic">${s.items.map(([sku,x,y],i)=>`<button class="pin ${focusIndex===i?'lit':''}" data-a="pin:${i}" style="left:${x}%;top:${y}%" aria-label="Inspect ${product(sku).name}" aria-pressed="${i===focusIndex}"><span>${ico('Plus',16)}</span></button>`).join('')}</div>
+ ${Lens.trigger('data-view-space',shown,'Enlarge '+s.tag,'lens-scene')}
  <div class="roomtabs">${btn('rooms',s.tag+' · '+(shown+1)+'/'+spaces.length,'here','LayoutGrid')}${ib('previous','ChevronLeft','Previous room')}${ib('forward','ChevronRight','Next room')}</div>
  <div class="scene-caption"><div class="eyebrow">Material study &nbsp; / &nbsp; ${s.tag}</div><h1>${s.name.replace('&','<em>&amp;</em>')}</h1></div>
  </div>
@@ -271,7 +272,7 @@ function fitReview(r,list){
 }
 
 function sceneTiles(dialogue){
- return spaces.map((x,i)=>`<button type="button" class="tile5 ${i===shown?'here':''}" data-a="scene:${i}" aria-pressed="${i===shown}"><span class="swatch5 sc-${x.id}"></span><span>${x.tag}${dialogue?'<small>'+x.name.replace('&','&amp;')+'</small>':''}</span></button>`).join('')
+ return spaces.map((x,i)=>`<button type="button" class="tile5 ${i===shown?'here':''}" data-a="scene:${i}" aria-pressed="${i===shown}"><span class="scene-window"><span class="swatch5 sc-${x.id}"></span></span><span>${x.tag}${dialogue?'<small>'+x.name.replace('&','&amp;')+'</small>':''}</span></button>`).join('')
 }
 function roomRail(){
  return `<section class="rail5"><div class="line"><h2>Explore by room</h2>${btn('rooms','All '+spaces.length+' rooms','link','LayoutGrid')}</div><div class="reel5">${sceneTiles(false)}</div></section>`
