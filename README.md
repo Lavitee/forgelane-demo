@@ -1,0 +1,21 @@
+# ForgeLane • Interactive sourcing demo
+
+[Open the demo](https://lavitee.github.io/forgelane-demo/) · [工厂工作台](https://lavitee.github.io/forgelane-demo/workspace.html?view=factory) · [三家回标比价](https://lavitee.github.io/forgelane-demo/workspace.html?view=compare)
+
+This is a fictional product design walkthrough for US renovation buyers and Chinese manufacturers. No signup, backend, payments or actual trading. Use sample data only. All prices, companies and transactions are illustrative. The demo stores changes in this browser tab where supported. Closing it ends the session. Sample exchanges are visible by switching roles in the same tab.
+
+## 两分钟试用
+
+1. 在「场景选材」点房间里的加号，查看材料规格，点 **Try RFQ · 询价**。
+2. 勾选一家或多家示例工厂，发起模拟询价。点 **Factory view** 进入对应工厂，填写报价，再点「买家比价」。
+3. 点「回标比价」打开预置案例。38 件橱柜的三份报价中，有一家规格不符且起订量为 50 件。两份可比报价的货值相差 377.34 美元。示例按出厂价计算。
+4. 点「对话」发一条样例消息，切换角色回复。点「工厂端」试着发布示例商品。
+5. 回到首页，使用 **Floor plan** 或 **Room photo** 查看图纸和照片分析。浏览器在本机处理图片，结果仅供人工复核。
+
+公开演示仅用于体验。账号、企业、项目及价格均为虚构。不同访客之间不会共享消息、报价、图片或订单。请勿填写真实商业资料。
+
+## Local preview
+
+Open `index.html` after extracting the archive for a basic offline tour. To use the drawing and photo analysis tools, use the hosted demo or run `python3 -m http.server 8080 --bind 127.0.0.1` in this directory and open [localhost](http://127.0.0.1:8080/).
+
+Third-party acknowledgements and license files are in [engine](engine/credits.txt) and [assets](assets/lucide-license.txt).

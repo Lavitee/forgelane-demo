@@ -1,0 +1,13 @@
+ForgeLane browser-side analysis. All assets loaded from this site.
+TensorFlow.js + WASM backend 4.22.0, Google LLC, Apache 2.0
+https://github.com/tensorflow/tfjs
+DeepLab ADE20K graph, 1-byte quantization. Original TF Hub model
+https://tfhub.dev/tensorflow/tfjs-model/deeplab/ade20k/1/quantized/1/1
+Manifest shard filename changed to weights.bin, no changes to parameters.
+https://github.com/tensorflow/tfjs-models/tree/master/deeplab
+Tesseract.js 7.0.0 and Tesseract.js-core 7.0.0
+https://github.com/naptha/tesseract.js
+English recognition data from https://github.com/tesseract-ocr/tessdata_fast
+PDF.js 5.6.205, Mozilla Foundation https://github.com/mozilla/pdf.js
+See Apache-2.0.txt, pdf-LICENSE.txt, tesseract-core-LICENSE.txt and license notices in this folder.
+Use as a draft only. Catalog suggestions do not verify products or dimensions.
