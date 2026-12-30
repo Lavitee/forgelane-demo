@@ -1,0 +1,467 @@
+/* Shared product data, distinct layouts, based on the space available to the user. */
+:root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);--rail-offset:78px}
+html{scroll-padding-bottom:24px}
+body .scene-pic{touch-action:pan-y pinch-zoom}
+.railTools,.shelfTitle,.shelfLinks,.selectionLine,.artlinks{display:flex;align-items:center;gap:10px}
+.railTools{gap:8px}
+body .rail5 .railTools .icon-btn{border-radius:50%;color:var(--ink);width:44px;height:44px;border:1px solid var(--line);padding:0}
+body .rail5 .railTools .icon-btn:hover{background:var(--ice);color:var(--deep)}
+body .rail5 .reel5{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+body .reel5 .tile5{scroll-snap-align:start}
+body .import-hero .roomtabs .btn,body .import-hero .lens-scene{min-height:44px;min-width:44px}
+body .import-hero .roomtabs .here{white-space:nowrap}
+body .import-hero .scene .pin{min-width:44px;min-height:44px}
+body .workHero .actions .btn{white-space:normal}
+body :is(.dialog-head,.dtop) :is([data-language],.icon-btn,.close){min-height:44px;min-width:44px;display:grid;place-items:center;padding:0;flex:none}
+body :is(.dialog-head,.dtop)>div:first-child{min-width:0}
+body .dialog-head h2,body .dtop h2{overflow-wrap:anywhere}
+body .dialog-body .splitfoot:has(a[href*="reference="]) .btn{min-height:46px}
+body .details .rel{min-width:0}
+body .details .lens-detail{width:100%}
+body .details .artlinks .artnote{margin:0}
+html body .btn:focus-visible,html body button:focus-visible{outline:3px solid #994325;outline-offset:1px}
+body dialog :is(button.close,button[data-a=close]):focus:not(:focus-visible){outline:none}
+body .take-grid,.review4,.sheet-panel,.send-card{min-width:0}
+body .take-grid .dock4{background:white;box-shadow:0 -6px 30px #172c550e;min-width:0}
+body .take-grid .dock4 .btn{min-height:46px}
+body :is(.take-grid,.factory-matches) .material-link b{overflow-wrap:anywhere}
+
+/* A single catalog and filter state survives rotation and resizing. */
+#catalog.materialShelf{margin:34px 0 66px;scroll-margin-top:6px;min-width:0;position:relative}
+.shelfTitle,.selectionLine{justify-content:space-between}
+.shelfTitle{padding:9px 0 12px;gap:6px 12px;flex-wrap:wrap}
+.shelfTitle h2{display:flex;gap:10px;align-items:center;margin:0}
+body .shelfTitle h2 small{display:inline-flex;line-height:1.2;padding:4px 9px;color:var(--deep);background:var(--ice);font:600 13px var(--sans);border-radius:8px;letter-spacing:0}
+.shelfLinks{gap:22px}
+.shelfTop{display:contents}
+#catalog .catalog-tools{position:sticky;top:0;display:flex;align-items:center;gap:10px;flex-flow:row nowrap;width:100%;padding:10px 0;background:white;z-index:12;height:var(--rail-offset);margin:0 0 16px;border-bottom:1px solid var(--line)}
+#catalog .catalog-tools .search{display:flex;align-items:center;flex:1;max-width:unset;min-width:0;gap:10px;padding:4px 5px 4px 16px;margin:0;height:52px;border-radius:13px}
+#catalog .catalog-tools .search>svg{color:var(--muted);flex-shrink:0}
+#catalog .catalog-tools :is(.refine,.allKinds){flex:none;margin:0;min-height:49px;padding:0 17px;font-size:14px;display:flex;gap:8px;align-items:center;border-color:var(--line)}
+#catalog .catalog-tools .refine.applied{background:var(--ice);color:var(--deep)}
+#catalog .search input{padding:0;min-width:0;flex:1;width:100%;border:0;border-radius:6px;box-shadow:none;font-size:16px;line-height:1.3;min-height:42px}
+#catalog .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #244ee11a}
+#catalog .search button{display:inline-flex;flex:none;height:42px;min-height:42px;width:auto;padding:0 19px;gap:7px;font-size:14px}
+#catalog .search button svg{display:none}
+#catalog .filters{display:block;position:sticky;margin:0;min-width:0;width:100%;top:var(--rail-offset);align-self:start;background:white;z-index:9}
+#catalog .filters .tabs{margin:0;padding:0;display:flex;align-items:stretch;gap:5px;min-width:0;width:100%}
+#catalog .filters .tabs .chip{border-radius:10px;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 12px;text-align:left;flex-shrink:0;min-width:0;font-size:14px;font-weight:500}
+#catalog .filters .tabs .selected{background:var(--ice);color:var(--deep);font-weight:650}
+#catalog .filters .chip small{font:500 12px var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;color:inherit}
+.shelfResults{min-width:0}
+.selectionLine{background:#f5f7fd;padding:2px 12px;line-height:1.45;border-radius:11px;margin-bottom:12px}
+.selectionLine strong{font-size:14px;font-weight:570;overflow-wrap:anywhere}
+.selectionLine .btn{flex:none;font-size:14px}
+body .materialShelf .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 17px;align-items:stretch}
+body #catalog .product{display:flex;flex-direction:column;min-width:0;position:relative}
+body #catalog .product-link{flex:1;display:flex;flex-direction:column;height:auto;padding:0;align-items:stretch}
+body #catalog .product .cardtxt{display:flex;flex-direction:column;flex:1;text-align:left;min-width:0}
+body #catalog .product .stockid+.line{flex-direction:column;align-items:start;gap:5px}
+body #catalog .product .cardtxt p{margin:7px 0 13px;min-height:0;font-size:13px}
+body #catalog .product .minor{margin-top:auto;width:100%;padding-top:10px}
+body #catalog .product .addline{min-height:44px}
+body #catalog .product .photo{width:100%;height:auto;aspect-ratio:1.2;background:#f5f4f2}
+body .grid .lens-launch,body .product button.favorite{top:10px;margin:0}
+body .product .price{color:#152342;font-size:18px}
+body .grid button.favorite.marked{color:white;background:var(--blue)}
+@media(min-width:961px){
+ .shelfBody{display:grid;grid-template-columns:clamp(184px,16.4vw,241px) minmax(0,1fr);gap:clamp(18px,2vw,36px);align-items:start}
+ #catalog .filters{top:calc(var(--rail-offset) + 12px);border-right:1px solid var(--line);padding:0 10px 0 0}
+ #catalog .filters .tabs{flex-direction:column;flex-wrap:nowrap;gap:2px;max-height:calc(100dvh - var(--rail-offset) - 32px);overflow-y:auto;overflow-x:hidden;padding:3px 6px 3px 3px;scrollbar-width:thin}
+ #catalog .filters .tabs .chip{width:100%;white-space:normal;border:0;font-size:14px}
+ #catalog .filters .tabs .chip:not(.selected):not(:hover){background:transparent}
+ body .materialShelf .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,212px),1fr))}
+ body .shelfLinks .btn{font-size:15px}
+}
+@media(min-width:1250px){
+ body .materialShelf .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1441px){
+ body .wrap,body .showbar>div{max-width:1520px;width:min(90%,1520px)}
+ body .materialShelf .grid{gap:24px 20px}
+ body .hero.workHero .room{min-height:265px}
+ body .import-hero .sourcelead p{font-size:19px}
+ html body .import-hero{gap:5.8%}
+ html body .import-hero .scene{aspect-ratio:1.62}
+ body .heroAction .uploadmain{min-height:56px;padding-inline:28px}
+}
+@media(min-width:1700px){
+ body .materialShelf .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:960px){
+ :root{--rail-offset:68px}
+ #catalog .shelfBody{display:block}
+ #catalog .filters{top:calc(var(--rail-offset) - 1px);padding:0 0 9px;box-shadow:0 10px 16px -17px #16285666}
+ #catalog .catalog-tools{margin:0;border:none;padding:8px 0}
+ #catalog .filters .tabs{flex-flow:row nowrap;gap:7px;overflow-x:auto;scrollbar-width:none;scroll-padding-left:5px}
+ #catalog .filters .tabs::-webkit-scrollbar{display:none}
+ #catalog .filters .tabs .chip{font-size:13px;min-height:44px;padding:6px 13px}
+ #catalog .filters .tabs .chip small{display:none}
+ .shelfResults{margin-top:6px}
+ .railTools .icon-btn{display:none}
+ body .catalog-tools :is(.refine,.allKinds){min-height:44px}
+ #catalog .filters .tabs .chip:focus-visible{outline-offset:-3px}
+}
+@media(min-width:621px) and (max-width:960px){
+ body .materialShelf .grid{gap:18px 13px}
+ #catalog .product .cardtxt{padding:10px}
+ #catalog .product .minor{font-size:11px}
+ body .product .price{font-size:16px}
+ body .import-hero .tryset{margin-top:11px}
+ body .rail5 .reel5{grid-auto-columns:30%}
+}
+
+
+/* The comparison is driven by the same eligibility check at every width. */
+.bidSwitch{display:none}
+body .bidCollection .offer{display:flex;min-width:0;flex-direction:column;margin:0}
+body .bidCollection .offer .actions{margin-top:auto;padding-top:16px;align-items:stretch}
+body .bidCollection .offer .actions .btn{min-height:44px;padding:7px 11px;white-space:normal;justify-content:center}
+body .bidCollection .offer .line .pill{margin:0}
+body .bidCollection .offer>.line{gap:7px;flex-wrap:wrap}
+body .bidCollection .offer .tip{margin:3px 0;font-size:14px}
+body .bidCollection .offer>.spec{margin:7px 0;overflow-wrap:anywhere}
+body .bidCollection .offer .numbers{margin:14px 0 8px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;overflow-wrap:anywhere}
+body .bidCollection .offer .numbers small{display:block}
+body .bidCollection .offer .numbers div:nth-child(2) b{color:var(--deep)}
+body .bidCollection .offer .numbers div b{display:block}
+body dialog[data-watch] .insight{margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:17px 20px}
+body dialog[data-watch] .insight div{padding:0;display:block}
+body dialog[data-watch] .insight div strong{display:block;margin-top:2px;overflow-wrap:anywhere}
+body dialog[data-watch] .insight div+div{padding-left:22px;border-left:1px solid #ffffff29}
+body dialog[data-watch] .heading{margin:17px 0 12px}
+body dialog[data-watch] .context{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;padding:12px 16px;border:none}
+body dialog[data-watch] .context p{margin:0;overflow-wrap:anywhere}
+body dialog[data-watch] .context b{font-size:15px}
+body dialog[data-watch] .offer>small{color:var(--muted)}
+body dialog[data-watch] .end{margin-top:14px}
+body dialog[data-watch] .dtop{align-items:center;margin:0 0 8px;padding:0 0 12px}
+body dialog[data-watch] .dtop .language-pill{align-self:center}
+body dialog[data-watch] .dtop h2{font-size:clamp(21px,2vw,28px)}
+@media(min-width:961px){
+ body dialog[data-watch]:has(.multiple){width:min(94vw,1280px);max-width:unset;padding:clamp(20px,2vw,30px);max-height:94dvh}
+ .bidCollection.multiple{display:grid;gap:clamp(12px,1.3vw,20px);grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bidCollection.multiple:has(.offer:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bidCollection.multiple .offer>.line{flex-direction:column;align-items:start;justify-content:start;gap:9px}
+ body .bidCollection.multiple .offer{padding:clamp(14px,1.4vw,22px)}
+ .bidCollection.multiple .offer>.line b{font-size:clamp(16px,1.3vw,19px)}
+ body .bidCollection.multiple .offer .actions .btn{flex:1 1 auto;font-size:13px}
+ body dialog[data-watch]>.tip{font-size:13px;line-height:1.5}
+ body dialog:has(form[data-form=offer]){width:min(93vw,938px);max-height:94dvh}
+ body dialog[open]:has(form[data-form=offer]){display:grid;grid-template-columns:minmax(230px,.68fr) minmax(0,1.32fr);gap:12px 26px;align-items:start}
+ body dialog:has(form[data-form=offer]) .dtop{grid-column:1/-1;margin-bottom:0;padding:0 0 12px}
+ body dialog:has(form[data-form=offer]) .context{padding:24px;line-height:1.6;border:none;overflow-wrap:anywhere;position:sticky;top:0}
+ body dialog:has(form[data-form=offer]) .context b{font-size:19px;display:block;padding-bottom:12px;border-bottom:1px solid #d9e0ee}
+ body dialog form[data-form=offer]{min-width:0}
+ body.trade-site dialog.wide:has(.item){width:min(90vw,950px)}
+}
+@media(max-width:960px){
+ .bidSwitch{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 2px 10px;scrollbar-width:thin}
+ .bidSwitch button{display:flex;flex-direction:column;flex:1 0 calc((100% - 14px)/3);min-width:0;align-items:start;padding:11px 9px;border:1px solid var(--line);border-radius:11px;background:#fff;line-height:1.2;scroll-snap-align:start;font-family:var(--sans);gap:6px;color:var(--muted);text-align:left}
+ .bidSwitch button span,.bidSwitch button b{display:block;width:100%;white-space:normal;overflow-wrap:anywhere;font-size:13px}
+ .bidSwitch button b{font-size:15px;color:var(--ink);font-weight:640}
+ .bidSwitch button[aria-pressed=true]{border-color:var(--blue);background:var(--ice)}
+ .bidSwitch button[aria-pressed=true] :is(b,span){color:var(--deep)}
+ body .bidCollection.multiple .offer:not(.chosen){display:none}
+ body .bidCollection.multiple .offer .actions .btn{flex:1}
+ body .bidCollection.multiple .offer.chosen{box-shadow:none;border-color:#d7dff0}
+ body dialog[data-watch] .insight div+div{padding-left:10px}
+ body dialog[data-watch] .insight{margin-bottom:10px}
+ body dialog[data-watch] .insight strong{font-size:20px}
+ body .bidCollection .offer>.line{flex-direction:row;align-items:center}
+}
+@media(max-width:620px){
+ body dialog[data-watch] .insight{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px 16px;gap:6px 10px}
+ body dialog[data-watch] .insight div.speed{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;border-top:1px solid #ffffff26;border-left:none;padding:6px 0 0}
+ body dialog[data-watch] .insight div.speed strong{font-size:14px}
+ body dialog[data-watch] .insight div strong{font-size:clamp(19px,5.5vw,24px)}
+ body dialog[data-watch] .insight div small{font-size:12px}
+ body dialog[data-watch] .context{line-height:1.45;font-size:14px;gap:4px}
+ body dialog[data-watch] .heading{margin:13px 0 10px}
+ body dialog[data-watch] .offer>.line b{font-size:16px}
+ body dialog[data-watch] .bidSwitch button{padding:10px 7px}
+ .bidSwitch button span{font-size:12px}
+ .bidSwitch button b{font-size:13px;letter-spacing:-.025em}
+ body .bidCollection .offer .actions{gap:8px}
+ body .bidCollection .offer .actions .btn{font-size:13px;flex:auto;padding-inline:9px}
+ body .bidCollection .offer .actions .primary{flex-basis:100%}
+}
+@media(max-width:360px){
+ body dialog[data-watch] .bidSwitch button{padding:10px 5px}
+ .bidSwitch button b,.bidSwitch button span{font-size:11.5px}
+}
+
+
+/* Product panels and quote forms */
+#dialog-title[tabindex="-1"]:focus,#title[tabindex="-1"]:focus{outline:0}
+#dialog .dialog-body:has(.details){padding:0 clamp(20px,2vw,34px)}
+#dialog .dialog-body:has(.details) .dialog-head{position:sticky;z-index:6;top:0;align-items:center;gap:12px;margin:0 0 18px;padding:18px 0;background:white;border-bottom:1px solid var(--line)}
+#dialog .dialog-body:has(.details) .dialog-head h2{margin:4px 0 0}
+#dialog .dialog-body:has(.details) .language-pill{align-self:center}
+#dialog .details .size5 .chip{min-height:44px;height:auto;white-space:normal}
+.detailMaker{margin-top:10px}
+.detailMaker .btn{white-space:normal;text-align:left;font-size:15px}
+#dialog .dialog-body .itemActions{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;z-index:6;margin:14px 0 0;padding:14px 0;background:white;box-shadow:0 -7px 13px -15px #152554;border-top:1px solid var(--line)}
+#dialog .itemActions .actions{align-items:stretch;gap:11px;flex-wrap:nowrap}
+#dialog .itemActions .btn{font-size:15px;padding:0 20px;min-height:48px}
+.orderMeta{display:grid;gap:2px;min-width:0;line-height:1.3}
+.orderMeta small{color:var(--muted);font-size:12px;letter-spacing:.04em}
+.orderMeta b{font-size:17px;color:var(--ink);font-weight:650}
+@media(min-width:831px){
+ #dialog:has(.details){width:min(94vw,1080px);max-height:93dvh;scroll-padding-block:110px 90px}
+ #dialog .details{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+ #dialog .details .rel{position:sticky;top:110px;width:100%;max-width:none;margin:0}
+ #dialog .details .photo{width:100%;max-width:none;max-height:calc(90dvh - 235px);aspect-ratio:1;min-height:200px}
+ #dialog .details .size5{padding:14px}
+ #dialog .details .kv{padding:10px 0}
+ #dialog .details .size5 .chip{font-size:14px}
+}
+@media(min-width:851px){
+ body .take-grid .sheet-panel{position:sticky;top:16px;max-height:calc(100dvh - 38px);overflow-y:auto;scrollbar-width:thin}
+ body .take-grid .sheet-panel:has(.readmore[open]){padding-right:9px}
+ body .take-grid .send-card{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow-y:auto;scrollbar-width:thin}
+ body .take-grid .photo-doc{max-width:100%}
+}
+@media(max-width:830px){
+ html{scroll-padding-bottom:calc(74px + var(--safe-b))}
+ body:has(.take-grid:not(.factory-matches)){scroll-padding-bottom:148px}
+ body :is(input:not([type=checkbox],[type=radio]),textarea,select){font-size:16px;scroll-margin:88px 0 144px}
+ body .showbar{padding-top:var(--safe-t)}
+ body .showbar>div{padding-inline:max(0px,env(safe-area-inset-left) - 3vw) max(0px,env(safe-area-inset-right) - 3vw)}
+ body #root header .top nav,body #portal header .top nav{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
+ body #root header nav .btn.mobile-new:not(.current){color:var(--muted)}
+ body #root header nav .mobile-new{position:relative}
+ body #root header nav .mobile-new em{position:absolute;left:calc(50% + 7px);top:0;background:var(--blue);font:650 11px/18px var(--sans);border-radius:12px;min-width:18px;padding:0 4px;color:white;box-shadow:0 0 0 2px white}
+ body #root header nav .btn.current,body #portal header nav button.here{background:var(--ice);border-radius:12px;box-shadow:none;color:var(--deep)}
+ body #root header nav .btn svg,body #portal header nav button svg{flex:none}
+ body .take-grid .dock4{z-index:7;position:sticky;bottom:calc(68px + var(--safe-b));border-radius:15px;gap:7px;padding:9px 12px}
+ body .take-grid .dock4 span{font-size:13px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+ body .take-grid .dock4 .btn{flex-shrink:0;padding-inline:14px}
+ body .take-grid .readitem{scroll-margin-bottom:155px}
+ body .take-grid .readitem :is(.material-link,.tick),body .take-grid .readmore summary{min-height:44px;align-content:center}
+ body .steps4{margin-top:4px}
+ body .take-head>.link,body .take-grid .review4>.line .btn,body .take-grid .docbar .btn{min-height:44px}
+ body .take-grid .send-card>.btn{min-height:48px}
+ body .trade-site .who,body #portal .who{min-height:44px}
+ body #connection{min-height:44px}
+ body #portal .stats>button{min-height:48px}
+ body #portal .job .flex{min-width:0;overflow-wrap:anywhere}
+ body #portal .member .actions .btn{min-height:44px}
+ body #portal .filter{margin:0 0 14px;position:sticky;top:0;background:white;z-index:8;padding-block:9px}
+ body #portal .filter :is(label,select){min-height:49px}
+ body #portal .filter #query{min-width:0;width:100%}
+ body dialog.conversation-shell{border-radius:0;max-height:100dvh;max-width:100vw}
+ body .talk-write textarea,body #live textarea,body form textarea,body form select,body form input:not([type=checkbox],[type=radio]){font-size:16px}
+ body #live .lv-start{padding-bottom:max(24px,var(--safe-b))}
+ body #live .lv-intro,body #live .lv-top{padding-top:max(14px,var(--safe-t))}
+ body #live :is(.lv-ico,.lv-lang),body .talk-write button,body .talk-head button{min-width:44px;min-height:44px}
+ body .talk-prefs :is(select,button){min-height:44px}
+ body #live .lv-card-btn,body #live .lv-btn.whole{min-height:46px}
+ body .lv-line a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:620px){
+ :root{--rail-offset:64px}
+ body .showbar>div{gap:0;height:58px}
+ body .showbar .flbrand{font-size:21px;gap:6px}
+ body .showbar :is(a,button):not(.flbrand,.room-link){font-size:13px;font-weight:580;padding:0 6px;min-width:44px;justify-content:center}
+ body .showbar .room-link svg{margin:auto}
+ body .showbar button.navmore{padding:0;min-width:44px}
+ body .showbar .on{box-shadow:none;border-radius:10px;background:var(--ice);color:var(--deep)}
+ body #root header nav .btn,body #portal header nav button{font-size:12px;font-weight:550}
+ html body .import-hero{margin-top:12px}
+ html body .import-hero .scene{aspect-ratio:1.42;border-radius:18px}
+ html body .import-hero .sourcelead{padding-top:18px}
+ body .import-hero .sourcelead .eyebrow{letter-spacing:.09em}
+ body .roomtabs .btn.here{max-width:41vw;text-overflow:ellipsis;overflow:hidden}
+ body .scene .roomtabs .icon-btn,body .scene .lens-scene{width:44px;height:44px;padding:0}
+ body .scene .roomtabs{background:#131c30a8}
+ body .rail5 .btn{min-height:44px}
+ body .sourcelead .trial,.heroAction .peek{min-height:44px}
+ body .import-hero .tryset{flex-wrap:wrap;row-gap:0}
+ body .shelfTitle{gap:5px;flex-wrap:wrap;padding-bottom:3px}
+ body .shelfLinks{gap:16px}
+ body .shelfLinks .btn{font-size:13px;gap:5px;min-height:44px}
+ body .shelfLinks .btn svg{width:16px}
+ #catalog .shelfTitle h2{font-size:21px}
+ #catalog .shelfTitle h2 small{display:inline-flex}
+ #catalog .catalog-tools{gap:7px;padding-block:8px}
+ #catalog .catalog-tools .search{height:48px;min-height:0;padding:2px 3px 2px 10px;gap:5px;border-radius:12px}
+ #catalog .search>svg{width:17px}
+ #catalog .search input{font-size:16px;background:transparent;appearance:none}
+ #catalog .search input::placeholder{font-size:13px}
+ #catalog .search button{width:44px;min-width:44px;height:42px;padding:0;display:flex;align-items:center;justify-content:center}
+ #catalog .search button svg{display:block;width:19px;height:19px}
+ #catalog .search button span,#catalog .catalog-tools .allKinds span{display:none}
+ #catalog .catalog-tools :is(.refine,.allKinds){height:47px;min-height:44px;min-width:44px;gap:5px;margin:0;font-size:13px;padding:0 10px}
+ #catalog .catalog-tools .allKinds{padding:0}
+ #catalog .catalog-tools :is(.refine,.allKinds) svg{display:block;width:18px;height:18px}
+ body #catalog.materialShelf .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}
+ body #catalog .product .photo{aspect-ratio:1}
+ body #catalog .product .price{font-size:16px}
+ body #catalog .product .cardtxt p{font-size:12px;line-height:1.48}
+ body #catalog .product .minor{padding-top:8px;font-size:11.5px}
+ body #catalog .product .cardtxt h3{font-size:15px;min-width:0}
+ body .product button.favorite,body .grid .lens-launch{width:44px;height:44px;top:2px;min-height:44px;min-width:44px;background:#ffffffe8;background-clip:padding-box;border:5px solid transparent;box-shadow:none;filter:drop-shadow(0 2px 4px #18254910)}
+ body .grid button.favorite.marked{background-clip:padding-box}
+ body .grid .lens-launch{left:2px}
+ body .product button.favorite{right:2px}
+ body :is(.detailMaker,.cardwrap) .btn{min-height:44px}
+ body .materialShelf .product-link .grain{padding:5px 0 0}
+ body .cardwrap .card .picture{aspect-ratio:1.2;max-height:300px}
+ body #portal .workHero.hero .eyebrow{letter-spacing:.05em}
+ body .columns>section .heading{align-items:center}
+ body .columns>section .heading .btn{min-height:44px;font-size:14px}
+}
+
+
+/* Phone sheets keep close, submit and inquiry controls in reach. */
+@media(max-width:620px),(max-height:510px) and (max-width:960px){
+ body #dialog[open]:not(.loupe),body.trade-site dialog[open]:not(.flmenu,.loupe,.conversation-shell){
+  --edge-pad:clamp(14px,4.6vw,24px);
+  width:100%;max-width:100vw;max-height:calc(100dvh - var(--safe-t) - 8px);margin:auto 0 0;
+  padding:0 var(--edge-pad) calc(var(--safe-b) + 16px);border-radius:22px 22px 0 0;
+  overscroll-behavior:contain;scroll-padding-block:100px 95px;overflow-y:auto
+ }
+ body #dialog[open]:has(.details),body.trade-site dialog[data-watch][open]:not(.conversation-shell){
+  height:calc(100dvh - var(--safe-t));max-height:calc(100dvh - var(--safe-t));border-radius:0
+ }
+ body #dialog[open]{padding:0!important}
+ body #dialog[open] .dialog-body,body #dialog[open] .dialog-body:has(.details){padding:0 var(--edge-pad) calc(18px + var(--safe-b))}
+ body #dialog .dialog-body:has(.details),body #dialog[open] .dialog-body:has(.details){padding-bottom:0}
+ body #dialog[open] .dialog-head,body #dialog[open] .dialog-body:has(.details) .dialog-head,
+ body.trade-site dialog[open]:not(.conversation-shell) .dtop{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:7px;z-index:9;padding:13px 0;background:white;margin:0 0 14px;border-bottom:1px solid var(--line)}
+ body :is(.dialog-head,.dtop)>div:first-child{flex:1}
+ body .dialog-head .eyebrow,body .dtop .eyebrow{font-size:11px;letter-spacing:.055em;line-height:1.3;overflow-wrap:anywhere}
+ html body .dialog-head h2,html body .dtop h2,body dialog[data-watch] .dtop h2{font-size:20px;line-height:1.22;margin:4px 0 0;overflow-wrap:anywhere}
+ body :is(.dialog-head,.dtop) :is(.icon-btn,.close,.language-pill){margin:0;align-self:center;border-radius:13px;background:#f3f6fc}
+ body #dialog .details{display:flex;flex-direction:column;gap:9px}
+ body #dialog .details .rel{margin:0;max-width:100%;width:100%}
+ body #dialog .details .photo{width:100%;max-width:none;max-height:35dvh;min-height:170px;aspect-ratio:1.24}
+ body #dialog .details .size5 .actions{display:flex;gap:7px;flex-wrap:wrap}
+ body #dialog .details .size5{padding:14px;margin:14px 0}
+ body #dialog .details .size5 .btn{padding:7px 11px;font-size:13px}
+ body #dialog .details .kv{font-size:14px;padding:10px 0}
+ body #dialog .details .bigprice{font-size:27px}
+ body #dialog .details .line+.note{margin-top:6px}
+ body #dialog .dialog-body .line.itemActions{flex-wrap:nowrap;gap:8px;margin:10px 0 0;padding:10px 0 calc(10px + var(--safe-b));box-shadow:0 -12px 15px -15px #1e355533;z-index:6}
+ body #dialog .itemActions .actions{flex:1;flex-wrap:nowrap;gap:8px}
+ body #dialog .itemActions .actions .btn{flex:1 1 auto;padding:0 10px;font-size:14px;white-space:normal;line-height:1.2;min-height:48px}
+ body #dialog .itemActions .orderMeta{max-width:32%}
+ body #dialog .itemActions .orderMeta small{font-size:11px}
+ body #dialog .itemActions .orderMeta b{font-size:14px;overflow-wrap:anywhere}
+ body.trade-site dialog[open]:not(.conversation-shell) .item{gap:16px}
+ body.trade-site dialog[open] form:is([data-form=offer],[data-form=product],[data-form=request],[data-form=contact])>button[type=submit],
+ body.trade-site dialog[open]:has(.item)>.actions.end{
+  position:sticky;bottom:0;z-index:5;min-height:49px;box-shadow:0 -9px 0 white,0 18px 0 white,0 -16px 23px -22px #151b2677
+ }
+ body.trade-site dialog[open]:has(.item)>.actions.end{background:white;padding:9px 0;bottom:0}
+ body .flmenu[open]{width:100%;max-width:100%;max-height:calc(100dvh - var(--safe-t));border-radius:22px 22px 0 0;margin:auto 0 0;padding:20px 22px calc(20px + var(--safe-b))}
+ body .offer .actions .primary{min-height:48px}
+ body .loupe{padding-top:var(--safe-t);padding-bottom:var(--safe-b)}
+}
+@media(max-width:379px){
+ body .showbar .flbrand{font-size:18px;gap:4px}
+ body .showbar .flbrand img{width:17px}
+ body .showbar :is(a,button):not(.room-link,.flbrand){padding-inline:4px;font-size:12px}
+ body .showbar .navmore{margin-right:-7px}
+ body #root header nav .btn{font-size:11px}
+ body #catalog .product .cardtxt h3{font-size:14px}
+ body #catalog .product .minor span:last-child{display:none}
+ body #catalog .product .cardtxt{padding-inline:9px}
+ body #catalog .product .cardtxt p{font-size:12px}
+ #catalog .catalog-tools .search>svg{display:none}
+ #catalog .catalog-tools .search{padding-left:8px}
+ #catalog .catalog-tools :is(.allKinds,.refine){padding-inline:6px}
+ body #dialog .itemActions .actions .btn{padding-inline:7px;font-size:13px}
+ body #dialog .itemActions .actions .btn svg{display:none}
+ body .workHero .actions .btn{font-size:13px}
+ body .workHero .actions .btn svg{flex:none}
+ body .scene .roomtabs .here{max-width:122px}
+ body .scene .roomtabs .icon-btn{width:40px;min-width:40px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ body :is(#root,#portal) header .top nav button svg{display:none!important}
+ body :is(#root,#portal) header .top nav button{min-height:38px!important}
+ body .take-grid .dock4{position:static}
+ body #dialog[open] .dialog-body:has(.details) .dialog-head,
+ body.trade-site dialog[open]:not(.conversation-shell) .dtop,body #dialog .dialog-head{position:static;padding-block:9px}
+ body .materialShelf .filters{position:relative!important;top:0!important}
+ body .bidCollection .offer .numbers{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body #dialog .details{display:grid;grid-template-columns:42% minmax(0,1fr);gap:16px}
+ body #dialog .details .rel{position:sticky;top:0}
+ body #dialog .details .photo{max-height:57dvh;min-height:0}
+ body .loupe-bar{padding-block:5px}
+ body .loupe-panel{padding-block:6px}
+ body .loupe-copy p{font-size:12px}
+ body #dialog[open],body.trade-site dialog[open]:not(.loupe,.conversation-shell,.flmenu){--edge-pad:max(18px,env(safe-area-inset-left),env(safe-area-inset-right))}
+}
+
+
+@media(max-width:830px){
+ body header nav .navlink.current:after,body #portal header nav button.here:after{display:none}
+}
+@media(max-width:620px){
+ #catalog .catalog-tools .search{padding-left:11px}
+ #catalog .search input::placeholder{font-size:13px}
+ body .bidCollection .offer .actions .btn{flex:1 1 auto}
+ body .bidCollection .offer .actions .btn svg{flex-shrink:0}
+}
+@media(max-width:390px){
+ #catalog .catalog-tools .search>svg{display:none}
+ body .bidCollection .offer .actions .btn:not(.primary) svg{display:none}
+}
+
+
+/* Separate controls from the hotspots so high light fixtures remain selectable. */
+@media(max-width:620px){
+ html body .import-hero .scene{overflow:visible;aspect-ratio:1.5;background:transparent;margin-bottom:51px}
+ body .import-hero .scene .scene-pic{border-radius:inherit;overflow:hidden}
+ body .import-hero .scene .roomtabs{inset:auto 50px -54px 0;display:flex;gap:6px;background:transparent;border:0;border-radius:0;backdrop-filter:none;padding:0;height:48px}
+ body .import-hero .scene .roomtabs button.btn.here{display:inline-flex;max-width:calc(100% - 98px);align-items:center;justify-content:start;white-space:normal;padding:0 3px 0 0;font-size:14px;font-weight:600;color:var(--ink);gap:7px;margin-right:auto;border:none;border-radius:6px}
+ body .import-hero .scene .roomtabs button.here svg{display:block;flex:none;color:var(--deep);width:17px;height:17px}
+ body .import-hero .scene .roomtabs button.icon-btn,body .import-hero .scene .lens-scene{width:44px;height:44px;border:1px solid #dce3ef;box-shadow:none;border-radius:50%;color:#243957;background:white;backdrop-filter:none}
+ body .import-hero .scene .roomtabs button.icon-btn:active,body .import-hero .scene .lens-scene:active{background:var(--ice);color:var(--blue)}
+ body .import-hero .scene .lens-scene{inset:auto 0 -52px auto}
+ body .import-hero .scene .lens-scene svg{width:18px}
+ body .scene .scene-caption{bottom:13px;max-width:56%}
+ body .scene .pinname{line-height:1.13;max-width:min(24vw,105px);font-weight:550}
+ html body .import-hero .sourcelead{padding-top:15px}
+}
+@media(max-width:375px){
+ body .import-hero .scene .roomtabs button.btn.here{font-size:12px}
+}
+
+
+/* Fit the usable part of the screen while editing, including iOS visual viewports. */
+@media(max-width:830px){
+ .editing #root header .top nav,.editing #portal header .top nav{visibility:hidden}
+ .editing body .take-grid .dock4{position:static}
+ html.editing body dialog[open]:is(#dialog,#sheet),html.editing body.trade-site dialog[open]:not(.flmenu,.conversation-shell,.loupe){
+  top:var(--window-y);bottom:auto;max-height:var(--window-h);margin-block:0;border-radius:0
+ }
+ html.editing body dialog[open]:is(#dialog,#sheet) :is(.dialog-head,.lv-sheet-top),
+ html.editing body.trade-site dialog[open]:not(.conversation-shell) .dtop{position:static}
+ html.editing .lv-app .talk-quick,html.editing .talk-main .talk-quick{display:none}
+ body #live .lv-sheet-body :is(input,textarea,select){font-size:16px}
+ body #live .lv-sheet-body [type=submit]{min-height:48px}
+}
+@media(max-width:420px){
+ html:lang(en) body .showbar .flbrand{font-size:18px;letter-spacing:-.75px;gap:4px}
+ html:lang(en) body .showbar .flbrand img{width:17px}
+ html:lang(en) body .showbar :is(a,button):not(.flbrand,.room-link){padding:0 5px;font-size:12.5px}
+}
+@media(max-width:345px){
+ html:lang(en) body .showbar .flbrand{font-size:0;gap:0;min-width:42px;justify-content:start}
+ html:lang(en) body .showbar .flbrand img{width:25px}
+ #catalog .catalog-tools .refine{font-size:12px}
+}
+@media(min-width:1101px){
+ body dialog.conversation-shell{width:min(95vw,1450px);height:min(94dvh,970px)}
+ body .lv-work{max-width:1560px;grid-template-columns:clamp(209px,18vw,270px) minmax(0,1fr) clamp(270px,22vw,338px)}
+}
+@media(orientation:landscape) and (max-height:510px){
+ body :is(.lv-work,.talk-main){padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ body main.wrap,body .showbar>div{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right))}
+ body #dialog[open] .details .photo{max-height:min(45dvh,calc(100dvh - 164px));min-height:0}
+ body #dialog[open] .dialog-body:has(.details) .dialog-head{position:static}
+}

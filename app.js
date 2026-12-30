@@ -50,8 +50,8 @@ document.addEventListener('click',ev=>{
 const toast=t=>{clearTimeout(timer);$('#toast').textContent=t;$('#toast').classList.add('show');timer=setTimeout(()=>$('#toast').classList.remove('show'),3600)};
 function save(t){try{sessionStorage.setItem(DB,JSON.stringify(db));if(t)toast(t)}catch{toast('Storage unavailable · Export this session before closing.')}}
 function modal(title,body,wide=false,kicker='ForgeLane  /  Demo'){
- dialog.className=wide?'wide':'';dialog.innerHTML=`<div class="dialog-body"><div class="dialog-head"><div><div class="eyebrow">${e(kicker)}</div><h2 id="dialog-title">${e(title)}</h2></div>${Language.switcher()}${ib('close','X','Close')}</div>${body}</div>`;
- if(!dialog.open){dialog.showModal();dialog.querySelector('[data-a=close]')?.focus({preventScroll:true})}dialog.scrollTop=0;
+ dialog.className=wide?'wide':'';dialog.innerHTML=`<div class="dialog-body"><div class="dialog-head"><div><div class="eyebrow">${e(kicker)}</div><h2 tabindex="-1" id="dialog-title">${e(title)}</h2></div>${Language.switcher()}${ib('close','X','Close')}</div>${body}</div>`;
+ if(!dialog.open){dialog.showModal();dialog.querySelector('#dialog-title')?.focus({preventScroll:true})}dialog.scrollTop=0;
 }
 function nav(a,t,selected){return btn(a,t,'navlink '+(selected?'current':''),({home:'LayoutGrid',browse5:'Boxes',makers:'Factory',work:'FileText'})[a]||'')}
 const quoteLive=(p,n)=>`<a class="btn solid" href="workspace.html?reference=${encodeURIComponent(p.sku)}&qty=${Number(n)||p.moq}">Try RFQ · 询价</a>`;
@@ -59,8 +59,8 @@ function chat(id){return localChat(id)}
 function header(){
  const buyer=role==='Buyer',ops=role==='Ops';
  return `<header><div class="wrap top">
- <button class="brand" data-a="home" aria-label="ForgeLane home"><img alt="" src="assets/mark.svg?v=13">ForgeLane</button>
- <nav>${buyer?nav('home','Rooms',page==='catalog'||page==='reader')+nav('browse5','Materials',false)+nav('makers','Factories',page==='makers')+nav('work','My RFQs <span class="count">'+new Set(db.requests.map(r=>r.project||r.id)).size+'</span>',page==='work')+btn('list','List'+(db.list.length?' '+db.list.length:''),'solid mobile-new','ClipboardList'):nav('work',ops?'项目审批':'工厂报价',tab==='requests')+(ops?nav('registry','工厂准入',tab==='registry')+nav('tools','流程与回执',tab==='tools'):'')}</nav>
+ <button class="brand" data-a="home" aria-label="ForgeLane home"><img alt="" src="assets/mark.svg?v=14">ForgeLane</button>
+ <nav>${buyer?nav('home','Rooms',page==='catalog'||page==='reader')+nav('browse5','Materials',false)+nav('makers','Factories',page==='makers')+nav('work','My RFQs <span class="count">'+new Set(db.requests.map(r=>r.project||r.id)).size+'</span>',page==='work')+btn('list','List'+(db.list.length?'<em>'+db.list.length+'</em>':''),'solid mobile-new','ClipboardList'):nav('work',ops?'项目审批':'工厂报价',tab==='requests')+(ops?nav('registry','工厂准入',tab==='registry')+nav('tools','流程与回执',tab==='tools'):'')}</nav>
  <div class="bar">${buyer?ib('saved','Bookmark','Saved products',page==='saved'||db.saved.length?'marked':''):''}
  ${btn('roles',`<span class="live"></span>${buyer?'Buyer':ops?'运营':'工厂'}<span class="dim">${LAB?"Local":"Demo"}</span>${ico('ChevronDown',15)}`,'switch')}
  ${buyer?btn('list','Quote list'+(db.list.length?' · '+db.list.length:''),'solid topcta','ClipboardList'):btn('guide','使用说明','outline topcta','BookOpen')}
@@ -83,10 +83,26 @@ function list(saved=false){
  let ps=featured.filter(p=>(!saved||db.saved.includes(p.sku))&&(category===cats[0]||category===p.group)&&(!filters.type||p.cat===filters.type)&&(!filters.finish||filters.finish===p.finish)&&(!filters.limit||p.moq<=Number(filters.limit))&&q.every(w=>(Object.values(p).join(' ')+' '+searchTerms.get(p)).toLowerCase().replace(/(\d)\s*(mm|in)/g,'$1$2').includes(w)));
  if(filters.sort==='price')ps.sort((a,b)=>a.price-b.price);
  if(filters.sort==='moq')ps.sort((a,b)=>a.moq-b.moq);
- return `<section id="catalog" class="catalog"><div class="line"><h2>${saved?'Saved products':filters.type?e(filters.type):search?'Results for “'+e(search)+'”':'Material catalog'} <small>${ps.length}</small></h2>${saved?btn('home','Browse catalog','link'):btn('categories5','All '+types.length+' categories','outline small','LayoutGrid')}</div>
- <div class="filters line"><div class="tabs">${cats.map(c=>btn('cat:'+c,c,'chip '+(c===category?'selected':''))).join('')}</div>
- <div class="actions">${(search||Object.values(filters).some(Boolean))?btn('clear','Clear','link','X'):''}${btn('filter','Filters','outline small','SlidersHorizontal')}</div></div>
- ${ps.length?'<div class="grid">'+ps.map(card).join('')+'</div>':empty(saved&&!db.saved.length?'Save a product to revisit it here.':'No matching products.',btn(saved?'home':'clear','View all materials','outline'))}</section>`
+ const filtersOn=Boolean(search||Object.values(filters).some(Boolean)||category!==cats[0]);
+ const groups=cats.map((c,i)=>{
+  const count=products.filter(p=>(!saved||db.saved.includes(p.sku))&&(!i||p.group===c)).length;
+  return btn('cat:'+c,'<span>'+e(c)+'</span><small>'+count+'</small>','chip '+(c===category?'selected':''),'','aria-pressed="'+(c===category)+'"')
+ }).join('');
+ return `<section id="catalog" class="catalog materialShelf" aria-label="Material catalog">
+  <div class="shelfTop">
+   <div class="shelfTitle"><h2>${saved?'Saved products':'Material catalog'} <small aria-live="polite">${ps.length}</small></h2>
+   <div class="shelfLinks">${saved?btn('home','Browse catalog','link'):btn('import','Import list','link','Upload')+btn('example','Try sample list','link','ClipboardList')}</div></div>
+   <div class="catalog-tools">
+    <form data-form="search" class="search">${ico('Search',20)}<input type="search" inputmode="search" enterkeyhint="search" name="q" aria-label="Search materials" placeholder="Search materials" value="${e(search)}" maxlength="80">
+     <button type="submit" class="btn solid" aria-label="Search"><span>Search</span>${ico('ChevronRight',17)}</button></form>
+    ${saved?'':btn('categories5','<span>All '+types.length+' categories</span>','outline small allKinds','LayoutGrid','aria-label="All categories"')}
+    ${btn('filter','Filters','outline small refine'+(Object.values(filters).some(Boolean)?' applied':''),'SlidersHorizontal')}
+   </div>
+  </div>
+  <div class="shelfBody">
+   <div class="filters"><div class="tabs">${groups}</div></div>
+   <div class="shelfResults">${filtersOn?`<div class="selectionLine"><strong>${filters.type?e(filters.type):search?'Results for “'+e(search)+'”':e(category)}</strong>${btn('clear','Clear','link','X')}</div>`:''}
+ ${ps.length?'<div class="grid">'+ps.map(card).join('')+'</div>':empty(saved&&!db.saved.length?'Save a product to revisit it here.':'No matching products.',btn(saved?'home':'clear','View all materials','outline'))}</div></div></section>`
 }
 function empty(t,cta=''){return `<div class="empty">${ico('Inbox',30)}<p>${e(t)}</p>${cta}</div>`}
 function filterPanel(){modal('Refine catalog',`<form data-form="filter"><label>Product category<select name="type">${opt('','All categories')+types.filter(c=>category===cats[0]||FL.groups[category].includes(c)).map(c=>opt(c,c,filters.type)).join('')}</select></label><label>Finish<select name="finish">${opt('','All finishes')+Array.from(new Set(products.map(p=>p.finish))).map(f=>opt(f,f,filters.finish)).join('')}</select></label>
@@ -98,7 +114,8 @@ function detail(p){
  <div class="line"><div class="bigprice">${money(p.price)} <small>/ ${p.unit}</small></div>${pill('USD · EXW')}</div><p class="note">Indicative demo price · Merchandise only</p>
  ${catalogSwitch(p)}${p.sku==='P128'?btn('fit','Check my existing holes','outline small','Ruler'):''}${row('Finish',p.finish)+row('Material',p.material)+row('Key spec',p.spec)+row('US reference',p.us)+row('Minimum',qty(p.moq)+' × '+p.unit)}
  <p>${e(p.detail)}</p><div class="note">Exact dimensions govern. Inch equivalents may be rounded. Confirm fit against a drawing and sample.</div>
- </div></div><div class="line splitfoot">${f?btn('maker:'+f.id,e(f.name),'link','Factory'):pill('Reference SKU')}<div class="actions">${listButton(p)}${quoteLive(p)}</div></div>`,true,p.cat+'  /  '+p.sku);
+ <div class="detailMaker">${f?btn('maker:'+f.id,e(f.name),'link','Factory'):pill('Reference SKU')}</div>
+ </div></div><div class="line splitfoot itemActions"><div class="orderMeta"><small>${e(p.sku)} · USD</small><b>${money(p.price)} / ${unitShort(p)}</b></div><div class="actions">${listButton(p)}${quoteLive(p)}</div></div>`,true,p.cat+'  /  '+p.sku);
  const image=dialog.querySelector('.grain img');image.loading='eager';Lens.original(image,productSlide(p));
 }
 function makers(){
@@ -254,12 +271,12 @@ function csv(r){
 function render(){
  root.innerHTML=header()+`<main class="wrap">${page==='reader'?scanPage():page==='catalog'?hero()+list():page==='makers'?makers():page==='saved'?list(true):workspace()}</main>`+footer();
 
- wireRoom();bindEntrance();if(page==='work')Conversation.previews();if(page==='reader')bindScan();const sel=$('#factory');if(sel)sel.onchange=()=>{factoryID=sel.value;queueTab='all';render()};
+ wireRoom();if(window.wireShelf)wireShelf();bindEntrance();if(page==='work')Conversation.previews();if(page==='reader')bindScan();const sel=$('#factory');if(sel)sel.onchange=()=>{factoryID=sel.value;queueTab='all';render()};
 }
 function resetFilters(){search='';category=cats[0];filters={}}
 function go(where,sub='requests'){$('#toast').classList.remove('show');dialog.close();page=where;tab=sub;render();window.scrollTo(0,0)}
 function commit(t){dialog.close();save(t);render()}
-function refresh(){dialog.close();render();const rail=$('.filters .tabs'),selected=$('.filters .selected');if(rail&&selected)rail.scrollLeft=selected.getBoundingClientRect().left-rail.getBoundingClientRect().left-20;$('#catalog')?.scrollIntoView({block:'start'})}
+function refresh(){dialog.close();render();const rail=$('.filters .tabs'),selected=$('.filters .selected');if(rail&&selected){const b=selected.getBoundingClientRect(),r=rail.getBoundingClientRect();rail.scrollLeft+=b.left-r.left-14;rail.scrollTop+=b.top-r.top-(rail.clientHeight-b.height)/2}$('#catalog')?.scrollIntoView({block:'start'})}
 function switchRole(next){
  const r=request();role=next;queueTab='all';if(role!=='Ops')Conversation.role(role==='Factory');
  if(role==='Factory'&&r?.invites.length)factoryID=r.chosen||r.lastThreadFactory||r.messages.findLast(m=>m.by==='Buyer'&&r.invites.includes(m.id))?.id||r.invites.find(id=>!r.bids.some(b=>b.factory===id))||r.invites[0];
@@ -270,8 +287,12 @@ function act(action){
  switch(a){
  case 'close':return dialog.close();
  case 'scene':return pickScene(Number(x));
+ case 'previous':case 'forward':{
+  pickScene(shown+(a==='previous'?-1:1));
+  $('.roomtabs [data-a="'+a+'"]')?.focus({preventScroll:true});return
+ }
  case 'rooms':return showRooms();
- case 'browse5':resetFilters();page='catalog';refresh();return $('.catalog-tools')?.scrollIntoView({block:'start'});
+ case 'browse5':page='catalog';return refresh();
  case 'categories5':return allCategories();
  case 'type5':resetFilters();category=products.find(p=>p.cat===x)?.group||cats[0];filters.type=x;page='catalog';return refresh();
  case 'pin':highlight(+x);return detail(product(room().items[Number(x)][0]));
@@ -288,7 +309,11 @@ function act(action){
  case 'roles':return roles();
  case 'role':return switchRole(x);
  case 'start':role='Buyer';active=LAB?db.requests[0]?.id:'RFQ-1042';return go('work');
- case 'cat':delete filters.type;category=x;render();$('.chip.selected').scrollIntoView({block:'nearest',inline:'nearest'});return;
+ case 'cat':delete filters.type;category=x;refresh();$('.filters .selected')?.focus({preventScroll:true});return;
+ case 'rail':{
+  const rail=$('.reel5');if(!rail)return;
+  rail.scrollBy({left:Math.round(rail.clientWidth*.79)*(x==='next'?1:-1),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});return
+ }
  case 'clear':resetFilters();return refresh();
  case 'filter':return filterPanel();
  case 'fav':{

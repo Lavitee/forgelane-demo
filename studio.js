@@ -36,13 +36,29 @@ function studio(){
  <section class="fastrow">
  <div class="faststart"><span class="schematic">${pullDrawing(127,true)}</span><div><h3>Replacing cabinet pulls?</h3><p>Check a 5 in hole pattern against a 128 mm offer.</p></div></div><div class="actions">${btn('fit','Check fit','outline','Ruler')}${btn('fitdemo','Compare two bids','solid','Table2')}</div>
  </section>
- <div class="catalog-tools"><form data-form="search" class="search">${ico('Search',20)}<input name="q" aria-label="Search materials" placeholder="Search ${products.length} materials, sizes or SKUs" value="${e(search)}" maxlength="80"><button class="btn solid">Search</button></form><div class="actions">${btn('import','Import list','link','Upload')}${btn('example','Try sample list','link','ClipboardList')}</div></div>`
+`
 }
 function highlight(i){
  focusIndex=i;
  document.querySelectorAll('.pin,.pickrow').forEach(el=>{const active=Number(el.dataset.point??el.dataset.a.split(':')[1])===i;el.classList.toggle('lit',active);if(el.classList.contains('pin'))el.setAttribute('aria-pressed',active)});
 }
 function wireRoom(){
+ const scene=$('.scene-pic');
+ if(scene){
+  let start,ignoreUntil=0;
+  scene.addEventListener('pointerdown',ev=>{
+   start=ev.isPrimary&&ev.pointerType!=='mouse'&&!ev.target.closest('button')?{x:ev.clientX,y:ev.clientY}:null
+  });
+  scene.addEventListener('pointercancel',()=>{start=null});
+  scene.addEventListener('pointerup',ev=>{
+   if(!start)return;
+   const dx=ev.clientX-start.x,dy=ev.clientY-start.y;start=null;
+   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){
+    ignoreUntil=performance.now()+420;pickScene(shown+(dx<0?1:-1))
+   }
+  });
+  scene.addEventListener('click',ev=>{if(performance.now()<ignoreUntil)ev.stopPropagation()})
+ }
  document.querySelectorAll('.pickrow').forEach(el=>{const select=()=>highlight(+el.dataset.point);el.onpointerenter=select;el.onfocus=select});
 }
 function planRoom(){
@@ -275,7 +291,7 @@ function sceneTiles(dialogue){
  return spaces.map((x,i)=>`<button type="button" class="tile5 ${i===shown?'here':''}" data-a="scene:${i}" aria-pressed="${i===shown}"><span class="scene-window"><span class="swatch5 sc-${x.id}"></span></span><span>${x.tag}${dialogue?'<small>'+x.name.replace('&','&amp;')+'</small>':''}</span></button>`).join('')
 }
 function roomRail(){
- return `<section class="rail5"><div class="line"><h2>Explore by room</h2>${btn('rooms','All '+spaces.length+' rooms','link','LayoutGrid')}</div><div class="reel5">${sceneTiles(false)}</div></section>`
+ return `<section class="rail5"><div class="line"><h2>Explore by room</h2><div class="railTools">${btn('rooms','All '+spaces.length+' rooms','link','LayoutGrid')+ib('rail:prev','ChevronLeft','Previous rooms')+ib('rail:next','ChevronRight','More rooms')}</div></div><div class="reel5">${sceneTiles(false)}</div></section>`
 }
 function showRooms(){
  modal('Explore by room',`<div class="tiles5">${sceneTiles(true)}</div>`,true,'Material studies · '+spaces.length+' spaces');

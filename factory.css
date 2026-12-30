@@ -154,3 +154,20 @@ h1,h2,h3{font-weight:650}
  header a{font-size:12px}
  #lang{margin-right:1px}
 }
+
+@media(min-width:1350px){
+ .wrap{width:min(89%,1300px)}
+ .hero{gap:5%}
+ .hero h1{font-size:clamp(44px,3.6vw,55px)}
+ .hero figure{min-height:425px}
+}
+@media(max-width:740px){
+ header{padding-top:env(safe-area-inset-top)}
+ .choices{position:sticky;top:0;background:var(--soft);padding-block:6px}
+ .sample{scroll-margin-top:12px}
+ .sample .choices button,.reply .button{min-height:48px}
+ footer.wrap{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape) and (max-height:510px){
+ .wrap{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right))}
+}

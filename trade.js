@@ -14,7 +14,7 @@ const price=(n='')=>field('price','美元单价 · EXW',n,'required min=0.01 max
 const area=(k,l,t='',max=1100,req=false)=>`<label>${esc(l)}<textarea name="${k}" maxlength="${max}" ${req?'required':''}>${esc(t)}</textarea></label>`;
 const submit=t=>`<p class="error" role="alert"></p><button class="btn primary" type="submit">${esc(t)}</button>`;
 const flag=(t,c='')=>`<span class="pill ${c}">${esc(t)}</span>`;
-const logo=`<a class="brand" href="index.html"><img width="31" height="33" src="assets/mark.svg?v=13" alt="">ForgeLane</a>`;
+const logo=`<a class="brand" href="index.html"><img width="31" height="33" src="assets/mark.svg?v=14" alt="">ForgeLane</a>`;
 const tip=(t,c='')=>`<p class="tip ${c}">${t}</p>`;
 const empty=(i,t,p,button='')=>`<section class="empty">${icon(i,30)}<h3>${t}</h3><p>${p}</p>${button}</section>`;
 let data,me,maker=false,admin=false,screen='home',query='',category='',notice,busy=false,offline=false,current=null,version=-1,initial=true;
@@ -27,9 +27,9 @@ const shortId=id=>'RFQ · '+id.slice(0,7).toUpperCase();
 function notify(s){clearTimeout(notice);$('#status').textContent=s;notice=setTimeout(()=>$('#status').textContent='',4200)}
 function dialog(title,html,kicker='ForgeLane',wide=false){
  current=null;delete dlg.dataset.watch;dlg.className=wide?'wide':'';
- dlg.innerHTML=`<div class="dtop"><div><small class="eyebrow">${esc(kicker)}</small><h2 id="title">${esc(title)}</h2></div>${Language.switcher()}<button class="close" aria-label="Close" type="button" data-x="exit">${icon('X')}</button></div>${html}`;
+ dlg.innerHTML=`<div class="dtop"><div><small class="eyebrow">${esc(kicker)}</small><h2 tabindex="-1" id="title">${esc(title)}</h2></div>${Language.switcher()}<button class="close" aria-label="Close" type="button" data-x="exit">${icon('X')}</button></div>${html}`;
  dlg.querySelectorAll('[data-local-fields] input[type=text],[data-local-fields] textarea[name=spec]').forEach(el=>el.setAttribute('data-preset',''));
- if(!dlg.open){dlg.showModal();dlg.querySelector('[data-x=exit]')?.focus({preventScroll:true})}dlg.scrollTop=0
+ if(!dlg.open){dlg.showModal();dlg.querySelector('#title')?.focus({preventScroll:true})}dlg.scrollTop=0
 }
 function shut(){current=null;dlg.close();dlg.innerHTML='';Conversation.previews(false)}
 function locked(t){root.textContent=t}
@@ -44,7 +44,7 @@ function switcher(){
  dialog('Switch role · 切换角色',`<p class="tip">Choose a sample participant. This demo runs in this tab. No messages or orders leave your device.</p>${tour.people.map(u=>`<button class="job" data-x="as:${u.id}"><span class="initial">${esc(u.name[0])}</span><span class="flex"><strong>${esc(u.name)}</strong><small>${u.kind==='buyer'?'Buyer · 买家':esc(u.trade)}</small></span>${me.id===u.id?icon('Check'):''}</button>`).join('')}<div class="actions end">${btn('resetDemo','Reset scenario · 重置演示','RefreshCcw')}</div>`,'Interactive demo')
 }
 function tourbar(){
- return `<div class="showbar"><div><a href="index.html" class="flbrand" aria-label="ForgeLane"><img src="assets/mark.svg?v=13" width="25" height="27" alt="">ForgeLane</a><a href="index.html">Studio</a><button data-x="as:buyer" class="${maker?'':'on'}">Buyers</button><button data-x="as:${tour.last}" class="${maker?'on':''}">Suppliers</button><button data-x="compare">Bids</button><a href="live.html?v=13" class="room-link"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4Z"/><path d="M7 9h10M7 13h6"/></svg>Live room</a><button class="navmore" type="button" data-more aria-label="More options" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>`
+ return `<div class="showbar"><div><a href="index.html" class="flbrand" aria-label="ForgeLane"><img src="assets/mark.svg?v=14" width="25" height="27" alt="">ForgeLane</a><a href="index.html">Studio</a><button data-x="as:buyer" class="${maker?'':'on'}">Buyers</button><button data-x="as:${tour.last}" class="${maker?'on':''}">Suppliers</button><button data-x="compare">Bids</button><a href="live.html?v=14" class="room-link"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4Z"/><path d="M7 9h10M7 13h6"/></svg>Live room</a><button class="navmore" type="button" data-more aria-label="More options" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>`
 }
 async function sync(force=false){
  const step=++version;
@@ -198,23 +198,41 @@ function viewBatch(k){
  const first=rows.find(t=>Number.isFinite(value(t))),count=rows.filter(t=>Number.isFinite(value(t))).length;
  const eligible=rows.filter(t=>Number.isFinite(value(t)));
  const fastest=eligible.length?Math.min(...eligible.map(t=>latest(t.id).days)):0;
+ const comparison=!maker&&rows.length>1;
+ const selection=dlg.dataset.watch===k&&dlg.querySelector('.bidSwitch [aria-pressed=true]')?.dataset.bid;
+ const activeBid=rows.some(t=>t.id===selection)?selection:rows[0].id;
+ const summary=comparison?`<div class="bidSwitch" role="group" aria-label="Compare quotes">${rows.map(t=>{
+  const b=latest(t.id);
+  return `<button type="button" aria-pressed="${t.id===activeBid}" data-bid="${esc(t.id)}"><span>${esc(t.company.split(' · ')[0])}</span><b>${valid(t,b)?usd(b.price*t.qty):b?'Review required':'Awaiting bid'}</b></button>`
+ }).join('')}</div>`:'';
  const body=`${labelSpec(d)}<div class="heading"><h3>${word('Compare quotes','本厂报价')}</h3>${flag(d.closed?word('Closed','已截止'):word(count+' comparable','报价中'),d.closed?'sand':'green')}</div>
- ${!maker&&count>=2?`<div class="insight"><div><small>Lowest eligible total</small><strong>${usd(value(first)*d.qty)}</strong></div><div><small>Below next offer</small><strong>${usd((value(rows[1])-value(first))*d.qty)}</strong></div></div>`:''}
- ${!maker&&count>1?`<div class="tradeoff">${icon('Clock',17)}<span>Shortest lead time</span> <b>${fastest} days</b> <span>· EXW only</span></div>`:''}
+ ${!maker&&count>=2?`<div class="insight"><div><small>Lowest eligible total</small><strong>${usd(value(first)*d.qty)}</strong></div><div><small>Below next offer</small><strong>${usd((value(rows[1])-value(first))*d.qty)}</strong></div><div class="speed"><small>Shortest lead time</small><strong>${fastest} days</strong></div></div>`:''}
+ ${summary}
+ <div class="bidCollection${comparison?' multiple':''}">
  ${rows.map(t=>{
  const history=offers(t.id),b=history[0],ok=valid(t,b);
- return `<section class="offer ${!maker&&first===t&&count>1?'best':''}"><div class="line"><b>${esc(t.company)}</b>${t.peerState!=='active'?flag(word('Unavailable','对方已暂停'),'sand'):b?flag(!ok?word('Review required','需复核'):!maker&&count>1&&first===t?'Lowest comparable':!maker&&count>1&&b.days===fastest?'Fastest lead time':word('Comparable','符合要求'),ok?'green':'sand'):flag(word('Awaiting bid','未报价'))}</div>
+ return `<section data-bid-panel="${esc(t.id)}" class="offer ${!maker&&first===t&&count>1?'best':''}${activeBid===t.id?' chosen':''}"><div class="line"><b>${esc(t.company)}</b>${t.peerState!=='active'?flag(word('Unavailable','对方已暂停'),'sand'):b?flag(!ok?word('Review required','需复核'):!maker&&count>1&&first===t?'Lowest comparable':!maker&&count>1&&b.days===fastest?'Fastest lead time':word('Comparable','符合要求'),ok?'green':'sand'):flag(word('Awaiting bid','未报价'))}</div>
  ${b?`<div class="numbers"><div><small>${word('Unit price','单价')}</small><b>${usd(b.price)}</b></div><div><small>${word('Goods total','货值合计')}</small><b>${ok?usd(b.price*t.qty):'—'}</b></div><div><small>MOQ</small><b>${number(b.moq)}</b></div><div><small>${word('Lead time','生产周期')}</small><b>${b.days} ${word('days','天')}</b></div></div>
  ${!b.match?tip(word('Factory proposed a specification change.','与询价规格不同。'),'warning'):''}
  ${b.moq>t.qty?tip(word('Minimum exceeds the requested quantity.','起订量超过采购量。'),'warning'):''}
  <p class="spec" ${b.sample?'':'data-verbatim'}>${esc(b.notes)}</p><small>V${b.rev} · ${dt(b.created)}</small>
  ${history.length>1?`<details><summary>${word('Previous versions','历史版本')} (${history.length-1})</summary>${history.slice(1).map(o=>`<p>V${o.rev} · ${dt(o.created)} · ${usd(o.price)} · MOQ ${number(o.moq)} · ${o.days} ${word('days','天')} · ${o.match?word('As requested','规格一致'):word('Alternative','规格不同')}<br><span ${o.sample?'':'data-verbatim'}>${esc(o.notes)}</span></p>`).join('')}</details>`:''}`:''}
  <div class="actions">${btn('chat:'+t.id,word('Message','联系买家'),'MessageCircle','small')}${btn('quoteAs:'+t.id,word('Factory view','买家比价'),'Repeat2','small')}${maker&&!d.closed?btn('offer:'+t.id,b?'修改报价':'填写报价','Pencil','primary small',t.peerState!=='active'):''}</div></section>`
- }).join('')}
+ }).join('')}</div>
  ${maker?tip('买家仅能看到您在此询价提交的报价和回复。请在提交前核对规格和计价单位。'):tip('Ranked by current EXW goods total for the same quantity. Only matching offers with an MOQ at or below your order quantity qualify. Verify specifications before ordering.')}
  <div class="actions end">${btn('show:'+k,word('Refresh quotes','刷新报价'),'RefreshCcw','small')}${!maker&&!d.closed?btn('end:'+k,'Close bidding','','small'):''}</div>`;
  dialog(d.title,body,word(shortId(k),d.company+' / 询价明细'),true);
- dlg.dataset.watch=k
+ dlg.dataset.watch=k;
+ if(comparison){
+  const rail=dlg.querySelector('.bidSwitch');
+  const choose=button=>{
+   rail.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+   dlg.querySelectorAll('[data-bid-panel]').forEach(el=>el.classList.toggle('chosen',el.dataset.bidPanel===button.dataset.bid));
+   rail.scrollLeft+=button.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-button.offsetWidth)/2
+  };
+  rail.addEventListener('click',ev=>{const t=ev.target.closest('[data-bid]');if(t)choose(t)});
+  choose(rail.querySelector('[aria-pressed=true]'))
+ }
 }
 function offer(d){
  const b=latest(d.id);
@@ -227,7 +245,7 @@ function threads(limit){
  const list=[...data.deals].sort((a,b)=>(b.lastTime||b.created)-(a.lastTime||a.created));
  return list.slice(0,limit).map(t=>`<button class="job" data-x="chat:${t.id}"><span class="initial">${esc(t.company[0])}</span><span class="flex"><strong>${esc(t.company)}</strong><small ${t.verbatim?'data-verbatim':''}>${esc(t.title)}</small><span class="clip" ${t.lastText?'data-verbatim':''} ${t.lastText&&(t.lastIncoming||t.sampleText)?'data-incoming="'+(maker?'factory':'buyer')+'"':''}>${esc(t.lastText||word('Open conversation','打开对话'))}</span></span><span><small>${dt(t.lastTime||t.created)}</small>${badge(t.unread)}</span></button>`).join('')||empty('MessagesSquare',word('No conversations yet','暂无对话'),word('Talk directly to a supplier from the catalog or a quote.','可在询价单中与买家单独沟通。'))
 }
-function inbox(){return heading(word('Messages','消息中心'),'<a class="btn primary" href="live.html?v=13">'+icon('MessagesSquare')+'实时联机</a>')+threads()}
+function inbox(){return heading(word('Messages','消息中心'),'<a class="btn primary" href="live.html?v=14">'+icon('MessagesSquare')+'实时联机</a>')+threads()}
 function chat(d){
  if(!d)return;
  delete dlg.dataset.watch;

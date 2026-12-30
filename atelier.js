@@ -2,6 +2,21 @@
 // Keep the same actions and session when switching between compact and wide navigation.
 (()=>{
  const studio=document.body.classList.contains('studio-site');
+ const viewport=window.visualViewport;
+ if(viewport){
+  const root=document.documentElement;
+  const fitEditor=()=>{
+   const editing=innerWidth<=830&&Math.abs(viewport.scale-1)<.01&&viewport.height<innerHeight-75&&
+    document.activeElement?.matches('input,textarea,select');
+   root.classList.toggle('editing',Boolean(editing));
+   if(editing){
+    root.style.setProperty('--window-y',viewport.offsetTop+'px');
+    root.style.setProperty('--window-h',Math.floor(viewport.height)+'px')
+   }
+  };
+  viewport.addEventListener('resize',fitEditor);viewport.addEventListener('scroll',fitEditor);
+  document.addEventListener('focusin',fitEditor);document.addEventListener('focusout',()=>requestAnimationFrame(fitEditor))
+ }
  if(studio){
   const code=new URLSearchParams(location.search).get('sku');
   if(code&&/^[A-Z]\d{3}$/.test(code)&&FL.product(code))document.querySelector('.product-link[data-a="detail:'+code+'"]')?.click()
@@ -9,7 +24,7 @@
  if(studio)document.addEventListener('click',async ev=>{
   const button=ev.target.closest('[data-copy-sku]');if(!button)return;
   const url=new URL('index.html',location.href);
-  url.search=new URLSearchParams({sku:button.dataset.copySku,lang:Language.current,v:'13'});
+  url.search=new URLSearchParams({sku:button.dataset.copySku,lang:Language.current,v:'14'});
   const label=button.querySelector('span');
   try{
    await navigator.clipboard.writeText(url.href);label.textContent='Link copied';
@@ -23,11 +38,26 @@
    label.textContent='Select and copy';fallback.focus();fallback.select()
   }
  });
+ if(studio){
+  let tick=0;
+  const indicate=()=>{
+   tick=0;
+   const shelf=document.getElementById('catalog');
+   const rooms=document.querySelector('nav [data-a=home]'),materials=document.querySelector('nav [data-a=browse5]');
+   if(!shelf||!rooms||!materials)return;
+   const active=shelf.getBoundingClientRect().top<Math.min(innerHeight*.45,285);
+   rooms.classList.toggle('current',!active&&!!document.querySelector('#dropzone'));
+   materials.classList.toggle('current',active);
+  };
+  window.wireShelf=()=>{if(!tick)tick=requestAnimationFrame(indicate)};
+  addEventListener('scroll',wireShelf,{passive:true});
+  addEventListener('resize',wireShelf);wireShelf()
+ }
  const menu=document.createElement('dialog');
  menu.className='flmenu';menu.setAttribute('aria-labelledby','more-heading');
  const svg=(n)=>`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">${glyphs[n]}</svg>`;
  const row=(name,icon,target)=>`<button type="button" data-route="${target}">${svg(icon)}${name}${svg('ChevronRight')}</button>`;
- const langLink=path=>{const u=new URL(path,location.href);u.searchParams.set('lang',Language.current);u.searchParams.set('v','13');return u.href};
+ const langLink=path=>{const u=new URL(path,location.href);u.searchParams.set('lang',Language.current);u.searchParams.set('v','14');return u.href};
  if(!document.getElementById('live'))document.body.append(menu);
  document.addEventListener('click',ev=>{
   const op=ev.target.closest('[data-more]');

@@ -53,7 +53,7 @@ const Lens=(()=>{
   if(!slides[at]||document.querySelector('.loupe[open]'))return;
   const modal=document.createElement('dialog'),origin=document.activeElement;
   modal.className='loupe';modal.setAttribute('aria-labelledby','lens-title');
-  modal.innerHTML=`<div class="loupe-bar"><div class="loupe-label"><img src="assets/mark.svg?v=13" alt="">ForgeLane</div>
+  modal.innerHTML=`<div class="loupe-bar"><div class="loupe-label"><img src="assets/mark.svg?v=14" alt="">ForgeLane</div>
    <div class="loupe-opts"><button type="button" data-lens="hd" hidden></button>${button('close','Close · 关闭')}</div></div>
    <div class="loupe-field"><div class="loupe-frame"></div><div class="loupe-wait" role="status">Loading…</div></div>
    <div class="loupe-panel">
