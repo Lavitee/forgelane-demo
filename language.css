@@ -1,7 +1,7 @@
 /* Language is independent of the active buyer / supplier identity. */
-.showbar .language-pill,.dialog-head .language-pill,.dtop .language-pill,.loupe .language-pill{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;min-width:46px;height:31px;padding:0 10px;border:1px solid #bdcac2;border-radius:18px;color:#124539;font:600 13px/1 Arial,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;cursor:pointer;white-space:nowrap;user-select:none;touch-action:manipulation}
+.showbar .language-pill,.dialog-head .language-pill,.dtop .language-pill,.loupe .language-pill{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;min-width:46px;height:31px;padding:0 10px;border:1px solid #8e9fbb;border-radius:18px;color:#1f3877;font:600 13px/1 Arial,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;cursor:pointer;white-space:nowrap;user-select:none;touch-action:manipulation}
 .showbar .language-pill,.loupe .language-pill{color:#fff6df;background:#ffffff0a;border-color:#ffffff62;margin-left:12px}
-.showbar .language-pill:hover,.showbar .language-pill:focus-visible,.loupe .language-pill:hover{background:#fffde7;color:#103b30}
+.showbar .language-pill:hover,.showbar .language-pill:focus-visible,.loupe .language-pill:hover{background:#fffde7;color:#152138}
 .dtop .language-pill,.dialog-head .language-pill{margin-left:auto;margin-right:4px}
 .dtop>div:first-child,.dialog-head>div:first-child{min-width:0;overflow-wrap:anywhere}
 .loupe .language-pill{margin:0;background:none}
@@ -64,7 +64,7 @@ html:lang(zh) .showbar b{letter-spacing:.03em}
  html:lang(zh) #title{letter-spacing:0}
 }
 
-.loupe .loupe-opts .language-pill:not(:disabled):hover,.loupe .loupe-opts .language-pill:focus-visible{color:#0b372e;background:#fff9e7}
+.loupe .loupe-opts .language-pill:not(:disabled):hover,.loupe .loupe-opts .language-pill:focus-visible{color:#152138;background:#fff9e7}
 html:lang(zh) .dtop .eyebrow{font-size:12px}
 html:lang(zh) .dtop h2{line-height:1.35}
 @media(max-width:360px){.loupe-opts{gap:3px}.loupe-bar{width:96%}.loupe .loupe-opts [data-lens=hd]{font-size:11px;min-width:0;max-width:78px}}

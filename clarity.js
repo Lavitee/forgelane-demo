@@ -2,7 +2,7 @@
 // Keep the original CSS/image visible while the lossless source loads. Limit
 // background work to the current viewport, one job at a time. Nothing is uploaded.
 window.Clarity=(()=>{
- const cache=new Map(),visible=new Set(),selector='.product .grain,.lens-detail .grain,.vendor-product .grain,.fitpic .grain,.scene-pic,.hero .room,img[data-room-art]';
+ const cache=new Map(),visible=new Set(),selector='.scene-pic,.hero .room,img[data-room-art]';
  let bytes=0,idle,soon,worker,working=false,failed=false,observer;
  const cap=24*1024*1024;
  function get(key){return cache.get(key)}
@@ -15,7 +15,7 @@ window.Clarity=(()=>{
  }
  if(!window.IntersectionObserver||navigator.connection?.saveData)return {get,keep};
  function slide(el){
-  if(el.dataset.art)return productSlide(FL.product(el.dataset.art));
+
   const room=el.dataset.roomArt||el.querySelector('[data-room]')?.dataset.room||
    Array.from(el.closest('.scene')?.classList||[]).find(t=>t.startsWith('sc-'))?.slice(3);
   if(room&&/^(kitchen|bath|study|rooms[ABC][0-3])$/.test(room))return Lens.room(room,'','')

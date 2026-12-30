@@ -36,7 +36,11 @@ const Lens=(()=>{
  });
  function original(el,slide){
   if(!el||slide.source===slide.preview)return;
-  load(slide.source).then(()=>{if(el.isConnected)el.style.backgroundImage='url("'+slide.source+'")'}).catch(()=>{})
+  load(slide.source).then(im=>{
+   if(!el.isConnected)return;
+   if(el.tagName==='IMG')el.src=im.src;
+   else el.style.backgroundImage='url("'+slide.source+'")'
+  }).catch(()=>{})
  }
  function sample(image,area){
   const [x,y,w,h]=(area||[0,0,1,1]).map((n,i)=>Math.round(n*(i%2?image.naturalHeight:image.naturalWidth)));
@@ -49,7 +53,7 @@ const Lens=(()=>{
   if(!slides[at]||document.querySelector('.loupe[open]'))return;
   const modal=document.createElement('dialog'),origin=document.activeElement;
   modal.className='loupe';modal.setAttribute('aria-labelledby','lens-title');
-  modal.innerHTML=`<div class="loupe-bar"><div class="loupe-label"><img src="assets/mark.svg" alt="">ForgeLane</div>
+  modal.innerHTML=`<div class="loupe-bar"><div class="loupe-label"><img src="assets/mark.svg?v=13" alt="">ForgeLane</div>
    <div class="loupe-opts"><button type="button" data-lens="hd" hidden></button>${button('close','Close · 关闭')}</div></div>
    <div class="loupe-field"><div class="loupe-frame"></div><div class="loupe-wait" role="status">Loading…</div></div>
    <div class="loupe-panel">
@@ -73,8 +77,9 @@ const Lens=(()=>{
   }
   function fit(){
    const image=frame.firstChild;if(!image)return;
-   const scale=Math.min((field.clientWidth-18)/image.width,(field.clientHeight-12)/image.height,(slides[at].enhance?596:1480)/image.width);
-   w=Math.round(image.width*scale);h=Math.round(image.height*scale);
+   const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
+   const scale=Math.min((field.clientWidth-18)/iw,(field.clientHeight-12)/ih,(slides[at].render?790:slides[at].enhance?596:1480)/iw);
+   w=Math.round(iw*scale);h=Math.round(ih*scale);
    frame.style.width=w+'px';frame.style.height=h+'px';paint()
   }
   function center(){const r=field.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}}
@@ -121,6 +126,8 @@ const Lens=(()=>{
   async function display(next){
    stop();const ticket=++seq;at=(next+slides.length)%slides.length;
    const s=slides[at];native=enhanced=null;hd.hidden=true;
+   modal.classList.toggle('render-view',!!s.render);
+   get('.loupe-label').dataset.quality='';
    pointers.clear();gesture=null;lastTap=-Infinity;zoom=1;x=y=0;
    frame.replaceChildren();paint();status.hidden=false;status.textContent='Loading…';
    get('#lens-title').textContent=s.title;get('.loupe-copy p').textContent=s.caption;
@@ -136,10 +143,12 @@ const Lens=(()=>{
    if(s.source!==s.preview)preview();
    try{
     const im=await load(s.source);if(ticket!==seq)return;
-    native=sample(im,s.crop||s.area);loaded=true;
+    if(s.render){im.alt=s.title;im.draggable=false}
+    native=s.render?im:sample(im,s.crop||s.area);loaded=true;
     frame.replaceChildren(native);status.hidden=true;fit();
+    if(s.render)get('.loupe-label').dataset.quality=im.naturalWidth+' × '+im.naturalHeight;
     if(s.enhance||s.crop)enhance(s.source+'|'+(s.area||s.crop))
-   }catch{if(ticket===seq&&s.source===s.preview)status.textContent='Image unavailable · 图片未加载'}
+   }catch{if(ticket===seq){if(s.source===s.preview)status.textContent='Image unavailable · 图片未加载';else if(s.render)get('.loupe-label').dataset.quality='520 px'}}
   }
   const actions={
    close:()=>modal.close(),next:()=>display(at+1),prev:()=>display(at-1),

@@ -24,7 +24,7 @@ function studio(){
  const s=room();
  return `<section class="studio" aria-label="Source by room">
  <div class="scene sc-${s.id}" aria-label="${s.tag} concept">
- <div class="scene-pic">${s.items.map(([sku,x,y],i)=>`<button class="pin ${focusIndex===i?'lit':''}" data-a="pin:${i}" style="left:${x}%;top:${y}%" aria-label="Inspect ${product(sku).name}" aria-pressed="${i===focusIndex}"><span>${ico('Plus',16)}</span></button>`).join('')}</div>
+ <div class="scene-pic">${s.items.map(([sku,x,y],i)=>`<button class="pin ${x>55?'west':''} ${focusIndex===i?'lit':''}" data-a="pin:${i}" style="left:${x}%;top:${y}%" aria-label="Inspect ${product(sku).name}" aria-pressed="${i===focusIndex}"><span>${ico('Plus',16)}</span><b class="pinname">${e(product(sku).name)}</b></button>`).join('')}</div>
  ${Lens.trigger('data-view-space',shown,'Enlarge '+s.tag,'lens-scene')}
  <div class="roomtabs">${btn('rooms',s.tag+' · '+(shown+1)+'/'+spaces.length,'here','LayoutGrid')}${ib('previous','ChevronLeft','Previous room')}${ib('forward','ChevronRight','Next room')}</div>
  <div class="scene-caption"><div class="eyebrow">Material study &nbsp; / &nbsp; ${s.tag}</div><h1>${e(s.name)}</h1></div>

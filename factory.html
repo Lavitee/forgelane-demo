@@ -5,45 +5,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f9f8f3">
+<meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>美国装修项目怎么向国内工厂询价？请您帮忙看看</title>
 <meta name="description" content="想找几家国内建材厂，拿一款常做的产品，试试从看图、问清规格到给美国装修公司报价。">
 <meta property="og:title" content="美国装修公司来询价，工厂还得问清什么？">
 <meta property="og:description" content="这里有三张模拟询价单，想听听做建材的朋友怎么判断。">
 <meta property="og:image" content="https://lavitee.github.io/forgelane-demo/assets/kitchen.webp">
-<link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="factory.css?v=12">
-<script defer src="factory.js?v=12"></script>
+<link rel="icon" href="assets/mark.svg?v=13">
+<link rel="stylesheet" href="factory.css?v=13">
+<script defer src="factory.js?v=13"></script>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img alt="" width="25" height="27" src="assets/mark.svg">ForgeLane</div><a href="workspace.html?view=factory&amp;lang=zh&amp;v=11">看工厂端演示 <span aria-hidden="true">↗</span></a></div></header>
+<header><div class="wrap"><div class="brand"><img alt="" width="25" height="27" src="assets/mark.svg?v=13">ForgeLane</div><a id="lang" aria-label="EN · English" href="factory.html?lang=en&amp;v=13">EN</a><a href="workspace.html?view=factory&amp;lang=zh&amp;v=13">工厂端演示 <span aria-hidden="true">↗</span></a></div></header>
 <main>
 <section class="hero wrap">
- <figure><img src="assets/kitchen.webp" width="1536" height="1024" alt="白橡木地柜和厨房台面效果示意"><figcaption>厨房效果示意</figcaption></figure>
+ <figure><img src="assets/kitchen.webp" width="1536" height="1024" alt="白橡木地柜和厨房台面效果示意"><figcaption>厨房效果示意 · 点图看询价</figcaption>
+ <a class="pin cab" href="#sample" data-id="0" aria-label="看地柜询价"><i></i><b>地柜</b></a>
+ <a class="pin pull" href="#sample" data-id="2" aria-label="看拉手询价"><i></i><b>拉手</b></a></figure>
  <div class="intro">
- <p class="label">给做建材的朋友</p>
- <h1>美国装修公司来询价，<br>咱们厂怎么报？</h1>
- <p>我们在做一个建材询价网站，想先从美国做住宅翻新的小公司入手。买家把图纸、数量和交期列清楚，我们帮着找做这类产品的国内工厂，双方直接谈。</p>
- <p>想请您帮忙看一眼。买家还得补哪些信息，您才好核价？</p>
- <a class="button" href="#sample">看看模拟询价单 <span aria-hidden="true">↓</span></a>
+ <p class="label">工厂试用邀请　/　美国住宅翻新</p>
+ <h1>这套厨房的地柜，<br>您会怎么报价？</h1>
+ <p>美国装修公司想订 <strong>38 个白橡木地柜</strong>。只有效果图和大概尺寸，您还得问清什么，才敢报个实价？</p>
+ <p>这是一次模拟询价。我们想让美国买家直接找国内工厂，您用中文就能问细节、回报价。</p>
+ <a class="button" href="#sample">打开询价样单 <span aria-hidden="true">↓</span></a>
  </div>
 </section>
 <section class="sample" id="sample">
  <div class="wrap">
- <div class="shead"><div><p class="label">模拟案例，没有实际订单</p><h2>换成您，会先问哪一句？</h2></div>
+ <div class="shead"><div><p class="label">模拟案例，没有实际订单</p><h2>您做哪一类？</h2></div>
  <div class="choices" role="group" aria-label="选择建材"><button type="button" aria-pressed="true">橱柜</button><button type="button" aria-pressed="false">墙板</button><button type="button" aria-pressed="false">五金</button></div>
  </div>
  <article aria-live="polite">
+ <div class="drawing" aria-hidden="true">
+ <svg viewBox="0 0 240 145" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+ <g id="cabinet"><path d="M56 31 146 44 185 24 97 12Z M56 31V107L146 123 185 99V24M146 44V123M56 52L146 66M101 59V115M63 109V115L146 130 180 108V103M90 46L112 49M94 71V84M108 74V87"/>
+ <path stroke="#ffbf7b" d="M45 24V114 M40 31H50M40 107H50M68 12L141 22M70 7L67 17M143 17L140 27"/></g>
+ <g id="boards" hidden><path d="M44 27L82 15V113L44 128ZM99 27L137 15V113L99 128ZM154 27L192 15V113L154 128ZM82 15L87 18V116L49 131 44 128M137 15L142 18V116L104 131 99 128M192 15L197 18V116L159 131 154 128"/>
+ <path stroke="#ffbf7b" d="M53 33V116M64 29V112M74 26V109M109 33V116M119 29V112M129 26V109M164 33V116M174 29V112M184 26V109"/></g>
+ <g id="knob" hidden><path d="M32 46H208V59H32ZM44 59V89H58V59M182 59V89H196V59M32 46L40 39H214L208 46V59L214 52V39M58 89L64 82V59M196 89L202 82V59"/>
+ <path stroke="#ffbf7b" d="M51 99V122M189 99V122M42 112H198M57 106L45 118M195 106L183 118"/></g>
+ </svg><div><small>规格示意 · 非施工图</small><strong id="dimension">柜宽 30 英寸 ≈ 762 mm</strong></div></div>
  <div class="order"><div class="part"><span id="number">01</span><h3 id="part">白橡木地柜</h3><strong id="qty">38 个</strong></div>
- <p class="actor">美方发来的要求，已译成中文</p>
+ <p class="actor">买家要求 · 已译成中文</p>
  <p id="ask">“想做成图里这种浅色哑光的效果。柜子宽 30 英寸，能先寄一块样板吗？”</p>
  </div>
- <div class="answer"><p class="actor">工厂可以直接用中文追问</p>
+ <div class="answer"><p class="actor">工厂追问 · 中文回复</p>
  <p id="reply">“白橡木是指门板用实木，还是表面贴白橡木皮？柜体用什么板？铰链要一起报吗？”</p>
  <p id="why">把门板、柜体和五金分开写，双方才知道报的价里都含什么。</p></div>
  </article>
- <p class="tip">规格谈妥后，工厂填出厂价、起订量和生产天数。改过价，双方都能翻看上一版。</p>
+ <div class="checks"><strong>核价前要问</strong><div id="details"><span>门板做法</span><span>柜体板材</span><span>铰链是否包含</span></div></div><p class="tip">规格谈妥后，工厂填出厂价、起订量和生产天数。改过价，双方都能翻看上一版。</p>
  </div>
 </section>
 <section class="wrap faq">
@@ -67,5 +78,5 @@
  <small id="status" role="status">复制后请回微信发给朋友，网站不会代发。</small></div>
 </section>
 </main>
-<footer class="wrap"><a href="index.html?lang=zh&amp;v=11">看中文选材网站 ↗</a><a href="workspace.html?view=chat&amp;as=factory&amp;lang=zh&amp;v=11">体验工厂端对话 ↗</a></footer>
+<footer class="wrap"><a href="index.html?lang=zh&amp;v=13">看中文选材网站 ↗</a><a href="workspace.html?view=chat&amp;as=factory&amp;lang=zh&amp;v=13">体验工厂端对话 ↗</a></footer>
 </body></html>

@@ -15,7 +15,8 @@ const Conversation=(()=>{
   try{return new Intl.DisplayNames([locale()],{type:'language'}).of(code)}catch{return code}
  };
  const params=new URL(location.href).searchParams;
- const initLang=params.get('view')==='chat'&&params.get('read')!=='device'&&['en','zh'].includes(params.get('lang'))&&params.get('lang');
+ const localUI=!document.getElementById('live')&&params.get('read')!=='device';
+ const initLang=localUI&&params.get('view')==='chat'&&['en','zh'].includes(params.get('lang'));
  const choices=new Map(),sources=new Map();
  let switched=false,previous;
  for(const maker of [false,true])try{
@@ -23,7 +24,7 @@ const Conversation=(()=>{
   if(saved&&!initLang&&params.get('read')!=='device')choices.set(maker,saved)
  }catch{}
  function mode(maker){
-  return choices.get(maker)??(switched?(maker?'zh':'en'):initLang?initLang:'device')
+  return choices.get(maker)??(localUI&&(switched||initLang||params.has('lang'))?Language.current:switched?(maker?'zh':'en'):'device')
  }
  const target=maker=>mode(maker)==='device'?T.device():mode(maker);
  function role(maker){
@@ -75,7 +76,7 @@ const Conversation=(()=>{
  }
  function list(d,deals,maker){
   return `<div class="talk-list">
-   <div class="talk-line"><div class="talk-logo"><img src="assets/mark.svg" width="25" height="27" alt="">ForgeLane</div>${control('hide',say('Back','返回'),'X','talk-drawer-close')}</div>
+   <div class="talk-line"><div class="talk-logo"><img src="assets/mark.svg?v=13" width="25" height="27" alt="">ForgeLane</div>${control('hide',say('Back','返回'),'X','talk-drawer-close')}</div>
    <div class="talk-list-title">${say('Messages','消息中心')}<small>${deals.length}</small></div>
    <div class="talk-search">${icon('Search',16)}<input type="search" placeholder="${say('Search projects or companies','搜索项目或公司')}" aria-label="${say('Search conversations','搜索对话')}"></div>
    <div class="talk-list-items">${[...deals].sort((a,b)=>(b.lastTime||b.created)-(a.lastTime||a.created)).map(t=>
@@ -143,7 +144,7 @@ const Conversation=(()=>{
  }
  async function translate(node,m,maker,retry=false){
   const dest=target(maker),s=m.body;
-  if(dest==='off'||m.mine)return;
+  if(dest==='off'||(m.mine&&!m.sample))return;
   const from=sources.get(maker)||await T.detect(s);
   if(!node.isConnected||!from||from===dest)return;
   const status=node.querySelector('.talk-trans'),body=node.querySelector('.talk-body');

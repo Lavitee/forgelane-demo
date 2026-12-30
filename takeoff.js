@@ -8,10 +8,10 @@ function sourceHero(){
  const s=room(),original=studio(),scene=original.slice(original.indexOf('<div class="scene '),original.indexOf('<div class="selection">'));
  const copy=original.slice(original.indexOf('<div class="pickrows">'),original.indexOf('<div class="selectionfoot">'));
  return `<div class="import-hero" id="dropzone">
- <div class="sourcelead"><div class="eyebrow">${ico('Layers',17)} AI material takeoff</div>
- <h1>From plans to<br><i>factory quotes.</i></h1>
- <p>Upload a drawing or a room photo. Review suggested materials and request quotes from factories in China.</p>
- <button class="btn uploadmain" data-a="upload">${ico('Upload',20)} Upload plan or photo</button>
+ <div class="sourcelead"><div class="eyebrow">${ico('ScanLine',17)} AI material takeoff</div>
+ <h1>One plan.<br><i>Factory quotes.</i></h1>
+ <p>Upload your plan, confirm the materials and request quotes directly from factories in China.</p>
+ <div class="heroAction"><button class="btn uploadmain" data-a="upload">${ico('Upload',20)} Upload plan or photo</button><a class="peek" href="workspace.html?view=compare&amp;v=13">See sample bids ${ico('ChevronRight',16)}</a></div>
  <small>PDF, JPG, PNG or WebP · Up to 25 MB · On device</small>
  <div class="tryset"><span>Try a sample</span>
  ${btn('source:plan','Floor plan','trial','FileText')+btn('source:'+s.id,'Room photo','trial','PanelsTopLeft')}</div>

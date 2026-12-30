@@ -3130,3 +3130,148 @@ const phrases={
 "A supplier appears here after accepting the invitation.":["A supplier appears here after accepting the invitation.","工厂接受邀请后会显示在这里。"],
 "Juniper Court":["Juniper Court","杜松庭院"]
 };
+
+Object.assign(phrases,{
+ "Buyers": [
+  "Buyers",
+  "买家"
+ ],
+ "Suppliers": [
+  "Suppliers",
+  "工厂"
+ ],
+ "Bids": [
+  "Bids",
+  "比价"
+ ],
+ "Studio": [
+  "Studio",
+  "选材"
+ ],
+ "Live room": [
+  "Live room",
+  "联机"
+ ],
+ "One plan.": [
+  "One plan.",
+  "从一张图，"
+ ],
+ "Factory quotes.": [
+  "Factory quotes.",
+  "到工厂报价"
+ ],
+ "Upload your plan, confirm the materials and request quotes directly from factories in China.": [
+  "Upload your plan, confirm the materials and request quotes directly from factories in China.",
+  "上传图纸，确认建材清单，直接向中国工厂询价。"
+ ],
+ "Studio render": [
+  "Studio render",
+  "商品示意图"
+ ],
+ "See sample bids": [
+  "Sample bids",
+  "看比价样例"
+ ],
+ "Pending quotes": [
+  "Pending quotes",
+  "待报价"
+ ],
+ "All caught up": [
+  "All caught up",
+  "询价已全部处理"
+ ],
+ "Your sourcing desk": [
+  "Your sourcing desk",
+  "采购工作台"
+ ],
+ "Supplier desk": [
+  "Supplier desk",
+  "工厂工作台"
+ ],
+ "Buyer workspace": [
+  "Buyer workspace",
+  "买家"
+ ],
+ "Review inquiry": [
+  "Review inquiry",
+  "查看待报价单"
+ ],
+ "Review specifications and reply to buyers in your language.": [
+  "Review specifications and reply to buyers in your language.",
+  "核对规格，直接用中文回复买家。"
+ ],
+ "Collect quotes, compare terms and confirm specifications.": [
+  "Collect quotes, compare terms and confirm specifications.",
+  "发起询价，对比工厂回标，确认规格和交期。"
+ ],
+ "Fastest lead time": [
+  "Fastest lead time",
+  "交期最短"
+ ],
+ "Shortest lead time": [
+  "Shortest lead time",
+  "最短生产周期"
+ ],
+ "EXW only": [
+  "EXW only",
+  "仅含出厂价"
+ ],
+ "More options": [
+  "More options",
+  "更多选项"
+ ],
+ "More": [
+  "More",
+  "更多"
+ ],
+ "Project menu": [
+  "Project menu",
+  "项目菜单"
+ ],
+ "About ForgeLane": [
+  "About ForgeLane",
+  "关于合作"
+ ],
+ "Room selection": [
+  "Room selection",
+  "场景选材"
+ ],
+ "Saved items": [
+  "Saved items",
+  "收藏的商品"
+ ],
+ "Switch account": [
+  "Switch account",
+  "切换身份"
+ ],
+ "Test a live room": [
+  "Test a live room",
+  "双人联机"
+ ],
+ "Compare factory bids": [
+  "Compare factory bids",
+  "工厂回标比价"
+ ],
+ "Illustrative prices only": [
+  "Illustrative prices only",
+  "价格仅供演示"
+ ],
+ "AI material takeoff": [
+  "AI material takeoff",
+  "AI 识图选材"
+ ],
+ "List": [
+  "List",
+  "清单"
+ ],
+ "My RFQs": [
+  "My RFQs",
+  "我的询价"
+ ]
+});
+Object.assign(phrases,{
+ "Copy item link":["Copy item link","复制商品链接"],
+ "Link copied":["Link copied","链接已复制"],
+ "Item link":["Item link","商品链接"],
+ "Select and copy":["Select and copy","长按复制"]
+});

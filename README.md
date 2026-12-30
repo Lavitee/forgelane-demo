@@ -16,7 +16,7 @@ This is a fictional product design walkthrough for US renovation buyers and Chin
 
 ## 双人实时测试
 
-[创建双人房间](https://lavitee.github.io/forgelane-demo/live.html?lang=zh&v=11) · [Create a live trial](https://lavitee.github.io/forgelane-demo/live.html?lang=en&v=11)
+[创建双人房间](https://lavitee.github.io/forgelane-demo/live.html?lang=zh&v=13) · [Create a live trial](https://lavitee.github.io/forgelane-demo/live.html?lang=en&v=13)
 
 1. 买家点「创建房间并邀请工厂」，将「复制工厂邀请链接」得到的完整地址单独发给一个合作伙伴。请勿直接转发买家页面。在设置里保存本人入口。
 2. 工厂用邀请打开中文界面。若微信未保留链接片段，请复制完整链接到系统浏览器，或从创建页的「已有邀请链接」粘贴。看到「双方在线」就能双向聊天。
@@ -29,7 +29,7 @@ Messages are encrypted with AES-GCM and signed per role with ECDSA via the Web C
 
 ## 双语对话
 
-[工厂端中文](https://lavitee.github.io/forgelane-demo/workspace.html?view=chat&as=factory&lang=zh&v=10) · [Buyer in English](https://lavitee.github.io/forgelane-demo/workspace.html?view=chat&lang=en&v=10) · [跟随设备](https://lavitee.github.io/forgelane-demo/workspace.html?view=chat&read=device&v=10)
+[工厂端中文](https://lavitee.github.io/forgelane-demo/workspace.html?view=chat&as=factory&lang=zh&v=13) · [Buyer in English](https://lavitee.github.io/forgelane-demo/workspace.html?view=chat&lang=en&v=13) · [跟随设备](https://lavitee.github.io/forgelane-demo/workspace.html?view=chat&read=device&v=13)
 
 在同一标签页发送一句话，再点右上角切换买家或工厂，即可体验收件人视角。点消息下方的「查看原文」核对用词。打开聊天顶部的翻译菜单，可以更改收到消息时显示的语言、修正对方语言，或只看原文。中英文界面可独立切换。模拟对话不在设备之间同步。
 
@@ -47,12 +47,12 @@ Third-party acknowledgements and license files are in [engine](engine/credits.tx
 
 在商品卡片左上角或房间右上角点全屏图标。轻点画面切换放大，双指缩放或拖动查看细节，恢复 100% 后可左右滑动切换图片。桌面端支持滚轮、方向键和 Esc。
 
-商品大图优先使用无损源文件。在支持 WebAssembly 的在线浏览器中，HD 模式会在设备上生成两倍分辨率的预览。点击「HD · 增强」可对照原图。图像仅为设计示意，实际用料、颜色及尺寸应以样品和规格为准。
+目录中的 445 个规格对应 245 款外观。列表使用 520 × 520 的预览图，详情和放大查看使用 2048 × 2048 的独立 WebP 大图。同款不同尺寸共用示意图，请按规格文字和样品核对尺寸、颜色与用料。图像是 3D 示意图。点开详情后可用「复制商品链接」直接分享指定规格，例如 [R400](https://lavitee.github.io/forgelane-demo/index.html?sku=R400&lang=zh&v=13)。此链接只包含规格编号、语言和版本，不含对话、询价或房间凭据。
 
 ## Language and image quality
 
-[中文入口](https://lavitee.github.io/forgelane-demo/?lang=zh&v=10) · [English](https://lavitee.github.io/forgelane-demo/?lang=en&v=10)
+[中文入口](https://lavitee.github.io/forgelane-demo/?lang=zh&v=13) · [English](https://lavitee.github.io/forgelane-demo/?lang=en&v=13)
 
 Use the top language button to change the interface without losing the current form. New visitors start in simplified Chinese. An explicit language link overrides the saved language. Prices are in USD, and dimensions retain their stated units. Original file excerpts and notes stay in their source language. The chat retains the sender’s words and shows translations separately.
 
-The viewer progressively loads lossless source images and uses on-device 2× enhancement for lower-resolution images in supported browsers. Reduced-data mode skips background enhancements. AI preview details are illustrative. Use the original and verify specifications before selecting materials.
+The 445 catalog specifications use 245 original 3D illustrations, with one image per design across size variants. Cards load 520 px previews. The detail view and zoom viewer request a 2048 px image on demand. Copy an item link from the detail view to share the selected specification. The images are illustrative. Confirm dimensions, materials and finish with the factory. Lower-resolution room scenes can use on-device enhancement in supported browsers.

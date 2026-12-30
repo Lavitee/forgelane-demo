@@ -1,6 +1,6 @@
-body{background:#eef0ea}
-#live{--pine:#103d33;--tea:#e4efe6;--cream:#fffefa;--edge:#dee4db;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:#1b302a}
-#live small,.lv-dim{color:#64746c;font-size:12px;line-height:1.65}
+body{background:#e1e7f0}
+#live{--pine:#152138;--tea:#e1e7f0;--cream:#ffffff;--edge:#d4dce9;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:#152138}
+#live small,.lv-dim{color:#46576e;font-size:12px;line-height:1.65}
 #live .lv-btn,#live .lv-ico,#live .lv-lang{display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:10px;min-height:39px;padding:8px 13px;border:1px solid var(--edge);font-size:13px;font-weight:560;white-space:nowrap;background:var(--cream);color:var(--pine)}
 #live .lv-ico,#live .lv-lang{border:none;background:none;color:inherit;min-width:35px;padding:6px}
 #live .lv-btn.strong{background:var(--pine);border-color:var(--pine);color:white}
@@ -9,27 +9,27 @@ body{background:#eef0ea}
 #live button:hover{filter:brightness(.94)}
 #live .lv-line,#live .lv-top,#live .lv-top>div,.lv-logo,.lv-head,.lv-sheet-top,.lv-intro>div:first-child,.lv-tag,.lv-foot,.lv-policy,.lv-kind,.lv-routes{display:flex;align-items:center;gap:10px}
 #live .lv-line,#live .lv-top,.lv-sheet-top,.lv-intro>div:first-child{justify-content:space-between}
-.lv-logo{font:600 25px Georgia;letter-spacing:-1.2px;color:#fffdf7}
+.lv-logo{font:600 25px Georgia;letter-spacing:-1.2px;color:#ffffff}
 .lv-logo img{filter:brightness(0) invert(1)}
 .lv-launch{min-height:100dvh;display:grid;grid-template-columns:1.05fr 1fr;background:var(--cream)}
-.lv-intro{padding:42px 7%;display:flex;flex-direction:column;justify-content:space-between;color:white;background:linear-gradient(#102f29ad,transparent 40%,#11271dc4),url(assets/kitchen.webp) 45% 60%/cover}
+.lv-intro{padding:42px 7%;display:flex;flex-direction:column;justify-content:space-between;color:white;background:linear-gradient(#152138ad,transparent 40%,#152138c4),url(assets/kitchen.webp) 45% 60%/cover}
 #live .lv-intro .lv-lang,#live .lv-top .lv-lang{border:1px solid #ffffff45;min-height:33px;padding:4px 9px;border-radius:8px}
 #live .lv-art small{font-size:11px;letter-spacing:2px;color:#f2e6cc}
 #live .lv-art p{font:normal 46px/1.35 Georgia,'Songti SC',serif;letter-spacing:-.8px;margin:11px 0 3vh}
 .lv-start{align-self:center;max-width:525px;padding:40px;margin:auto;display:grid;gap:23px}
 #live .lv-start h1{font:500 clamp(32px,3.3vw,46px)/1.15 Georgia,'Songti SC',serif;letter-spacing:-.7px}
-.lv-start>p{font-size:16px;line-height:1.8;color:#4b6158}
+.lv-start>p{font-size:16px;line-height:1.8;color:#234ab8}
 #live .lv-start .lv-btn.strong{height:54px;font-size:16px}
 .lv-start summary{color:var(--pine);font-size:14px;cursor:pointer}
 .lv-start form{margin-top:13px}
 .lv-start a{justify-self:start;font-size:13px}
-.lv-foot,.lv-policy{border-top:1px solid var(--edge);padding-top:18px;color:#67796d;font-size:12px;align-items:flex-start;line-height:1.75}
+.lv-foot,.lv-policy{border-top:1px solid var(--edge);padding-top:18px;color:#46576e;font-size:12px;align-items:flex-start;line-height:1.75}
 .lv-foot svg{margin-top:2px}
-.lv-tag{font-size:12px;font-weight:560;border-radius:9px;background:var(--tea);color:#205439;padding:6px 10px;width:fit-content;overflow-wrap:anywhere}
+.lv-tag{font-size:12px;font-weight:560;border-radius:9px;background:var(--tea);color:#1f3877;padding:6px 10px;width:fit-content;overflow-wrap:anywhere}
 .lv-app{background:var(--cream);position:fixed;top:var(--vtop,0px);left:0;width:100%;height:var(--vh,100dvh);display:grid;grid-template-rows:auto minmax(0,1fr)}
 #live .lv-top{background:var(--pine);color:white;padding:12px max(24px,calc(50vw - 680px))}
 .lv-role{white-space:nowrap;font-size:12px;background:#ffffff1c;color:#fff7df;padding:5px 10px;border-radius:8px}
-#live .lv-top .lv-btn.light{border-color:#f4d6a2;background:#f4d6a2;color:#243b31}
+#live .lv-top .lv-btn.light{border-color:#f4d6a2;background:#f4d6a2;color:#1f3877}
 .lv-work{display:grid;grid-template-columns:255px minmax(0,1fr) 292px;min-height:0;max-width:1400px;width:100%;margin:0 auto;border-inline:1px solid var(--edge)}
 .lv-work>*{min-width:0;min-height:0}
 .lv-rail,.lv-info{padding:22px 18px;overflow:auto;overscroll-behavior:contain}
@@ -39,8 +39,8 @@ body{background:#eef0ea}
 #tickets{flex:1;overflow:auto}
 #tickets>.lv-dim{padding:17px 5px}
 #live .lv-ticket{text-align:left;display:grid;width:100%;border-radius:12px;border:1px solid var(--edge);padding:14px 15px;gap:6px;overflow-wrap:anywhere;margin:7px 0}
-#live .lv-ticket.chosen{background:#eef4ed;border-color:#a9c2ac}
-.lv-ticket span{color:#65736c;font-size:13px}
+#live .lv-ticket.chosen{background:#eff3fb;border-color:#8e9fbb}
+.lv-ticket span{color:#46576e;font-size:13px}
 .lv-info h3,.lv-sheet-body h3{font-weight:600;font-size:19px;line-height:1.4;overflow-wrap:anywhere;margin-top:10px}
 #live .lv-info>*,#live .lv-sheet-body>*{margin-bottom:15px}
 #live .lv-info>:last-child,#live .lv-sheet-body>:last-child{margin-bottom:0}
@@ -53,16 +53,16 @@ body{background:#eef0ea}
 .lv-person b{font-size:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #live #presence{display:flex;gap:5px;align-items:center;color:#885725;font-size:12px;white-space:nowrap;min-height:20px}
 #presence:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
-#live #presence.peer{color:#217451}
-#live #presence.alone{color:#708077}
+#live #presence.peer{color:#234ab8}
+#live #presence.alone{color:#46576e}
 #live .lv-open-list{display:none}
 #focus-card{flex:none}
-#live #focus-card button{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;font-size:13px;padding:11px 22px;border-bottom:1px solid var(--edge);background:#fffcf4}
+#live #focus-card button{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;font-size:13px;padding:11px 22px;border-bottom:1px solid var(--edge);background:#ffffff}
 #focus-card span{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 #focus-card b{color:var(--pine);flex:none}
 #live .talk-bar{padding:7px 22px}
-#live #feed{display:block;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:19px 25px 6px;overflow-anchor:none;background:radial-gradient(#53715918 .9px,transparent 1px) 0 0/17px 17px,#f6f7f3;scrollbar-width:thin}
-.lv-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-height:100%;max-width:320px;color:#557065;line-height:1.65;margin:auto}
+#live #feed{display:block;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:19px 25px 6px;overflow-anchor:none;background:radial-gradient(#46576e18 .9px,transparent 1px) 0 0/17px 17px,#f6f7f3;scrollbar-width:thin}
+.lv-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-height:100%;max-width:320px;color:#46576e;line-height:1.65;margin:auto}
 .lv-empty h3{color:var(--pine)}
 #live .lv-empty small{font-size:11px}
 #live .lv-deal{min-width:min(270px,90%)}
@@ -72,16 +72,16 @@ body{background:#eef0ea}
 .lv-deal .talk-body{font-size:14px}
 #live .lv-card-btn{background:var(--tea);width:100%;margin-top:11px;font-size:13px;min-height:35px;padding:6px 10px;border:none}
 #live .sent .lv-card-btn{background:#ffffff21;color:#fff}
-#live [data-receipt].ok{color:#337156}
+#live [data-receipt].ok{color:#234ab8}
 #warning{background:#fff2ce;color:#855423;text-align:center;font-size:12px;padding:6px}
-.lv-bid{border-radius:12px;background:#eaf1e8;padding:15px;display:grid;gap:10px}
+.lv-bid{border-radius:12px;background:#e1e7f0;padding:15px;display:grid;gap:10px}
 .lv-bid.past{background:#f2f1eb}
 .lv-bid .lv-line{font-size:13px}
 .lv-bid>strong{font-size:22px}
 .lv-bid>strong small{display:inline}
-#live .lv-spec{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px;color:#495f54}
+#live .lv-spec{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px;color:#234ab8}
 #live .lv-spec:empty{display:none}
-#sheet{background:#fffefa;width:min(94vw,470px);max-height:92dvh;padding:0;color:#17312a}
+#sheet{background:#ffffff;width:min(94vw,470px);max-height:92dvh;padding:0;color:#152138}
 .lv-sheet-top{background:var(--cream);position:sticky;top:0;padding:15px 19px 13px 23px;border-bottom:1px solid var(--edge);z-index:1}
 #live .lv-sheet-top h2{font-size:21px;font-weight:600}
 .lv-sheet-body{padding:20px 24px 25px;line-height:1.6}
@@ -90,12 +90,12 @@ body{background:#eef0ea}
 .lv-sheet-body textarea{min-height:76px}
 #live .lv-sheet-body .error:empty{display:none}
 .lv-share{text-align:center}
-.lv-share img{display:block;width:min(100%,232px);height:auto;margin:0 auto 7px;image-rendering:pixelated;border:1px solid #e6ede7;border-radius:10px}
-.lv-share p{margin-top:6px;color:#4a6056;font-size:14px}
+.lv-share img{display:block;width:min(100%,232px);height:auto;margin:0 auto 7px;image-rendering:pixelated;border:1px solid #e1e7f0;border-radius:10px}
+.lv-share p{margin-top:6px;color:#234ab8;font-size:14px}
 #live #accessLink{font:12px/1.4 monospace;word-break:break-all;height:62px;min-height:0;background:#f5f6f3}
 .lv-routes button{flex:1}
 #bidtotal{font-weight:600;color:var(--pine)}
-#flash{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:13px 18px;border-radius:14px;color:white;background:#1a4336;box-shadow:0 6px 19px #16393125;width:max-content;max-width:90vw;z-index:20}
+#flash{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:13px 18px;border-radius:14px;color:white;background:#1f3877;box-shadow:0 6px 19px #15213825;width:max-content;max-width:90vw;z-index:20}
 @media(max-width:1060px){
  .lv-work{grid-template-columns:minmax(0,1fr) 264px}
  .lv-rail{display:none}
@@ -149,7 +149,7 @@ body{background:#eef0ea}
  #live #feed{padding-block:6px}
 }
 
-#live .lv-original{font-weight:400;font-size:12px;color:#486258;margin:4px 0 7px;line-height:1.5;overflow-wrap:anywhere}
+#live .lv-original{font-weight:400;font-size:12px;color:#234ab8;margin:4px 0 7px;line-height:1.5;overflow-wrap:anywhere}
 .lv-original summary{cursor:pointer}
 #live [data-display]:empty{display:none}
 #live .lv-sheet-body strong{overflow-wrap:anywhere}
