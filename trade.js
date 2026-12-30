@@ -44,7 +44,7 @@ function switcher(){
  dialog('Switch role · 切换角色',`<p class="tip">Choose a sample participant. This demo runs in this tab. No messages or orders leave your device.</p>${tour.people.map(u=>`<button class="job" data-x="as:${u.id}"><span class="initial">${esc(u.name[0])}</span><span class="flex"><strong>${esc(u.name)}</strong><small>${u.kind==='buyer'?'Buyer · 买家':esc(u.trade)}</small></span>${me.id===u.id?icon('Check'):''}</button>`).join('')}<div class="actions end">${btn('resetDemo','Reset scenario · 重置演示','RefreshCcw')}</div>`,'Interactive demo')
 }
 function tourbar(){
- return `<div class="showbar"><div><span>ForgeLane <b>Demo</b> <i>仅本机演示</i></span><a href="index.html">场景选材</a><button data-x="as:buyer" class="${maker?'':'on'}">买家端</button><button data-x="as:${tour.last}" class="${maker?'on':''}">工厂端</button><button data-x="compare">回标比价</button><button data-x="inboxTour">对话</button></div></div>`
+ return `<div class="showbar"><div><span>ForgeLane <b>Demo</b> <i>仅本机演示</i></span><a href="index.html">场景选材</a><button data-x="as:buyer" class="${maker?'':'on'}">买家端</button><button data-x="as:${tour.last}" class="${maker?'on':''}">工厂端</button><button data-x="compare">回标比价</button><a href="live.html?v=11" class="room-link">联机</a></div></div>`
 }
 async function sync(force=false){
  const step=++version;
@@ -213,7 +213,7 @@ function threads(limit){
  const list=[...data.deals].sort((a,b)=>(b.lastTime||b.created)-(a.lastTime||a.created));
  return list.slice(0,limit).map(t=>`<button class="job" data-x="chat:${t.id}"><span class="initial">${esc(t.company[0])}</span><span class="flex"><strong>${esc(t.company)}</strong><small ${t.verbatim?'data-verbatim':''}>${esc(t.title)}</small><span class="clip" ${t.lastText?'data-verbatim':''} ${t.lastText&&t.lastIncoming?'data-incoming="'+(maker?'factory':'buyer')+'"':''}>${esc(t.lastText||word('Open conversation','打开对话'))}</span></span><span><small>${dt(t.lastTime||t.created)}</small>${badge(t.unread)}</span></button>`).join('')||empty('MessagesSquare',word('No conversations yet','暂无对话'),word('Talk directly to a supplier from the catalog or a quote.','可在询价单中与买家单独沟通。'))
 }
-function inbox(){return heading(word('Messages','消息中心'))+threads()}
+function inbox(){return heading(word('Messages','消息中心'),'<a class="btn primary" href="live.html?v=11">'+icon('MessagesSquare')+'实时联机</a>')+threads()}
 function chat(d){
  if(!d)return;
  delete dlg.dataset.watch;

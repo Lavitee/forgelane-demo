@@ -2,7 +2,7 @@
 
 [Open the demo](https://lavitee.github.io/forgelane-demo/) · [工厂工作台](https://lavitee.github.io/forgelane-demo/workspace.html?view=factory) · [三家回标比价](https://lavitee.github.io/forgelane-demo/workspace.html?view=compare)
 
-This is a fictional product design walkthrough for US renovation buyers and Chinese manufacturers. No signup, backend, payments or actual trading. Use sample data only. All prices, companies and transactions are illustrative. The demo stores changes in this browser tab where supported. Closing it ends the session. Sample exchanges are visible by switching roles in the same tab.
+This is a fictional product design walkthrough for US renovation buyers and Chinese manufacturers. No signup, payments or actual trading. The optional two-device trial uses a public test relay. Use sample data only. All prices, companies and transactions are illustrative. The single-device demo stores changes in this browser tab where supported. Closing it ends the session. Sample exchanges are visible by switching roles in the same tab.
 
 ## 两分钟试用
 
@@ -12,7 +12,20 @@ This is a fictional product design walkthrough for US renovation buyers and Chin
 4. 点「对话」发一条样例消息，切换角色回复。点「工厂端」试着发布示例商品。
 5. 回到首页，使用 **Floor plan** 或 **Room photo** 查看图纸和照片分析。浏览器在本机处理图片，结果仅供人工复核。
 
-公开演示仅用于体验。账号、企业、项目及价格均为虚构。不同访客之间不会共享消息、报价、图片或订单。请勿填写真实商业资料。
+公开演示仅用于体验。账号、企业、项目及价格均为虚构。单机演示中的访客之间不会共享消息、报价、图片或订单。请勿填写真实商业资料。
+
+## 双人实时测试
+
+[创建双人房间](https://lavitee.github.io/forgelane-demo/live.html?lang=zh&v=11) · [Create a live trial](https://lavitee.github.io/forgelane-demo/live.html?lang=en&v=11)
+
+1. 买家点「创建房间并邀请工厂」，将「复制工厂邀请链接」得到的完整地址单独发给一个合作伙伴。请勿直接转发买家页面。在设置里保存本人入口。
+2. 工厂用邀请打开中文界面。若微信未保留链接片段，请复制完整链接到系统浏览器，或从创建页的「已有邀请链接」粘贴。看到「双方在线」就能双向聊天。
+3. 买家点「发询价」。工厂选择「填写回标」，填报美元出厂价、起订量、生产周期和规格符合情况。双方可以看原文、核实总价、对照多次报价。这是单个买家与单个工厂的试用房间，和原来的单机演示数据相互独立。
+4. 请让两台设备同时在线。在手机上重新打开同一个入口即可尝试同步。若主线路不通，双方在设置中同时切换为 HiveMQ。已送达表示另一端确认收到了该记录，不能据此判定对方已读。
+
+Use fictional data only. This is a temporary test without identity verification, revocation, production service guarantees or permanent cloud history. Whoever has a link can use the corresponding role. Keep both links private and create a fresh room if shared unintentionally. The creator's browser retains an encrypted copy of the factory invitation. Both browsers store encrypted events locally, up to 120 total per room. Clearing device storage may lose history. Delivery and replays require the original devices to overlap online. Avoid opening the same role in multiple tabs.
+
+Messages are encrypted with AES-GCM and signed per role with ECDSA via the Web Crypto API. The app uses one public MQTT test relay at a time over WSS. Topic IDs, connection information, payload sizes and timing may be visible externally. No business content, password, key or personal data should be entered for testing. The invitation fragment is an access credential. Messaging apps and other software handling the link may see it. See [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker), [HiveMQ](https://www.hivemq.com/mqtt/public-mqtt-broker/) and [third-party notices](engine/room/README.md).
 
 ## 双语对话
 

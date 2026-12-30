@@ -57,7 +57,7 @@ const Language=(()=>{
  }
  function link(a){
   const raw=a.getAttribute('href');
-  if(!/^(index|workspace)\.html(\?|$)/.test(raw))return;
+  if(!/^(index|workspace|live)\.html(\?|$)/.test(raw))return;
   const url=new URL(raw,location.href);
   url.searchParams.set('lang',lang);
   const next=url.pathname.split('/').pop()+url.search+url.hash;

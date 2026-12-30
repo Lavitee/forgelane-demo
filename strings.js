@@ -693,6 +693,8 @@ const phrases={
 "回标比价":["Bids","回标比价"],
 "Chat":["Chat","对话"],
 "对话":["Chat","对话"],
+"联机":["Live","联机"],
+"实时联机":["Live chat","实时联机"],
 "Studio":["Studio","选材首页"],
 "选材":["Studio","选材"],
 "Materials":["Materials","建材"],

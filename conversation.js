@@ -277,5 +277,11 @@ const Conversation=(()=>{
    }).then(out=>{if(el.isConnected&&target(maker)===dest&&el.textContent!==out)el.textContent=out}).catch(()=>{})
   }
  }
- return {layout,paint,role,bind,mini,previews}
+ async function read(s,maker){
+  const dest=target(maker);
+  if(!s||dest==='off')return s;
+  const from=sources.get(maker)||await T.detect(s);
+  return from&&from!==dest?T.translate(from,dest,s):s
+ }
+ return {layout,paint,role,bind,mini,previews,options,compose,read,liveMode(){switched=true}}
 })();
