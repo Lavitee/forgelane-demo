@@ -14,7 +14,7 @@ const price=(n='')=>field('price','美元单价 · EXW',n,'required min=0.01 max
 const area=(k,l,t='',max=1100,req=false)=>`<label>${esc(l)}<textarea name="${k}" maxlength="${max}" ${req?'required':''}>${esc(t)}</textarea></label>`;
 const submit=t=>`<p class="error" role="alert"></p><button class="btn primary" type="submit">${esc(t)}</button>`;
 const flag=(t,c='')=>`<span class="pill ${c}">${esc(t)}</span>`;
-const logo=`<a class="brand" href="index.html"><img width="31" height="33" src="assets/mark.svg?v=14" alt="">ForgeLane</a>`;
+const logo=`<a class="brand" href="index.html"><img width="31" height="33" src="assets/mark.svg?v=15" alt="">ForgeLane</a>`;
 const tip=(t,c='')=>`<p class="tip ${c}">${t}</p>`;
 const empty=(i,t,p,button='')=>`<section class="empty">${icon(i,30)}<h3>${t}</h3><p>${p}</p>${button}</section>`;
 let data,me,maker=false,admin=false,screen='home',query='',category='',notice,busy=false,offline=false,current=null,version=-1,initial=true;
@@ -44,7 +44,7 @@ function switcher(){
  dialog('Switch role · 切换角色',`<p class="tip">Choose a sample participant. This demo runs in this tab. No messages or orders leave your device.</p>${tour.people.map(u=>`<button class="job" data-x="as:${u.id}"><span class="initial">${esc(u.name[0])}</span><span class="flex"><strong>${esc(u.name)}</strong><small>${u.kind==='buyer'?'Buyer · 买家':esc(u.trade)}</small></span>${me.id===u.id?icon('Check'):''}</button>`).join('')}<div class="actions end">${btn('resetDemo','Reset scenario · 重置演示','RefreshCcw')}</div>`,'Interactive demo')
 }
 function tourbar(){
- return `<div class="showbar"><div><a href="index.html" class="flbrand" aria-label="ForgeLane"><img src="assets/mark.svg?v=14" width="25" height="27" alt="">ForgeLane</a><a href="index.html">Studio</a><button data-x="as:buyer" class="${maker?'':'on'}">Buyers</button><button data-x="as:${tour.last}" class="${maker?'on':''}">Suppliers</button><button data-x="compare">Bids</button><a href="live.html?v=14" class="room-link"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4Z"/><path d="M7 9h10M7 13h6"/></svg>Live room</a><button class="navmore" type="button" data-more aria-label="More options" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>`
+ return `<div class="showbar"><div><a href="index.html" class="flbrand" aria-label="ForgeLane"><img src="assets/mark.svg?v=15" width="25" height="27" alt="">ForgeLane</a><a href="index.html">Shop</a><button data-x="as:buyer" class="${maker?'':'on'}">Buyers</button><button data-x="as:${tour.last}" class="${maker?'on':''}">Suppliers</button><button data-x="compare">Bids</button><a href="live.html?v=15" class="room-link"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4Z"/><path d="M7 9h10M7 13h6"/></svg>Live room</a><button class="navmore" type="button" data-more aria-label="More options" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>`
 }
 async function sync(force=false){
  const step=++version;
@@ -93,7 +93,7 @@ function go(id){shut();screen=id;render();scrollTo(0,0)}
 function overview(){
  const n=data.factories.length,waiting=deals().filter(d=>!d.closed&&!latest(d.id)).length;
  const core=maker?btn('edit','上传商品','Plus','light'):btn('ask','New RFQ','Plus','light');
- const secondary=maker?btn('go:rfqs','查看询价','FileText','ghost'):'<a class="btn ghost" href="index.html">'+icon('Layers')+'Room studio</a>';
+ const secondary=maker?btn('go:rfqs','查看询价','FileText','ghost'):'<a class="btn ghost" href="index.html?demo=studio">'+icon('Layers')+'Room studio</a>';
  const stats=maker?[[waiting,'待报价','rfqs'],[data.goods.filter(g=>g.published).length,'已上架','goods'],[deals().filter(d=>latest(d.id)).length,'已回标','rfqs']]:[[n,'Active factories','goods'],[data.goods.length,'Sample listings','goods'],[groups().length,'RFQs','rfqs']];
  const pending=deals().filter(d=>!d.closed&&!latest(d.id));
  const head=maker?(waiting?'Pending quotes':'All caught up'):'Your sourcing desk';
@@ -112,11 +112,11 @@ function productArtwork(g){
  return ['oak','m11','m42','m32','m31','m16'][Number(g.id[1])];
 }
 function listingSource(g){
- const key=productArtwork(g);if(key)return 'assets/products/card/'+key+'.webp';
+ const key=productArtwork(g);if(key)return 'assets/products/card/'+key+'.webp?v=15';
  return g.picture?.startsWith('data:image/jpeg;base64,')?g.picture:g.scene?'assets/'+g.scene+'.webp':''
 }
 function listingSlide(g){
- const key=productArtwork(g);if(key)return {title:g.name,caption:g.spec+' · Studio render',preview:listingSource(g),source:'assets/products/zoom/'+key+'.webp',render:true};
+ const key=productArtwork(g);if(key)return {title:g.name,caption:g.spec+' · Studio render',preview:listingSource(g),source:'assets/products/zoom/'+key+'.webp?v=15',render:true};
  return g.picture?{title:g.name,caption:g.spec,preview:g.picture,source:g.picture}:Lens.room(g.scene,g.name,g.spec)
 }
 document.addEventListener('click',e=>{
@@ -245,7 +245,7 @@ function threads(limit){
  const list=[...data.deals].sort((a,b)=>(b.lastTime||b.created)-(a.lastTime||a.created));
  return list.slice(0,limit).map(t=>`<button class="job" data-x="chat:${t.id}"><span class="initial">${esc(t.company[0])}</span><span class="flex"><strong>${esc(t.company)}</strong><small ${t.verbatim?'data-verbatim':''}>${esc(t.title)}</small><span class="clip" ${t.lastText?'data-verbatim':''} ${t.lastText&&(t.lastIncoming||t.sampleText)?'data-incoming="'+(maker?'factory':'buyer')+'"':''}>${esc(t.lastText||word('Open conversation','打开对话'))}</span></span><span><small>${dt(t.lastTime||t.created)}</small>${badge(t.unread)}</span></button>`).join('')||empty('MessagesSquare',word('No conversations yet','暂无对话'),word('Talk directly to a supplier from the catalog or a quote.','可在询价单中与买家单独沟通。'))
 }
-function inbox(){return heading(word('Messages','消息中心'),'<a class="btn primary" href="live.html?v=14">'+icon('MessagesSquare')+'实时联机</a>')+threads()}
+function inbox(){return heading(word('Messages','消息中心'),'<a class="btn primary" href="live.html?v=15">'+icon('MessagesSquare')+'实时联机</a>')+threads()}
 function chat(d){
  if(!d)return;
  delete dlg.dataset.watch;

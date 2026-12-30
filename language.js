@@ -59,7 +59,7 @@ const Language=(()=>{
   const raw=a.getAttribute('href');
   if(!/^(index|workspace|live|factory)\.html(\?|$)/.test(raw))return;
   const url=new URL(raw,location.href);
-  url.searchParams.set('lang',lang);url.searchParams.set('v','14');
+  url.searchParams.set('lang',lang);url.searchParams.set('v','15');
   const next=url.pathname.split('/').pop()+url.search+url.hash;
   if(next!==raw)a.setAttribute('href',next)
  }
@@ -67,7 +67,7 @@ const Language=(()=>{
   if(el.closest('[data-conversation]'))return;
   if(el.matches('[data-language]')){
    const label=lang==='zh'?'English':'简体中文';
-   el.title=label;el.setAttribute('aria-label',label);
+   el.title=label;el.setAttribute('aria-label',lang==='zh'?'EN · English':'中文 · 简体中文');
    const value=lang==='zh'?'EN':'中文';
    if(el.textContent!==value)el.textContent=value;
    el.lang=lang==='zh'?'en':'zh-Hans';return

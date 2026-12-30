@@ -24,7 +24,7 @@
  if(studio)document.addEventListener('click',async ev=>{
   const button=ev.target.closest('[data-copy-sku]');if(!button)return;
   const url=new URL('index.html',location.href);
-  url.search=new URLSearchParams({sku:button.dataset.copySku,lang:Language.current,v:'14'});
+  url.search=new URLSearchParams({sku:button.dataset.copySku,lang:Language.current,v:'15'});
   const label=button.querySelector('span');
   try{
    await navigator.clipboard.writeText(url.href);label.textContent='Link copied';
@@ -46,7 +46,7 @@
    const rooms=document.querySelector('nav [data-a=home]'),materials=document.querySelector('nav [data-a=browse5]');
    if(!shelf||!rooms||!materials)return;
    const active=shelf.getBoundingClientRect().top<Math.min(innerHeight*.45,285);
-   rooms.classList.toggle('current',!active&&!!document.querySelector('#dropzone'));
+   rooms.classList.toggle('current',!active&&!!document.querySelector('#dropzone,.market'));
    materials.classList.toggle('current',active);
   };
   window.wireShelf=()=>{if(!tick)tick=requestAnimationFrame(indicate)};
@@ -57,13 +57,13 @@
  menu.className='flmenu';menu.setAttribute('aria-labelledby','more-heading');
  const svg=(n)=>`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">${glyphs[n]}</svg>`;
  const row=(name,icon,target)=>`<button type="button" data-route="${target}">${svg(icon)}${name}${svg('ChevronRight')}</button>`;
- const langLink=path=>{const u=new URL(path,location.href);u.searchParams.set('lang',Language.current);u.searchParams.set('v','14');return u.href};
+ const langLink=path=>{const u=new URL(path,location.href);u.searchParams.set('lang',Language.current);u.searchParams.set('v','15');return u.href};
  if(!document.getElementById('live'))document.body.append(menu);
  document.addEventListener('click',ev=>{
   const op=ev.target.closest('[data-more]');
   if(!op)return;
   menu.innerHTML=`<div class="menutop"><h2 id="more-heading">Project menu</h2><button type="button" aria-label="Close" data-exit>${svg('X')}</button></div>
-   <a href="${langLink('index.html')}">${svg('Layers')}Room selection${svg('ChevronRight')}</a>
+   <a href="${langLink('index.html?demo=studio')}">${svg('Layers')}Room selection${svg('ChevronRight')}</a>
    ${row('Compare factory bids','Table2','bids')}
    <a href="${langLink('live.html')}">${svg('MessagesSquare')}Test a live room${svg('ChevronRight')}</a>
    ${studio&&document.querySelector('header [data-a="saved"]')?row('Saved items','Bookmark','saved'):''}
@@ -82,7 +82,7 @@
  });
  document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.querySelector('dialog[open]')&&!e.target.closest('input,textarea,select,[contenteditable]')){
-   const input=document.querySelector('.catalog-tools input[name=q], #query');if(input){e.preventDefault();input.focus()}
+   const input=document.querySelector('.shop-search input[name=q],.catalog-tools input[name=q], #query');if(input){e.preventDefault();input.focus()}
   }
  });
 })();

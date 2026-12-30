@@ -3275,3 +3275,25 @@ Object.assign(phrases,{
  "Item link":["Item link","商品链接"],
  "Select and copy":["Select and copy","长按复制"]
 });
+
+// Storefront and quantity estimates
+Object.assign(phrases, Object.fromEntries(Object.entries({
+ "ForgeLane · 建材直采商城":"ForgeLane · 建材直采商城",
+ "Factory direct · Material marketplace demo":"中国工厂直供  ·  建材商城演示",
+ "Shop":"商城","Shop materials":"建材精选","Search products or SKU":"搜索建材或商品编号",
+ "Shop a plan":"识图选材","Account":"账户","All categories":"全部分类","Floors & wood":"木材地板","Doors & windows":"门窗",
+ "Featured picks":"为你精选","Small minimums":"低起订量","Cabinet hardware":"橱柜五金","Bathroom picks":"卫浴搭配",
+ "Satin brass pulls":"拉丝黄铜拉手","Shop this pull":"查看商品","Min. order":"起订量","15 interiors":"15 个空间案例",
+ "Shop by room":"按空间选购","Find factories":"找工厂","Compare bids":"回标比价","Live translation":"双语洽谈",
+ "Sample EXW prices in USD":"美元出厂参考价 · 演示","Browse all materials":"浏览全部建材","Estimated goods total":"预计货值",
+ "Freight and duties excluded":"不含运费和关税","Increase quantity":"增加数量","Decrease quantity":"减少数量","Update list":"更新清单",
+ "All products":"全部商品","Material picks":"精选好物","Direct from factories":"工厂直采"
+}).map(([k,v])=>[k,[k,v]])));
+phrases["ForgeLane · 建材直采商城"]=["ForgeLane · Shop building materials","ForgeLane · 建材直采商城"];
+Object.assign(phrases,{
+ "Minimum spend":["Minimum spend","起订货值"],
+ "Maximum initial spend per item (USD)":["Maximum initial spend per item (USD)","单款起订货值上限（美元）"],
+ "Unit price × minimum order, excluding freight and duties.":["Unit price × minimum order, excluding freight and duties.","按单价乘以起订量计算，不含运费和关税。"],
+ "Lowest minimum spend":["Lowest minimum spend","起订货值从低到高"],
+ "No limit":["No limit","不限"]
+});

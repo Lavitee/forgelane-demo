@@ -14,9 +14,9 @@ const Lens=(()=>{
  }
  const hint=()=>`<span class="lens-hint">${icon('glass')}</span>`;
  function room(id,title,caption){
-  const preview='assets/'+id+'.webp',multi=/^rooms[ABC][0-3]$/.test(id),n=Number(id.slice(-1));
-  const source='assets/source/'+(multi?id.slice(0,-1):id)+'.png';
-  const crop=multi?[(3+n%2*768)/1536,(3+Math.floor(n/2)*512)/1024,762/1536,506/1024]:null;
+  const preview='assets/'+id+'.webp',multi=/^rooms[ABC][0-3]$/.test(id);
+  if(multi)return {title,caption,preview,source:'assets/shop/'+id+'.webp',crop:null,roomId:id};
+  const source='assets/source/'+id+'.png',crop=null;
   return {title,caption,preview,source,crop,roomId:id}
  }
  function load(src){
@@ -24,13 +24,6 @@ const Lens=(()=>{
    const im=new Image();im.decoding='async';im.onload=()=>resolve(im);im.onerror=reject;im.src=src
   })
  }
- // The press response also runs in mobile WebViews that suppress CSS hover/active.
- document.addEventListener('pointerdown',ev=>{
-  if(ev.pointerType==='mouse'||!ev.isPrimary||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const target=ev.target.closest('.product-link,.pickrow,.card,.tile5,.lens-detail,.part,.material-link,.rooms a');
-  const shot=target?.querySelector('.grain,.picture,.swatch5,img');
-  if(shot?.animate)shot.animate([{transform:'scale(1)'},{transform:'scale(1.09)',offset:.4},{transform:'scale(1)'}],{duration:310,easing:'ease-out'})
- },{passive:true});
  document.addEventListener('click',ev=>{
   if(ev.target.matches('.scene-pic,.scene,.hero .room'))ev.target.closest('.scene,.hero .room')?.querySelector('.lens-scene')?.click()
  });
@@ -53,7 +46,7 @@ const Lens=(()=>{
   if(!slides[at]||document.querySelector('.loupe[open]'))return;
   const modal=document.createElement('dialog'),origin=document.activeElement;
   modal.className='loupe';modal.setAttribute('aria-labelledby','lens-title');
-  modal.innerHTML=`<div class="loupe-bar"><div class="loupe-label"><img src="assets/mark.svg?v=14" alt="">ForgeLane</div>
+  modal.innerHTML=`<div class="loupe-bar"><div class="loupe-label"><img src="assets/mark.svg?v=15" alt="">ForgeLane</div>
    <div class="loupe-opts"><button type="button" data-lens="hd" hidden></button>${button('close','Close · 关闭')}</div></div>
    <div class="loupe-field"><div class="loupe-frame"></div><div class="loupe-wait" role="status">Loading…</div></div>
    <div class="loupe-panel">
@@ -148,7 +141,7 @@ const Lens=(()=>{
     frame.replaceChildren(native);status.hidden=true;fit();
     if(s.render)get('.loupe-label').dataset.quality=im.naturalWidth+' × '+im.naturalHeight;
     if(s.enhance||s.crop)enhance(s.source+'|'+(s.area||s.crop))
-   }catch{if(ticket===seq){if(s.source===s.preview)status.textContent='Image unavailable · 图片未加载';else if(s.render)get('.loupe-label').dataset.quality='520 px'}}
+   }catch{if(ticket===seq){if(s.source===s.preview)status.textContent='Image unavailable · 图片未加载';else if(s.render)get('.loupe-label').dataset.quality='800 px'}}
   }
   const actions={
    close:()=>modal.close(),next:()=>display(at+1),prev:()=>display(at-1),

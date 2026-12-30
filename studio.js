@@ -297,6 +297,7 @@ function showRooms(){
  modal('Explore by room',`<div class="tiles5">${sceneTiles(true)}</div>`,true,'Material studies · '+spaces.length+' spaces');
 }
 function pickScene(index){
+ if(!LAB)roomMode=true;
  shown=(index+spaces.length)%spaces.length;focusIndex=0;dialog.close();render();
  const hero=$('.import-hero')||$('.studio');
  if(hero.getBoundingClientRect().top<0)hero.scrollIntoView({block:'start'});

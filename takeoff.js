@@ -11,7 +11,7 @@ function sourceHero(){
  <div class="sourcelead"><div class="eyebrow">${ico('ScanLine',17)} AI material takeoff</div>
  <h1>One plan.<br><i>Factory quotes.</i></h1>
  <p>Upload your plan, confirm the materials and request quotes directly from factories in China.</p>
- <div class="heroAction"><button class="btn uploadmain" data-a="upload">${ico('Upload',20)} Upload plan or photo</button><a class="peek" href="workspace.html?view=compare&amp;v=14">See sample bids ${ico('ChevronRight',16)}</a></div>
+ <div class="heroAction"><button class="btn uploadmain" data-a="upload">${ico('Upload',20)} Upload plan or photo</button><a class="peek" href="workspace.html?view=compare&amp;v=15">See sample bids ${ico('ChevronRight',16)}</a></div>
  <small>PDF, JPG, PNG or WebP · Up to 25 MB · On device</small>
  <div class="tryset"><span>Try a sample</span>
  ${btn('source:plan','Floor plan','trial','FileText')+btn('source:'+s.id,'Room photo','trial','PanelsTopLeft')}</div>
@@ -158,7 +158,7 @@ function nextScan(){
  draftScan.stage=1;scanRender(true)
 }
 function bindEntrance(){
- const el=$('#dropzone');if(!el)return;
+ const el=$('#dropzone')||$('.market');if(!el)return;
  el.ondragover=ev=>{ev.preventDefault();el.classList.add('dropping')};
  el.ondragleave=()=>el.classList.remove('dropping');
  el.ondrop=ev=>{ev.preventDefault();el.classList.remove('dropping');if(ev.dataTransfer.files[0])newScan(ev.dataTransfer.files[0])}

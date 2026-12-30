@@ -76,7 +76,7 @@ const Conversation=(()=>{
  }
  function list(d,deals,maker){
   return `<div class="talk-list">
-   <div class="talk-line"><div class="talk-logo"><img src="assets/mark.svg?v=14" width="25" height="27" alt="">ForgeLane</div>${control('hide',say('Back','返回'),'X','talk-drawer-close')}</div>
+   <div class="talk-line"><div class="talk-logo"><img src="assets/mark.svg?v=15" width="25" height="27" alt="">ForgeLane</div>${control('hide',say('Back','返回'),'X','talk-drawer-close')}</div>
    <div class="talk-list-title">${say('Messages','消息中心')}<small>${deals.length}</small></div>
    <div class="talk-search">${icon('Search',16)}<input type="search" placeholder="${say('Search projects or companies','搜索项目或公司')}" aria-label="${say('Search conversations','搜索对话')}"></div>
    <div class="talk-list-items">${[...deals].sort((a,b)=>(b.lastTime||b.created)-(a.lastTime||a.created)).map(t=>

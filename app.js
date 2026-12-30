@@ -27,11 +27,11 @@ const pill=(t,cl='')=>`<span class="pill ${cl}">${e(t)}</span>`;
 // One full 2K studio render per design, shared across its size variants.
 function imageFiles(p){
  const id=p.design==null?'f'+(p.idx+1):'m'+(p.design+1);
- return {preview:'assets/products/card/'+id+'.webp',source:'assets/products/zoom/'+id+'.webp'}
+ return {preview:'assets/products/card/'+id+'.webp?v=15',source:'assets/products/zoom/'+id+'.webp?v=15'}
 }
 function photo(p,cl=''){
  const {preview}=imageFiles(p);
- return `<span class="photo ${cl}" role="img" aria-label="${e(p.finish+' '+p.name)}"><span class="grain" data-art="${p.sku}"><img src="${preview}" alt="" loading="lazy" decoding="async" width="520" height="520"></span></span>`
+ return `<span class="photo ${cl}" role="img" aria-label="${e(p.finish+' '+p.name)}"><span class="grain" data-art="${p.sku}"><img src="${preview}" alt="" loading="lazy" decoding="async" width="800" height="800"></span></span>`
 }
 function productSlide(p){
  return {...imageFiles(p),title:p.name,caption:p.sku+'  ·  '+p.finish+'  ·  '+p.spec+'  ·  Studio render',render:true}
@@ -57,9 +57,10 @@ function nav(a,t,selected){return btn(a,t,'navlink '+(selected?'current':''),({h
 const quoteLive=(p,n)=>`<a class="btn solid" href="workspace.html?reference=${encodeURIComponent(p.sku)}&qty=${Number(n)||p.moq}">Try RFQ · 询价</a>`;
 function chat(id){return localChat(id)}
 function header(){
+ if(!LAB&&role==='Buyer')return storeHeader();
  const buyer=role==='Buyer',ops=role==='Ops';
  return `<header><div class="wrap top">
- <button class="brand" data-a="home" aria-label="ForgeLane home"><img alt="" src="assets/mark.svg?v=14">ForgeLane</button>
+ <button class="brand" data-a="home" aria-label="ForgeLane home"><img alt="" src="assets/mark.svg?v=15">ForgeLane</button>
  <nav>${buyer?nav('home','Rooms',page==='catalog'||page==='reader')+nav('browse5','Materials',false)+nav('makers','Factories',page==='makers')+nav('work','My RFQs <span class="count">'+new Set(db.requests.map(r=>r.project||r.id)).size+'</span>',page==='work')+btn('list','List'+(db.list.length?'<em>'+db.list.length+'</em>':''),'solid mobile-new','ClipboardList'):nav('work',ops?'项目审批':'工厂报价',tab==='requests')+(ops?nav('registry','工厂准入',tab==='registry')+nav('tools','流程与回执',tab==='tools'):'')}</nav>
  <div class="bar">${buyer?ib('saved','Bookmark','Saved products',page==='saved'||db.saved.length?'marked':''):''}
  ${btn('roles',`<span class="live"></span>${buyer?'Buyer':ops?'运营':'工厂'}<span class="dim">${LAB?"Local":"Demo"}</span>${ico('ChevronDown',15)}`,'switch')}
@@ -71,16 +72,18 @@ function hero(){return liveStudio&&!LAB?sourceHero():studio()+roomRail()}
 function favorite(p){let on=db.saved.includes(p.sku);return ib('fav:'+p.sku,'Bookmark',on?'Remove from saved':'Save '+p.name,'favorite '+(on?'marked':''))}
 function card(p){return `<article class="product"><button class="product-link" data-a="detail:${p.sku}">${photo(p)}
  <div class="cardtxt"><div class="stockid">${p.sku}</div><div class="line"><h3>${p.name}</h3><b class="price">${money(p.price)}<small> / ${unitShort(p)}</small></b></div>
- <p>${p.finish} · ${p.spec}</p><div class="line minor"><span>MOQ ${qty(p.moq)}</span><span>USD · EXW</span></div></div></button>${favorite(p)}${Lens.trigger('data-view-sku',p.sku,'Enlarge '+p.name)}${listButton(p,true)}</article>`}
+ <p>${p.finish} · ${p.spec}</p><div class="line minor"><span>MOQ ${qty(p.moq)}</span><span>USD · EXW</span></div>${filters.budget||filters.sort==='subtotal'?`<div class="entry-cost"><span>Minimum spend</span><b>${money(orderCents(p)/100)}</b></div>`:''}</div></button>${favorite(p)}${Lens.trigger('data-view-sku',p.sku,'Enlarge '+p.name)}${listButton(p,true)}</article>`}
 const cats=['All materials',...Object.keys(FL.groups)],types=[...new Set(products.map(p=>p.cat))];
 const unitShort=p=>p.unit==='each'?'ea':p.unit;
 const units=p=>({each:'pieces',piece:'pieces',length:'lengths',box:'boxes'}[p.unit]||p.unit+'s');
 const priority=['W018','B015','F075','P128','M050','A102','C024','L060','A009','T096','H105','B019'];
 const featured=[...priority.map(product),...products.filter(p=>p.variant===0),...products.filter(p=>p.design==null&&!priority.includes(p.sku)),...products.filter(p=>p.variant===1)];
 const searchTerms=new Map(products.map(p=>[p,[p.name,p.finish,p.cat,p.group,p.spec,p.material].map(v=>Language.translate(v,'zh')).join(' ')]));
+const orderCents=p=>Math.round(p.price*100)*p.moq;
 function list(saved=false){
  const q=search.toLowerCase().trim().replace(/(\d)\s*(mm|in)/g,'$1$2').split(/\s+/);
- let ps=featured.filter(p=>(!saved||db.saved.includes(p.sku))&&(category===cats[0]||category===p.group)&&(!filters.type||p.cat===filters.type)&&(!filters.finish||filters.finish===p.finish)&&(!filters.limit||p.moq<=Number(filters.limit))&&q.every(w=>(Object.values(p).join(' ')+' '+searchTerms.get(p)).toLowerCase().replace(/(\d)\s*(mm|in)/g,'$1$2').includes(w)));
+ let ps=featured.filter(p=>(!saved||db.saved.includes(p.sku))&&(category===cats[0]||category===p.group)&&(!filters.type||p.cat===filters.type)&&(!filters.finish||filters.finish===p.finish)&&(!filters.limit||p.moq<=Number(filters.limit))&&(!filters.budget||orderCents(p)<=Math.round(100*Number(filters.budget)))&&q.every(w=>(Object.values(p).join(' ')+' '+searchTerms.get(p)).toLowerCase().replace(/(\d)\s*(mm|in)/g,'$1$2').includes(w)));
+ if(filters.sort==='subtotal')ps.sort((a,b)=>orderCents(a)-orderCents(b));
  if(filters.sort==='price')ps.sort((a,b)=>a.price-b.price);
  if(filters.sort==='moq')ps.sort((a,b)=>a.moq-b.moq);
  const filtersOn=Boolean(search||Object.values(filters).some(Boolean)||category!==cats[0]);
@@ -101,21 +104,24 @@ function list(saved=false){
   </div>
   <div class="shelfBody">
    <div class="filters"><div class="tabs">${groups}</div></div>
-   <div class="shelfResults">${filtersOn?`<div class="selectionLine"><strong>${filters.type?e(filters.type):search?'Results for “'+e(search)+'”':e(category)}</strong>${btn('clear','Clear','link','X')}</div>`:''}
+   <div class="shelfResults">${filtersOn?`<div class="selectionLine"><strong>${filters.type?e(filters.type):search?'Results for “'+e(search)+'”':e(category)}${filters.budget?` · <span>Minimum spend</span> ≤ ${money(filters.budget)}`:''}</strong>${btn('clear','Clear','link','X')}</div>`:''}
  ${ps.length?'<div class="grid">'+ps.map(card).join('')+'</div>':empty(saved&&!db.saved.length?'Save a product to revisit it here.':'No matching products.',btn(saved?'home':'clear','View all materials','outline'))}</div></div></section>`
 }
 function empty(t,cta=''){return `<div class="empty">${ico('Inbox',30)}<p>${e(t)}</p>${cta}</div>`}
 function filterPanel(){modal('Refine catalog',`<form data-form="filter"><label>Product category<select name="type">${opt('','All categories')+types.filter(c=>category===cats[0]||FL.groups[category].includes(c)).map(c=>opt(c,c,filters.type)).join('')}</select></label><label>Finish<select name="finish">${opt('','All finishes')+Array.from(new Set(products.map(p=>p.finish))).map(f=>opt(f,f,filters.finish)).join('')}</select></label>
  ${field('limit','Show MOQs at or below',filters.limit||'','placeholder="Any MOQ" min="1" max="9999999"','number')}
- <label>Sort by<select name="sort">${opt('','Featured')+opt('price','Lowest unit price',filters.sort)+opt('moq','Lowest MOQ',filters.sort)}</select></label><div class="actions">${submit('Apply filters')}${btn('clear','Reset','outline')}</div></form>`)}
+ ${field('budget','Maximum initial spend per item (USD)',filters.budget||'','placeholder="No limit" min="0.01" max="999999999" step="0.01" inputmode="decimal"','number')}
+ <small class="limit-note">Unit price × minimum order, excluding freight and duties.</small>
+ <label>Sort by<select name="sort">${opt('','Featured')+opt('price','Lowest unit price',filters.sort)+opt('moq','Lowest MOQ',filters.sort)+opt('subtotal','Lowest minimum spend',filters.sort)}</select></label><div class="actions">${submit('Apply filters')}${btn('clear','Reset','outline')}</div></form>`)}
 function detail(p){
  const f=LAB?null:factory(p.factory);
  modal(p.name,`<div class="details"><div class="rel"><button type="button" class="lens-detail" data-view-sku="${p.sku}" aria-label="Enlarge ${e(p.name)}">${photo(p)}${Lens.hint()}</button>${favorite(p)}<div class="artlinks"><span class="artnote">Studio render</span><button type="button" data-copy-sku="${e(p.sku)}">${ico('ClipboardCopy',16)}<span aria-live="polite">Copy item link</span></button></div></div><div>
  <div class="line"><div class="bigprice">${money(p.price)} <small>/ ${p.unit}</small></div>${pill('USD · EXW')}</div><p class="note">Indicative demo price · Merchandise only</p>
- ${catalogSwitch(p)}${p.sku==='P128'?btn('fit','Check my existing holes','outline small','Ruler'):''}${row('Finish',p.finish)+row('Material',p.material)+row('Key spec',p.spec)+row('US reference',p.us)+row('Minimum',qty(p.moq)+' × '+p.unit)}
+ ${LAB?'':estimate(p)}${catalogSwitch(p)}${p.sku==='P128'?btn('fit','Check my existing holes','outline small','Ruler'):''}${row('Finish',p.finish)+row('Material',p.material)+row('Key spec',p.spec)+row('US reference',p.us)+row('Minimum',qty(p.moq)+' × '+p.unit)}
  <p>${e(p.detail)}</p><div class="note">Exact dimensions govern. Inch equivalents may be rounded. Confirm fit against a drawing and sample.</div>
  <div class="detailMaker">${f?btn('maker:'+f.id,e(f.name),'link','Factory'):pill('Reference SKU')}</div>
- </div></div><div class="line splitfoot itemActions"><div class="orderMeta"><small>${e(p.sku)} · USD</small><b>${money(p.price)} / ${unitShort(p)}</b></div><div class="actions">${listButton(p)}${quoteLive(p)}</div></div>`,true,p.cat+'  /  '+p.sku);
+ </div></div><div class="line splitfoot itemActions"><div class="orderMeta"><small>${e(p.sku)} · USD</small><b>${money(p.price)} / ${unitShort(p)}</b></div><div class="actions">${!LAB&&db.list.some(l=>l.sku===p.sku)?btn('addline:'+p.sku,'Update list','outline','Check'):listButton(p)}${quoteLive(p)}</div></div>`,true,p.cat+'  /  '+p.sku);
+ if(!LAB)syncEstimate();
  const image=dialog.querySelector('.grain img');image.loading='eager';Lens.original(image,productSlide(p));
 }
 function makers(){
@@ -159,7 +165,7 @@ function workspace(){
  ${progress(r)}${b&&r.takeoff?buyerExchange(r):''}${projectBox(r)}<div id="line-detail" class="specbox">${r.fit?specCard(r):summary(product(r.sku),qty(r.qty)+' × '+product(r.sku).unit+' · '+product(r.sku).us)}
  <p>${e(FL.lineSpec(r))}${r.target?'<br>'+pill((b?'Direct · ':'定向询价 · ')+facName(r.target)):''}</p>${r.notes?`<p class="note">${b?'Buyer note':'买家备注'} &nbsp; ${e(r.notes)}</p>`:''}</div>
  ${r.stage==='review'?review(r):['open','sample'].includes(r.stage)?sourcing(r):order(r)}
- ${b?btn('sheet','Client sheet · no prices','outline','FileText'):''}${handoff(r)}${role!=='Factory'?history(r):''}</div></div>`:empty(f?'暂无邀请。只有审核通过且品类匹配的工厂才能收到询价。':'No requests yet.',f?btn('roles','切换视角','outline'):btn('new','New RFQ','solid'))}`
+ ${b?btn('sheet','Client sheet · no prices','outline','FileText'):''}${handoff(r)}${role!=='Factory'?requestHistory(r):''}</div></div>`:empty(f?'暂无邀请。只有审核通过且品类匹配的工厂才能收到询价。':'No requests yet.',f?btn('roles','切换视角','outline'):btn('new','New RFQ','solid'))}`
 }
 function review(r){
  if(role==='Buyer')return notice('Review pending','Switch to 运营 to review the buyer, confirm the spec and release this demo request.',btn('role:Ops','Review as operator','outline','UserRoundCheck'));
@@ -227,7 +233,7 @@ function order(r){
 }
 const prompts={'Submit sample':['录入样品编号','样品批次与图纸版本'],'Reopen quotes':['Reject sample & reopen','Reason for rejection'],'Approve sample':['Approve & create draft','Sample inspection record or reference'],'Confirm terms':['确认条款','确认的订单版本及售后条款编号'],'Record acceptance':['Record acceptance','Inspection or acceptance reference'],'Open issue':['Report an issue','Describe defect, quantity and evidence ID'],'Propose remedy':['提交售后方案','责任、处理方式和期限'],'Close issue':['Close issue','Resolution and confirmation reference']};
 function stepForm(act){const [name,hint]=prompts[act];modal(name,`<form data-form="step" data-act="${act}">${act==='Approve sample'?metricInputs(request()):''}<label>${hint}<textarea name="ref" required minlength="2" maxlength="350"></textarea></label>${act==='Close issue'&&request().funds==='frozen'?'<label>Simulated outcome<select name="outcome" required><option value="">Choose outcome</option><option value="refund">Return to buyer</option><option value="release">Release to factory</option></select></label>':''}<p class="note">Demo only · No money moves. 仅保存本机演练记录。</p>${submit(name,'Check')}</form>`,false,active)}
-function history(r){return `<details class="log"><summary>${role==='Buyer'?'Activity log':'操作回执'} · ${r.events.length}</summary>${[...r.events].reverse().map(a=>`<div class="event"><b>${e(a.action)}</b><div>${e(a.ref)}</div><small>${e(a.by)} · ${a.at==='Demo'?'Demo':e(new Date(a.at).toLocaleString())}</small></div>`).join('')}</details>`}
+function requestHistory(r){return `<details class="log"><summary>${role==='Buyer'?'Activity log':'操作回执'} · ${r.events.length}</summary>${[...r.events].reverse().map(a=>`<div class="event"><b>${e(a.action)}</b><div>${e(a.ref)}</div><small>${e(a.by)} · ${a.at==='Demo'?'Demo':e(new Date(a.at).toLocaleString())}</small></div>`).join('')}</details>`}
 function localChat(id,draft=''){
  const r=request(),b=role==='Buyer',ms=r.messages.filter(t=>t.id===id);
  modal(b?facName(id):'买家对话',Conversation.mini({id},!b,draft),false,r.id+'  /  '+r.sku);
@@ -245,7 +251,7 @@ function toolsPanel(){
  return `<div class="pagehead"><div class="eyebrow">Operations / Receipts</div><h1>流程与回执</h1></div>
  <div class="box"><h3>本浏览器 · ${LAB?"本地工作副本":"示例数据"}</h3><div class="metrics">${[['询价',rs.length],['已回标',rs.reduce((a,r)=>a+r.bids.length,0)],['进入订单',rs.filter(r=>r.order).length],['待处理售后',rs.filter(r=>r.stage==='case').length]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>
  <div class="actions">${btn('export','导出全部演练记录','solid','Download')}${btn('guide','走一遍流程','outline','BookOpen')}${btn('reset','重置演示','link','RefreshCcw')}</div></div>
- ${rs.map(r=>`<div class="box"><div class="line"><h3>${r.id} · ${e(r.title)}</h3>${btn('open:'+r.id,'查看','link')}</div>${history(r)}</div>`).join('')}`
+ ${rs.map(r=>`<div class="box"><div class="line"><h3>${r.id} · ${e(r.title)}</h3>${btn('open:'+r.id,'查看','link')}</div>${requestHistory(r)}</div>`).join('')}`
 }
 function roles(){
  modal('Switch workspace',`<div class="rolelist">${[['Buyer','Buyer · 美国采购方','Catalog, RFQs, samples & support','BriefcaseBusiness'],['Factory','Factory · 中国工厂','受邀查看规格、回复买家、提交报价','Factory'],['Ops','Operations · 平台运营','工厂准入、买家核验、回执导出','ListChecks']].map(([key,t,s,i])=>`<button data-a="role:${key}" class="role line ${key===role?'focus':''}">${ico(i,24)}<div><b>${t}</b><div class="note">${s}</div></div>${key===role?ico('Check'):''}</button>`).join('')}</div><p class="note">All roles share one browser for this simulation. No external messages or transactions. 请勿录入真实资料。</p>${btn('guide','演示指南 · How it works','link','CircleHelp')}`,false,'ForgeLane / Demo')
@@ -269,7 +275,7 @@ function csv(r){
  download(r.id+'-quotes.csv','\uFEFF'+lines.map(l=>l.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')
 }
 function render(){
- root.innerHTML=header()+`<main class="wrap">${page==='reader'?scanPage():page==='catalog'?hero()+list():page==='makers'?makers():page==='saved'?list(true):workspace()}</main>`+footer();
+ root.innerHTML=header()+`<main class="wrap">${page==='reader'?scanPage():page==='catalog'?displayStore()+list():page==='makers'?makers():page==='saved'?list(true):workspace()}</main>`+footer();
 
  wireRoom();if(window.wireShelf)wireShelf();bindEntrance();if(page==='work')Conversation.previews();if(page==='reader')bindScan();const sel=$('#factory');if(sel)sel.onchange=()=>{factoryID=sel.value;queueTab='all';render()};
 }
@@ -286,12 +292,16 @@ function act(action){
  const [a,x,z]=action.split(':'),r=request();
  switch(a){
  case 'close':return dialog.close();
- case 'scene':return pickScene(Number(x));
+ case 'scene':pickScene(Number(x));$('#dropzone')?.scrollIntoView({block:'start'});return;
  case 'previous':case 'forward':{
   pickScene(shown+(a==='previous'?-1:1));
   $('.roomtabs [data-a="'+a+'"]')?.focus({preventScroll:true});return
  }
  case 'rooms':return showRooms();
+ case 'shoprooms':toggleStudio(true);return go('catalog');
+ case 'collection':collection=Number(x);$('.shop-grid').innerHTML=shopItems().map(marketCard).join('');document.querySelectorAll('.shop-sorts button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===collection)));return;
+ case 'allitems':resetFilters();page='catalog';return refresh();
+ case 'department':resetFilters();category=x;page='catalog';return refresh();
  case 'browse5':page='catalog';return refresh();
  case 'categories5':return allCategories();
  case 'type5':resetFilters();category=products.find(p=>p.cat===x)?.group||cats[0];filters.type=x;page='catalog';return refresh();
@@ -301,7 +311,7 @@ function act(action){
  case 'fitdemo':return fitDemo();
  case 'sheet':return submittal(r);
  case 'clarify':return correction(r,x);
- case 'home':role='Buyer';resetFilters();return go('catalog');
+ case 'home':role='Buyer';if(!LAB)toggleStudio(false);resetFilters();return go('catalog');
  case 'saved':resetFilters();return go('saved');
  case 'makers':case 'work':return go(a);
  case 'registry':case 'tools':return go('work',a);
@@ -369,7 +379,7 @@ function formSubmit(form){
  case 'import':return importLines(v.rows,false);
  case 'basket':return createProject(form);
  case 'approveall':return approveAll(r,v.ref);
- case 'search':search=v.q.trim();category=cats[0];filters={};return refresh();
+ case 'search':if(page!=='saved'||form.matches('.shop-search'))page='catalog';search=v.q.trim();category=cats[0];filters={};return refresh();
  case 'filter':filters=v;return refresh();
  case 'request':{
   while(db.requests.some(t=>t.id==='RFQ-'+db.next))db.next++; const x={...v,qty:Number(v.qty),id:'RFQ-'+db.next++,stage:'review',buyerOK:false,invites:[],bids:[],events:[],messages:[]};
@@ -401,7 +411,11 @@ function listButton(p,short=false){
 function addline(sku){
  const p=product(sku);
  if(!p)return;
- if(!db.list.some(l=>l.sku===sku))db.list.push({sku,qty:p.moq,target:''});
+ const input=dialog.open?dialog.querySelector('[data-estimate="'+sku+'"] input'):null;
+ if(input&&!input.reportValidity())return;
+ const existing=db.list.find(l=>l.sku===sku);
+ if(!existing)db.list.push({sku,qty:input?.valueAsNumber||p.moq,target:''});
+ else if(input)existing.qty=input.valueAsNumber;
  save('Added to quote list · '+db.list.length);render();
  if(dialog.open)basket()
 }
@@ -583,4 +597,4 @@ function handoff(r){
 }
 render()
 if(!LAB&&new URLSearchParams(location.search).get('demo')==='fit')fitDemo()
-if(!LAB&&liveStudio){const demo=new URLSearchParams(location.search).get('demo');if(demo==='plan'||spaces.some(x=>x.id===demo))sourceSample(demo);if(demo==='rooms')showRooms();const n=Number(new URLSearchParams(location.search).get('space'));if(Number.isInteger(n)&&n>0&&n<spaces.length)pickScene(n);if(demo==='messages')location.href='workspace.html?view=chat';if(demo==='catalog')$('#catalog').scrollIntoView({block:'start'})}
+if(!LAB&&liveStudio){const demo=new URLSearchParams(location.search).get('demo');if(demo==='plan'||spaces.some(x=>x.id===demo))sourceSample(demo);if(demo==='rooms')showRooms();const n=Number(new URLSearchParams(location.search).get('space'));if(Number.isInteger(n)&&n>0&&n<spaces.length)pickScene(n);if(demo==='messages')location.href='workspace.html?view=chat';if(demo==='studio'||n>0)$('#dropzone')?.scrollIntoView({block:'start'});if(demo==='catalog')$('#catalog').scrollIntoView({block:'start'})}
