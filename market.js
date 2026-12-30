@@ -6,7 +6,6 @@ const collections = [
   ['Cabinet hardware',null],
   ['Bathroom picks',['R040','C024','L060','B015','P128','R011']]
 ];
-const shopPhoto = {B015:0,F075:1,P128:2,R011:3,C024:4,L060:5,R040:6,M050:7,R032:8};
 let collection=0;
 const shopParams=new URLSearchParams(location.search);
 let roomMode=['studio','rooms','plan'].includes(shopParams.get('demo'))||shopParams.has('space');
@@ -27,7 +26,7 @@ function storeHeader(){
  const navs=[['Hardware','Hardware'],['Wood & floors','Floors & wood'],['Tile & bath','Tile'],['Kitchen & bath','Kitchen & bath'],['Lighting & air','Lighting & air'],['Openings','Doors & windows'],['Steel','Steel'],['Paint & tools','Paint & tools'],['Outdoor','Outdoor']];
  return `<header class="store-head">
   <div class="wrap mast">
-   <button type="button" data-a="home" class="shop-logo"><img alt="" src="assets/mark.svg?v=15">ForgeLane</button>
+   <button type="button" data-a="home" class="shop-logo"><img alt="" src="assets/mark.svg?v=16">ForgeLane</button>
    <form class="shop-search" role="search" data-form="search">
     <input aria-label="Search materials" name="q" type="search" enterkeyhint="search" maxlength="80" value="${e(search)}" placeholder="Search products or SKU">
     <button type="submit" aria-label="Search">${ico('Search',22)}</button>
@@ -56,8 +55,8 @@ function shopItems(){
  return collections[collection][1].map(product)
 }
 function marketCard(p){
- const idx=shopPhoto[p.sku],has=db.list.some(l=>l.sku===p.sku),saved=db.saved.includes(p.sku);
- const art=idx==null?photo(p):`<span class="styled-shot" style="background-position:${idx%3*50}% ${Math.floor(idx/3)*50}%"></span>`;
+ const has=db.list.some(l=>l.sku===p.sku),saved=db.saved.includes(p.sku);
+ const art=shoppingPhoto(p);
  return `<article class="pick-product">
   <button class="pick-info" data-a="detail:${p.sku}">${art}
    <strong>${e(p.name)}</strong>
@@ -109,6 +108,8 @@ function estimate(p){
   <div><button type="button" data-step="-1" aria-label="Decrease quantity">${ico('Minus',16)}</button>
   <input id="count-item" type="number" inputmode="numeric" required min="${p.moq}" max="9999999" step="1" value="${n}">
   <button type="button" data-step="1" aria-label="Increase quantity">${ico('Plus',16)}</button></div></div>
+  <div class="order-presets">${[1,2,5].filter(n=>n*p.moq<=9999999).map(k=>`<button type="button" data-amount="${k*p.moq}">${qty(k*p.moq)} <span>${e(units(p))}</span></button>`).join('')}</div>
+  <div class="qty-issue" role="status" hidden>Enter a whole quantity at or above the minimum.</div>
   <div class="calc-top"><span>Estimated goods total</span><output for="count-item">${money(p.price*n)}</output></div>
   <small><span>Min. order</span> ${p.moq} <span>${e(units(p))}</span> · <span>Freight and duties excluded</span></small>
  </div>`
@@ -118,16 +119,22 @@ function syncEstimate(){
  const p=product(block.dataset.estimate),input=block.querySelector('input'),n=input.valueAsNumber,valid=input.validity.valid;
  const link=dialog.querySelector('.itemActions a'),add=dialog.querySelector('.itemActions button');
  input.setAttribute('aria-invalid',String(!valid));
- block.querySelector('output').textContent=valid?money(n*p.price):'—';
+ const value=valid?money(n*Math.round(p.price*100)/100):'—';
+ block.querySelector('output').textContent=value;
+ dialog.querySelector('.orderMeta b').textContent=value;
+ block.querySelector('.qty-issue').hidden=valid;
+ block.querySelectorAll('[data-amount]').forEach(b=>b.setAttribute('aria-pressed',String(n===+b.dataset.amount)));
  block.querySelector('[data-step="-1"]').disabled=valid&&n<=p.moq;
  block.querySelector('[data-step="1"]').disabled=valid&&n>=Number(input.max);
  link.setAttribute('aria-disabled',String(!valid));
- if(valid)link.href='workspace.html?reference='+encodeURIComponent(p.sku)+'&qty='+n+'&lang='+Language.current+'&v=15';
+ if(valid)link.href='workspace.html?reference='+encodeURIComponent(p.sku)+'&qty='+n+'&lang='+Language.current+'&v=16';
  else link.removeAttribute('href');
  add.disabled=!valid;
 }
 document.addEventListener('input',event=>{if(event.target.id==='count-item')syncEstimate()});
 document.addEventListener('click',event=>{
+ const preset=event.target.closest('[data-amount]');
+ if(preset){dialog.querySelector('#count-item').value=preset.dataset.amount;syncEstimate();return}
  const b=event.target.closest('[data-step]');if(!b)return;
  const input=b.parentElement.querySelector('input');
  input.value=Math.min(+input.max,Math.max(+input.min,Math.round(input.valueAsNumber||0)+Number(b.dataset.step)));

@@ -46,7 +46,7 @@ const Lens=(()=>{
   if(!slides[at]||document.querySelector('.loupe[open]'))return;
   const modal=document.createElement('dialog'),origin=document.activeElement;
   modal.className='loupe';modal.setAttribute('aria-labelledby','lens-title');
-  modal.innerHTML=`<div class="loupe-bar"><div class="loupe-label"><img src="assets/mark.svg?v=15" alt="">ForgeLane</div>
+  modal.innerHTML=`<div class="loupe-bar"><div class="loupe-label"><img src="assets/mark.svg?v=16" alt="">ForgeLane</div>
    <div class="loupe-opts"><button type="button" data-lens="hd" hidden></button>${button('close','Close · 关闭')}</div></div>
    <div class="loupe-field"><div class="loupe-frame"></div><div class="loupe-wait" role="status">Loading…</div></div>
    <div class="loupe-panel">
@@ -141,7 +141,7 @@ const Lens=(()=>{
     frame.replaceChildren(native);status.hidden=true;fit();
     if(s.render)get('.loupe-label').dataset.quality=im.naturalWidth+' × '+im.naturalHeight;
     if(s.enhance||s.crop)enhance(s.source+'|'+(s.area||s.crop))
-   }catch{if(ticket===seq){if(s.source===s.preview)status.textContent='Image unavailable · 图片未加载';else if(s.render)get('.loupe-label').dataset.quality='800 px'}}
+   }catch{if(ticket===seq){if(s.source===s.preview)status.textContent='Image unavailable · 图片未加载';else if(s.render)get('.loupe-label').dataset.quality=(s.preview.includes('/thumb/')?188:s.preview.includes('/tile/')?600:800)+' px'}}
   }
   const actions={
    close:()=>modal.close(),next:()=>display(at+1),prev:()=>display(at-1),

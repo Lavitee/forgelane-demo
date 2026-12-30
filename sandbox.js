@@ -9,7 +9,14 @@ const tour=(()=>{
  {id:'harbor',name:'Harbor Mill · 大连',city:'Dalian',trade:'Custom millwork · 全屋定制',kind:'maker'},
  {id:'spruce',name:'Spruce Form · 长春',city:'Changchun',trade:'Interiors & doors · 室内装饰',kind:'maker'}];
  const factories=people.slice(1);
- const person=k=>people.find(p=>p.id===k);
+ // Retain the original sample participants for the preset bid comparison.
+ const directory=FL.seed().fs.filter(f=>f.approved).map(f=>({...f,kind:'maker',trade:f.process}));
+ const person=k=>people.find(p=>p.id===k)||directory.find(f=>f.id===k);
+ const matches=p=>directory.filter(f=>FL.eligible(f,p))
+  .sort((a,b)=>Number(b.id===p.factory)-Number(a.id===p.factory));
+ function participating(){
+  return directory.filter(f=>s.deals.some(d=>d.maker===f.id)||s.goods.some(g=>g.maker===f.id))
+ }
  function init(){
   const goods=[['maple','Oak base cabinet','Cabinetry','30 in · White oak · Soft close','unit',9500,10,25,'kitchen'],['harbor','Slatted wall panel','Panels','16 × 96 in · Walnut','panel',3950,25,16,'roomsA1'],['spruce','Walnut vanity','Bath','36 in · Stone top','set',16500,12,26,'bath'],['maple','Laundry base unit','Cabinetry','24 in · Mist blue','unit',8900,20,24,'roomsA3'],['harbor','Closet system','Cabinetry','72 in · Oak veneer','set',36900,10,27,'roomsB3'],['spruce','Oak stair tread','Stair parts','36 in · White oak','piece',2100,20,18,'roomsB2']].map(([maker,name,cat,spec,unit,price,moq,days,scene],i)=>({id:'g'+i,maker,name,cat,spec,unit,price,moq,days,scene,published:1}));
   const deals=factories.map((f,i)=>({id:'room'+i,batch:'Oak2401',kind:'rfq',maker:f.id,title:'Lake House · Oak cabinets',qty:38,unit:'unit',spec:'30 in · White oak · Soft close\n30 英寸白橡木地柜，含缓冲铰链',created:now-7200000,posts:[]}));
@@ -34,7 +41,7 @@ const tour=(()=>{
    const peer=person(buyer?d.maker:'buyer');
    return {...d,batch:buyer?d.batch:d.id,company:peer.name,peer:peer.id,city:peer.city,peerState:'active',unread:posts.filter(p=>p.author!==who&&p.id>(d[who]||0)).length,lastIncoming:posts.at(-1)?.author!==who,sampleText:posts.at(-1)?.sample,lastText:posts.at(-1)?.body,lastTime:posts.at(-1)?.created}
   }).sort((x,y)=>y.created-x.created);
-  return {me:person(who),goods,deals,offers:s.offers.filter(o=>box(o.deal)),factories:buyer?factories:[],members:[]}
+  return {me:person(who),goods,deals,offers:s.offers.filter(o=>box(o.deal)),factories:buyer?factories.concat(participating()):[],members:[]}
  }
  async function run(v,tail){
   if(tail){
@@ -55,6 +62,10 @@ const tour=(()=>{
   }else if(v.action==='toggle'&&g)g.published=+v.publish;
   else if(buyer&&['request','contact'].includes(v.action)){
    const batch=id(),question=v.action==='contact';
+   if(v.sku){
+    const r=FL.product(v.sku),eligible=r&&matches(r);
+    if(!r||!v.to.length||v.to.some(k=>!eligible.some(f=>f.id===k)))throw Error('Select at least one factory')
+   }
    for(const maker of v.to){
     const room=id();s.deals.push({id:room,batch,maker,verbatim:v.verbatim,title:v.title,kind:question?'contact':'rfq',qty:+v.qty,unit:v.unit,spec:v.spec,created,posts:question?[{id:1,author:who,body:v.body,created}]:[]});
     if(!out.room){out.room=room;out.batch=batch;s.last=maker}
@@ -67,5 +78,5 @@ const tour=(()=>{
   else throw Error('That action is unavailable in this preview.');
   commit();return out
  }
- return {run,role,people,folder:k=>s.deals.find(d=>d.id===k),reset(){try{sessionStorage.removeItem(key)}catch{}location.href='workspace.html'},get last(){return s.last}}
+ return {run,role,matches,get people(){return people.concat(participating())},folder:k=>s.deals.find(d=>d.id===k),reset(){try{sessionStorage.removeItem(key)}catch{}location.href='workspace.html'},get last(){return s.last}}
 })();

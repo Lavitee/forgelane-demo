@@ -8,7 +8,7 @@
   document.title='How would you quote this kitchen? · ForgeLane';
   const set=(s,t)=>document.querySelector(s).textContent=t;
   const all=(s,a)=>document.querySelectorAll(s).forEach((el,i)=>el.textContent=a[i]);
-  $('lang').href='factory.html?lang=zh&v=15';
+  $('lang').href='factory.html?lang=zh&v=16';
   $('lang').setAttribute('aria-label','中文');$('lang').textContent='中文';
   document.querySelectorAll('a[href*="lang=zh"]:not(#lang)').forEach(a=>a.href=a.href.replace('lang=zh','lang=en'));
   set('header a:last-child','Supplier demo ↗');

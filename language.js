@@ -59,7 +59,7 @@ const Language=(()=>{
   const raw=a.getAttribute('href');
   if(!/^(index|workspace|live|factory)\.html(\?|$)/.test(raw))return;
   const url=new URL(raw,location.href);
-  url.searchParams.set('lang',lang);url.searchParams.set('v','15');
+  url.searchParams.set('lang',lang);url.searchParams.set('v','16');
   const next=url.pathname.split('/').pop()+url.search+url.hash;
   if(next!==raw)a.setAttribute('href',next)
  }

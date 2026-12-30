@@ -27,7 +27,7 @@ const pill=(t,cl='')=>`<span class="pill ${cl}">${e(t)}</span>`;
 // One full 2K studio render per design, shared across its size variants.
 function imageFiles(p){
  const id=p.design==null?'f'+(p.idx+1):'m'+(p.design+1);
- return {preview:'assets/products/card/'+id+'.webp?v=15',source:'assets/products/zoom/'+id+'.webp?v=15'}
+ return {preview:'assets/products/card/'+id+'.webp?v=16',source:'assets/products/zoom/'+id+'.webp?v=16'}
 }
 function photo(p,cl=''){
  const {preview}=imageFiles(p);
@@ -42,6 +42,7 @@ document.addEventListener('click',ev=>{
   Lens.open(spaces.map(s=>Lens.room(s.id,s.name,s.tag)),Number(b.dataset.viewSpace));return
  }
  const sku=b.dataset.viewSku;
+ if(!LAB&&b.closest('.pick-product,.product'))return Lens.open(productAlbum(product(sku)));
  if(!b.closest('.product'))return Lens.open([productSlide(product(sku))]);
  const grid=b.closest('.grid');
  const ps=Array.from(grid.querySelectorAll('[data-view-sku]'),el=>product(el.dataset.viewSku));
@@ -60,7 +61,7 @@ function header(){
  if(!LAB&&role==='Buyer')return storeHeader();
  const buyer=role==='Buyer',ops=role==='Ops';
  return `<header><div class="wrap top">
- <button class="brand" data-a="home" aria-label="ForgeLane home"><img alt="" src="assets/mark.svg?v=15">ForgeLane</button>
+ <button class="brand" data-a="home" aria-label="ForgeLane home"><img alt="" src="assets/mark.svg?v=16">ForgeLane</button>
  <nav>${buyer?nav('home','Rooms',page==='catalog'||page==='reader')+nav('browse5','Materials',false)+nav('makers','Factories',page==='makers')+nav('work','My RFQs <span class="count">'+new Set(db.requests.map(r=>r.project||r.id)).size+'</span>',page==='work')+btn('list','List'+(db.list.length?'<em>'+db.list.length+'</em>':''),'solid mobile-new','ClipboardList'):nav('work',ops?'项目审批':'工厂报价',tab==='requests')+(ops?nav('registry','工厂准入',tab==='registry')+nav('tools','流程与回执',tab==='tools'):'')}</nav>
  <div class="bar">${buyer?ib('saved','Bookmark','Saved products',page==='saved'||db.saved.length?'marked':''):''}
  ${btn('roles',`<span class="live"></span>${buyer?'Buyer':ops?'运营':'工厂'}<span class="dim">${LAB?"Local":"Demo"}</span>${ico('ChevronDown',15)}`,'switch')}
@@ -70,7 +71,7 @@ function header(){
 function footer(){return `<footer><div class="wrap line"><div>ForgeLane &nbsp; / &nbsp; ${LAB?'Local batch · '+e(LAB.key)+' · Reference catalog, local decisions only.':'Public demo · Illustrative products, factories and prices.'} No live orders or payments.</div>${btn('guide','演示指南 · How it works','link','CircleHelp')}</div></footer>`}
 function hero(){return liveStudio&&!LAB?sourceHero():studio()+roomRail()}
 function favorite(p){let on=db.saved.includes(p.sku);return ib('fav:'+p.sku,'Bookmark',on?'Remove from saved':'Save '+p.name,'favorite '+(on?'marked':''))}
-function card(p){return `<article class="product"><button class="product-link" data-a="detail:${p.sku}">${photo(p)}
+function card(p){return `<article class="product"><button class="product-link" data-a="detail:${p.sku}">${LAB?photo(p):shoppingPhoto(p)}
  <div class="cardtxt"><div class="stockid">${p.sku}</div><div class="line"><h3>${p.name}</h3><b class="price">${money(p.price)}<small> / ${unitShort(p)}</small></b></div>
  <p>${p.finish} · ${p.spec}</p><div class="line minor"><span>MOQ ${qty(p.moq)}</span><span>USD · EXW</span></div>${filters.budget||filters.sort==='subtotal'?`<div class="entry-cost"><span>Minimum spend</span><b>${money(orderCents(p)/100)}</b></div>`:''}</div></button>${favorite(p)}${Lens.trigger('data-view-sku',p.sku,'Enlarge '+p.name)}${listButton(p,true)}</article>`}
 const cats=['All materials',...Object.keys(FL.groups)],types=[...new Set(products.map(p=>p.cat))];
@@ -114,6 +115,7 @@ function filterPanel(){modal('Refine catalog',`<form data-form="filter"><label>P
  <small class="limit-note">Unit price × minimum order, excluding freight and duties.</small>
  <label>Sort by<select name="sort">${opt('','Featured')+opt('price','Lowest unit price',filters.sort)+opt('moq','Lowest MOQ',filters.sort)+opt('subtotal','Lowest minimum spend',filters.sort)}</select></label><div class="actions">${submit('Apply filters')}${btn('clear','Reset','outline')}</div></form>`)}
 function detail(p){
+ if(!LAB)return openProduct(p);
  const f=LAB?null:factory(p.factory);
  modal(p.name,`<div class="details"><div class="rel"><button type="button" class="lens-detail" data-view-sku="${p.sku}" aria-label="Enlarge ${e(p.name)}">${photo(p)}${Lens.hint()}</button>${favorite(p)}<div class="artlinks"><span class="artnote">Studio render</span><button type="button" data-copy-sku="${e(p.sku)}">${ico('ClipboardCopy',16)}<span aria-live="polite">Copy item link</span></button></div></div><div>
  <div class="line"><div class="bigprice">${money(p.price)} <small>/ ${p.unit}</small></div>${pill('USD · EXW')}</div><p class="note">Indicative demo price · Merchandise only</p>
@@ -131,7 +133,7 @@ function makers(){
 function maker(f){
  modal(f.name,`<p>${e(f.process)} · ${e(f.city)}, China</p><p class="note">Approved in this demo only. Select a material for a direct inquiry to this factory. You can also open bidding to all matching factories.</p>${products.filter(p=>eligible(f,p)).map(p=>`<button class="part line" data-a="direct:${p.sku}:${f.id}">${summary(p)}${ico('Plus')}</button>`).join('')}`,false,'Factory profile  /  Demo')
 }
-function summary(p,s=''){return `<div class="inline">${photo(p,'thumb')}<div><b>${e(p.name)} · ${p.sku}</b><div class="note">${e(s||p.finish+' · '+p.spec)}</div></div></div>`}
+function summary(p,s=''){return `<div class="inline">${LAB?photo(p,'thumb'):shoppingPhoto(p)}<div><b>${e(p.name)} · ${p.sku}</b><div class="note">${e(s||p.finish+' · '+p.spec)}</div></div></div>`}
 function newRequest(sku,target=""){
  const p=product(sku)||products[0];
  modal('Request a quote',`<form data-form="request">
@@ -329,7 +331,9 @@ function act(action){
  case 'fav':{
   const has=db.saved.includes(x);
   db.saved=has?db.saved.filter(s=>s!==x):db.saved.concat(x);save(has?'Removed from saved':'Product saved');render();
-  if(dialog.open)detail(product(x));return}
+  if(dialog.open&&dialog.classList.contains('pdp')){
+   dialog.querySelector('.detail-save').setAttribute('aria-pressed',String(!has))
+  }else if(dialog.open)detail(product(x));return}
  case 'new':return newRequest(x);
  case 'direct':return newRequest(x,z);
  case 'list':return basket();
@@ -456,7 +460,7 @@ function importLines(raw,sample){
 function basket(){
  const menu=btn('import','Import CSV','link','Upload')+btn('example','Try sample','link','Layers');
  if(!db.list.length)return modal('Quote list',`<div class="empty">${ico('ClipboardList',35)}<p>Add products or start with a sample project.</p><div class="actions center">${btn('home','Browse catalog','solid')}${btn('new','Single RFQ','outline')}</div></div><div class="actions center">${menu}</div>`);
- modal('Quote list · '+db.list.length,`<form data-form="basket">
+ modal('Quote list · '+db.list.length,`<form data-form="basket" class="project-list">
  <div class="listmenu">${btn('home','Catalog','link','LayoutGrid')}${menu}</div>
  ${field('title','Project name',db.draft.title,'required maxlength="70" placeholder="Project or site alias"')}
  <div class="parts">${db.list.map((l,i)=>{const p=product(l.sku);return `<div class="draftrow">
@@ -466,9 +470,16 @@ function basket(){
  </div>`}).join('')}</div>
  <label>Message for invited factories<textarea name="notes" maxlength="450" placeholder="Add a sample question or drawing reference">${e(db.draft.notes)}</textarea></label>
  <p class="note">Each factory sees its own invited lines in this demo. No external invitations, orders or payments.</p>
+ <div class="list-value"><span>Estimated goods total</span><output></output><small>Freight and duties excluded</small></div>
  <div class="stickybar">${submit('Submit for review','ClipboardList')}</div></form>`,true,'Buyer  /  Project sourcing');
  const form=dialog.querySelector('form');
+ const total=()=>{
+  const value=db.list.reduce((sum,l,i)=>sum+(form.elements['qty'+i].validity.valid?form.elements['qty'+i].valueAsNumber:NaN)*Math.round(product(l.sku).price*100),0);
+  form.querySelector('.list-value output').textContent=Number.isFinite(value)?money(value/100):'—'
+ };
+ total();
  form.oninput=()=>{
+  total();
   const vals=new FormData(form);db.draft={title:vals.get('title'),notes:vals.get('notes')};
   db.list.forEach((l,i)=>{l.qty=vals.get('qty'+i);l.target=vals.get('target'+i)});save()
  }

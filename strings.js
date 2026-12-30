@@ -3297,3 +3297,12 @@ Object.assign(phrases,{
  "Lowest minimum spend":["Lowest minimum spend","起订货值从低到高"],
  "No limit":["No limit","不限"]
 });
+Object.assign(phrases,Object.fromEntries(Object.entries({
+ "In use":"场景图","Studio view":"商品图","Side view":"侧视图","Overhead view":"俯视图",
+ "Previous image":"上一张图片","Next image":"下一张图片","Sizes share a design image.":"不同尺寸共用示意图。",
+ "AI & 3D illustrations only":"AI 场景与 3D 示意图","More in this category":"同类商品",
+ "Sample price":"参考报价","How factory quotes work":"怎么向工厂询价","Product specifications":"商品参数",
+ "Choose factories, review the specification and send a trial request. Compare replies before asking for a sample. No payment is taken.":"确认规格和数量，选择工厂发送模拟询价。比较报价后可继续确认样品。演示不收款。",
+ "Enter a whole quantity at or above the minimum.":"请填写不低于起订量的整数，最多 7 位。",
+ "Selected":"已选","Send demo RFQ":"发送模拟询价","New quote request":"确认询价","Invite factories":"选择询价工厂"
+}).map(([k,v])=>[k,[k,v]])));

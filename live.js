@@ -7,11 +7,11 @@
  const button=(action,text,k='',cls='')=>`<button type="button" class="lv-btn ${cls}" data-do="${action}">${k?svg(k,17):''}${h(text)}</button>`;
  const ico=(action,k,label)=>`<button type="button" class="lv-ico" data-do="${action}" title="${h(label)}" aria-label="${h(label)}">${svg(k,20)}</button>`;
  const language=()=>`<button class="lv-lang" type="button" data-language>${say('中文','EN')}</button>`;
- const logo=()=>`<span class="lv-logo"><img src="assets/mark.svg?v=15" width="24" height="26" alt="">ForgeLane</span>`;
+ const logo=()=>`<span class="lv-logo"><img src="assets/mark.svg?v=16" width="24" height="26" alt="">ForgeLane</span>`;
  const units={pc:['pc','件'],set:['set','套'],sqft:['ft²','平方英尺'],sqm:['m²','平方米'],m:['m','米'],box:['box','箱']};
  const unit=code=>say(...units[code]),money=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
  const label=ev=>'RFQ · '+ev.id.slice(0,5).toUpperCase();
- const url=(role,token)=>new URL('live.html?join='+role+'&lang='+(role==='b'?'en':'zh')+'&v=15#'+token,location.href).href;
+ const url=(role,token)=>new URL('live.html?join='+role+'&lang='+(role==='b'?'en':'zh')+'&v=16#'+token,location.href).href;
  const inviteText=()=>say('Anyone holding a link can use its role and view the conversation. Share the factory link privately. Use sample data only.','持有链接的人可以用该身份查看对话。请单独发送工厂邀请，只用测试数据。');
  let room=null,maker=false,selected='',busy=false,notice,mode='',badLink=false,linkToken='';
  const all=()=>room.rows(),asks=()=>all().filter(e=>e.type==='ask').reverse();
@@ -60,7 +60,7 @@
   <details ${badLink?'open':''}><summary>${say('Already have an invite?','已有邀请链接？')}</summary>
   <form data-live="open"><textarea name="invite" spellcheck="false" aria-label="${say('Invitation URL','邀请链接')}" required maxlength="1800" placeholder="${say('Paste the full invitation','粘贴完整邀请链接')}"></textarea><button class="lv-btn strong">${say('Join room','进入房间')}</button></form></details>
   <div class="lv-foot">${svg('LockKeyhole',16)}<span>${note()}</span></div>
-  <div class="lv-line"><a href="index.html?lang=${Language.current}&amp;v=15">← ${say('Shop materials','返回建材商城')}</a><a href="workspace.html?view=chat&amp;lang=${Language.current}&amp;v=15">${say('Solo demo','单机体验')} →</a></div></div></div>`
+  <div class="lv-line"><a href="index.html?lang=${Language.current}&amp;v=16">← ${say('Shop materials','返回建材商城')}</a><a href="workspace.html?view=chat&amp;lang=${Language.current}&amp;v=16">${say('Solo demo','单机体验')} →</a></div></div></div>`
  }
  async function start(token,invite){
   const next=await LiveChannel.open(token,invite);
@@ -260,7 +260,7 @@
    case 'network':return network();
    case 'retry':room.retry();return close();
    case 'route0':case 'route1':room.retry(Number(a.at(-1)));return network();
-   case 'leave':room.stop();location.replace('live.html?lang='+Language.current+'&v=15');return;
+   case 'leave':room.stop();location.replace('live.html?lang='+Language.current+'&v=16');return;
    case 'ask':return ask();
    case 'sampleAsk':{
     const f=sheet.querySelector('form').elements;

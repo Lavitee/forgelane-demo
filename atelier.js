@@ -24,7 +24,7 @@
  if(studio)document.addEventListener('click',async ev=>{
   const button=ev.target.closest('[data-copy-sku]');if(!button)return;
   const url=new URL('index.html',location.href);
-  url.search=new URLSearchParams({sku:button.dataset.copySku,lang:Language.current,v:'15'});
+  url.search=new URLSearchParams({sku:button.dataset.copySku,lang:Language.current,v:'16'});
   const label=button.querySelector('span');
   try{
    await navigator.clipboard.writeText(url.href);label.textContent='Link copied';
@@ -57,7 +57,7 @@
  menu.className='flmenu';menu.setAttribute('aria-labelledby','more-heading');
  const svg=(n)=>`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">${glyphs[n]}</svg>`;
  const row=(name,icon,target)=>`<button type="button" data-route="${target}">${svg(icon)}${name}${svg('ChevronRight')}</button>`;
- const langLink=path=>{const u=new URL(path,location.href);u.searchParams.set('lang',Language.current);u.searchParams.set('v','15');return u.href};
+ const langLink=path=>{const u=new URL(path,location.href);u.searchParams.set('lang',Language.current);u.searchParams.set('v','16');return u.href};
  if(!document.getElementById('live'))document.body.append(menu);
  document.addEventListener('click',ev=>{
   const op=ev.target.closest('[data-more]');

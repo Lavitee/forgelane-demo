@@ -14,7 +14,7 @@ const price=(n='')=>field('price','美元单价 · EXW',n,'required min=0.01 max
 const area=(k,l,t='',max=1100,req=false)=>`<label>${esc(l)}<textarea name="${k}" maxlength="${max}" ${req?'required':''}>${esc(t)}</textarea></label>`;
 const submit=t=>`<p class="error" role="alert"></p><button class="btn primary" type="submit">${esc(t)}</button>`;
 const flag=(t,c='')=>`<span class="pill ${c}">${esc(t)}</span>`;
-const logo=`<a class="brand" href="index.html"><img width="31" height="33" src="assets/mark.svg?v=15" alt="">ForgeLane</a>`;
+const logo=`<a class="brand" href="index.html"><img width="31" height="33" src="assets/mark.svg?v=16" alt="">ForgeLane</a>`;
 const tip=(t,c='')=>`<p class="tip ${c}">${t}</p>`;
 const empty=(i,t,p,button='')=>`<section class="empty">${icon(i,30)}<h3>${t}</h3><p>${p}</p>${button}</section>`;
 let data,me,maker=false,admin=false,screen='home',query='',category='',notice,busy=false,offline=false,current=null,version=-1,initial=true;
@@ -44,7 +44,7 @@ function switcher(){
  dialog('Switch role · 切换角色',`<p class="tip">Choose a sample participant. This demo runs in this tab. No messages or orders leave your device.</p>${tour.people.map(u=>`<button class="job" data-x="as:${u.id}"><span class="initial">${esc(u.name[0])}</span><span class="flex"><strong>${esc(u.name)}</strong><small>${u.kind==='buyer'?'Buyer · 买家':esc(u.trade)}</small></span>${me.id===u.id?icon('Check'):''}</button>`).join('')}<div class="actions end">${btn('resetDemo','Reset scenario · 重置演示','RefreshCcw')}</div>`,'Interactive demo')
 }
 function tourbar(){
- return `<div class="showbar"><div><a href="index.html" class="flbrand" aria-label="ForgeLane"><img src="assets/mark.svg?v=15" width="25" height="27" alt="">ForgeLane</a><a href="index.html">Shop</a><button data-x="as:buyer" class="${maker?'':'on'}">Buyers</button><button data-x="as:${tour.last}" class="${maker?'on':''}">Suppliers</button><button data-x="compare">Bids</button><a href="live.html?v=15" class="room-link"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4Z"/><path d="M7 9h10M7 13h6"/></svg>Live room</a><button class="navmore" type="button" data-more aria-label="More options" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>`
+ return `<div class="showbar"><div><a href="index.html" class="flbrand" aria-label="ForgeLane"><img src="assets/mark.svg?v=16" width="25" height="27" alt="">ForgeLane</a><a href="index.html">Shop</a><button data-x="as:buyer" class="${maker?'':'on'}">Buyers</button><button data-x="as:${tour.last}" class="${maker?'on':''}">Suppliers</button><button data-x="compare">Bids</button><a href="live.html?v=16" class="room-link"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4Z"/><path d="M7 9h10M7 13h6"/></svg>Live room</a><button class="navmore" type="button" data-more aria-label="More options" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>`
 }
 async function sync(force=false){
  const step=++version;
@@ -64,7 +64,7 @@ async function sync(force=false){
   if(initial){
    initial=false;
    const args=new URLSearchParams(location.search),p=FL.product(args.get('reference'));
-   if(!maker&&p){requestForm({name:p.name,spec:FL.standard(p),unit:p.unit,qty:+args.get('qty')||p.moq})}
+   if(!maker&&p){requestForm({sku:p.sku,name:p.name,spec:FL.standard(p),unit:p.unit,qty:+args.get('qty')||p.moq})}
    else if(args.get('view')==='compare')viewBatch('Oak2401');
    else if(args.get('view')==='chat')chat(find('room0'));
    else if(args.get('view')==='quote')viewBatch('fresh')
@@ -112,11 +112,11 @@ function productArtwork(g){
  return ['oak','m11','m42','m32','m31','m16'][Number(g.id[1])];
 }
 function listingSource(g){
- const key=productArtwork(g);if(key)return 'assets/products/card/'+key+'.webp?v=15';
+ const key=productArtwork(g);if(key)return 'assets/products/card/'+key+'.webp?v=16';
  return g.picture?.startsWith('data:image/jpeg;base64,')?g.picture:g.scene?'assets/'+g.scene+'.webp':''
 }
 function listingSlide(g){
- const key=productArtwork(g);if(key)return {title:g.name,caption:g.spec+' · Studio render',preview:listingSource(g),source:'assets/products/zoom/'+key+'.webp?v=15',render:true};
+ const key=productArtwork(g);if(key)return {title:g.name,caption:g.spec+' · Studio render',preview:listingSource(g),source:'assets/products/zoom/'+key+'.webp?v=16',render:true};
  return g.picture?{title:g.name,caption:g.spec,preview:g.picture,source:g.picture}:Lens.room(g.scene,g.name,g.spec)
 }
 document.addEventListener('click',e=>{
@@ -170,17 +170,36 @@ async function imageData(f){
 }
 
 function requestForm(g={},only='',question=false){
- const all=data.factories.filter(f=>!question||f.id===(only||g.maker));
+ const ref=g.sku&&FL.product(g.sku);
+ const key=ref&&(ref.design==null?'f'+(ref.idx+1):'m'+(ref.design+1));
+ const all=ref?tour.matches(ref):data.factories.filter(f=>!question||f.id===(only||g.maker));
  const selected=only||g.maker;
  if(!all.length)return dialog('Connect a factory',empty('Users','No active supplier','Wait for a factory to accept its invitation, then return to this specification.',admin?btn('invite','Invite a factory','Plus','primary'):btn('exit','Close')));
  dialog(question?'Ask '+all[0].name:'New quote request',`<form ${g.verbatim?'':'data-local-fields'} data-form="${question?'contact':'request'}" data-nonce="${crypto.randomUUID()}">
+ ${ref?`<aside class="rfq-review" data-reference="${esc(ref.sku)}">
+   <img width="88" height="88" src="assets/look/tile/${key}.webp?v=16" alt="">
+   <div><small>${esc(ref.sku)} · USD</small><strong>${esc(ref.name)}</strong><span>${esc(ref.finish)}</span> · <span>${esc(ref.spec)}</span></div>
+   <div class="rfq-total"><small>Estimated goods total</small><output></output><small>Freight and duties excluded</small></div>
+  </aside>`:''}
  ${field('title',question?'Subject':'Item / project',g.name||'','required maxlength=120')}
  ${area('spec',question?'Specification or context':'Required specifications',g.spec||'',1600,true)}
  <div class="pair">${qty('qty','Quantity',g.qty||g.moq||1)+field('unit','Order unit',g.unit||'piece','required maxlength=30')}</div>
- ${question?area('body','Message','',1500,true):'<b>Invite factories</b>'}
- <div class="pick">${all.map(f=>`<label><input type="checkbox" name="to" value="${f.id}" ${f.id===selected?'checked':''}><span>${esc(f.name)}<small>${esc(f.city)} · ${esc(f.trade)}</small></span></label>`).join('')}</div>
+ ${question?area('body','Message','',1500,true):'<div class="invite-label"><b>Invite factories</b><span><span>Selected</span> <output data-picked>0</output> / '+all.length+'</span></div>'}
+ <div class="pick">${all.map(f=>`<label><input type="checkbox" name="to" value="${f.id}" ${f.id===selected?'checked':''}><span>${esc(f.name)}<small>${esc(f.city)} · ${esc(ref?ref.cat:f.trade)}</small></span></label>`).join('')}</div>
  ${tip(question?'Use sample text. You can read this message in the factory view.':'Choose a sample factory. Switch to its view to submit a bid. Nothing is sent externally.')}
- ${submit(question?'Send in demo':'Send demo RFQ')}</form>`,question?'Direct conversation':'Buyer  /  Sample request',true)
+ ${submit(question?'Send in demo':'Send demo RFQ')}</form>`,question?'Direct conversation':'Buyer  /  Sample request',true);
+ const form=dlg.querySelector('form');
+ const update=()=>{
+  const selected=form.querySelector('[data-picked]');
+  if(selected)selected.textContent=form.querySelectorAll('[name=to]:checked').length;
+  if(ref){
+   const count=form.elements.qty;
+   const applicable=count.validity.valid;
+   form.querySelector('.rfq-total output').textContent=applicable?usd(Math.round(ref.price*100)*count.valueAsNumber):'—'
+  }
+ };
+ if(ref){form.elements.qty.min=ref.moq;form.elements.unit.readOnly=true}
+ form.oninput=update;update();
 }
 function rfqs(){return heading(word('My requests','询价收件箱'),maker?'':btn('ask','New RFQ','Plus','primary'))+rfqRows()}
 function rfqRows(limit){
@@ -245,7 +264,7 @@ function threads(limit){
  const list=[...data.deals].sort((a,b)=>(b.lastTime||b.created)-(a.lastTime||a.created));
  return list.slice(0,limit).map(t=>`<button class="job" data-x="chat:${t.id}"><span class="initial">${esc(t.company[0])}</span><span class="flex"><strong>${esc(t.company)}</strong><small ${t.verbatim?'data-verbatim':''}>${esc(t.title)}</small><span class="clip" ${t.lastText?'data-verbatim':''} ${t.lastText&&(t.lastIncoming||t.sampleText)?'data-incoming="'+(maker?'factory':'buyer')+'"':''}>${esc(t.lastText||word('Open conversation','打开对话'))}</span></span><span><small>${dt(t.lastTime||t.created)}</small>${badge(t.unread)}</span></button>`).join('')||empty('MessagesSquare',word('No conversations yet','暂无对话'),word('Talk directly to a supplier from the catalog or a quote.','可在询价单中与买家单独沟通。'))
 }
-function inbox(){return heading(word('Messages','消息中心'),'<a class="btn primary" href="live.html?v=15">'+icon('MessagesSquare')+'实时联机</a>')+threads()}
+function inbox(){return heading(word('Messages','消息中心'),'<a class="btn primary" href="live.html?v=16">'+icon('MessagesSquare')+'实时联机</a>')+threads()}
 function chat(d){
  if(!d)return;
  delete dlg.dataset.watch;
@@ -306,6 +325,7 @@ async function formSubmit(f){
  }
  if(a==='request'||a==='contact'){
   payload.verbatim=!f.hasAttribute('data-local-fields')||!f.elements.spec.hasAttribute('data-preset')||f.elements.spec.value!==Language.translate(f.elements.spec.defaultValue);
+  const ref=f.querySelector('[data-reference]');if(ref)payload.sku=ref.dataset.reference;
   payload.to=fd.getAll('to');if(!payload.to.length)throw Error('Select at least one factory');
   payload.nonce=f.dataset.nonce
  }
