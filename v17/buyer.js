@@ -19,7 +19,7 @@ const label=t('搜索商品、型号或尺寸','Search materials, SKU or size')
 function frame(){
  el.innerHTML=`${helper()}<header class="buyerTop"><div class="wrap">
  ${brand}<form id="search" role="search"><input type="search" autocomplete="off" name="q" aria-label="${label}" placeholder="${label}"><button aria-label="${t('搜索','Search')}">${icon('Search')}</button></form>
- <nav>${language}<button data-act="cat" data-key="saved" aria-label="${saved}">${icon('Heart')}<span>${saved}</span></button><button data-act="inbox" aria-label="${inbox}">${icon('MessageCircle')}<span>${inbox}</span><b class="count"></b></button></nav>
+ <nav>${language}<button data-act="cat" data-key="saved" aria-label="${saved}">${icon('Heart')}<span>${saved}</span></button><button data-act="inbox">${icon('MessageCircle')}<span>${inbox}</span> <b class="count"></b></button></nav>
  </div></header>
  <main class="wrap store"><nav id="categories" aria-label="${t('商品分类','Categories')}">${Object.entries({'':t('全部建材','All materials'),...categories}).map(([k,v])=>`<button data-act="cat" data-key="${k}">${v}</button>`).join('')}</nav>
  <div id="features">
@@ -104,7 +104,6 @@ start(()=>{
  if(!loaded){fav=new Set(JSON.parse(localStorage.getItem('fl17-saved-'+state.me.id)||'[]'));frame();loaded=true}
  inventory=[...state.products,...base]
  $('.count').textContent=state.threads.length||''
- $('.count').parentElement.setAttribute('aria-label',inbox+(state.threads.length?' '+state.threads.length:''))
  if($('#rows'))$('#rows').innerHTML=threadRows(state.threads)
  renderGrid()
  if(initial){

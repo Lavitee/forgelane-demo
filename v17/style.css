@@ -222,7 +222,7 @@ dialog.chat[open]{display:flex;flex-direction:column;width:min(550px,96vw);heigh
 }
 @media(max-width:1050px){
  #grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .buyerTop nav span{display:none}
+ .buyerTop nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .buyerTop nav{gap:6px}
  .buyerTop nav button{position:relative}
  .count{position:absolute;top:0;right:1px}

@@ -7,7 +7,7 @@ export function gallery(p){
  return `<div class="gallery"><div class="stage"></div>
  <div class="rail">${three?`<button data-act="mode" class="model" data-key="model">${icon('Boxes',19)} 3D</button>`:''}
  ${spin?`<button data-act="mode" data-key="spin" class="model">360°</button>`:''}
- <div class="thumbs">${photos.slice(0,spin?1:4).map((url,i)=>`<button data-act="mode" data-key="${i}" aria-label="${t('查看图','View image ')}${i+1}"><img src="${esc(url)}" alt=""></button>`).join('')}</div></div>
+ <div class="thumbs">${photos.slice(0,spin?1:photos.length).map((url,i)=>`<button data-act="mode" data-key="${i}" aria-label="${t('查看图','View image ')}${i+1}"><img src="${esc(url)}" alt=""></button>`).join('')}</div></div>
  <small class="caption"></small></div>`
 }
 export async function display(mode,options={}){
